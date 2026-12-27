@@ -7,7 +7,6 @@
 #include "core/offset_resolver.hpp"
 #include "core/phase2_caches.hpp"
 #include "core/phase3_pacing.hpp"
-#include "core/hour_model.hpp"
 #include "profiling/trace_profiler.hpp"
 #include "threading/work_stealing_pool.hpp"
 
@@ -141,12 +140,6 @@ void __fastcall detour_tick_command_execute(void* cmd) {
     const double qpc_to_ms = 1000.0 / static_cast<double>(prof.qpc_frequency());
     const int64_t batch_t0 = profiling::TraceProfiler::qpc_now();
 
-    static thread_local core::HourModel model{};
-    static thread_local core::BudgetGuard guard{};
-    static thread_local int64_t prev_end=0;
-    static thread_local uint64_t gained=0, held=0, overruns=0;
-    bool extra=false;
-    int64_t tick_start=batch_t0;
     int ticks_done = 0;
     while (true) {
         const uint64_t h_before = prof.hourly_seq();
@@ -167,26 +160,7 @@ void __fastcall detour_tick_command_execute(void* cmd) {
         st.daily_occurred = (d_after > d_before);
 
         const double elapsed_ms = static_cast<double>(now - batch_t0) * qpc_to_ms;
-        double est_next_ms = prof.ema_hourly_ms();
-        if(g_p3_cfg.enable_hour_model && st.tick_advanced && st.num_players<=1 && st.game_speed==4) {
-            const double budget=g_p3_cfg.speed5_frame_budget_ms;
-            if(extra){guard.record(elapsed_ms>budget);if(elapsed_ms>budget) ++overruns;}
-            const auto normal=core::evaluate_speed5_next_tick(g_p3_cfg,ticks_done,elapsed_ms,est_next_ms,st);
-            est_next_ms=model.observe(h_after,st.daily_occurred,(now-tick_start)*qpc_to_ms,
-                est_next_ms,!prev_end || (tick_start-prev_end)*qpc_to_ms>2000.0);
-            prev_end=now;
-            tick_start=now;
-            if(guard.blocked())est_next_ms=prof.ema_hourly_ms();
-            const auto adjusted=core::evaluate_speed5_next_tick(g_p3_cfg,ticks_done,elapsed_ms,est_next_ms,st);
-            extra=adjusted.should_continue && !normal.should_continue;
-            gained+=extra;
-            held+=normal.should_continue && !adjusted.should_continue;
-            if(st.daily_occurred && d_after%30==0){
-                core::log_info("[HourModel] day={} additional={} held={} additional_over_budget={}",d_after,gained,held,overruns);
-                if(guard.blocked())core::log_info("[HourModel] prediction suspended after repeated budget overruns");
-                guard={};gained=held=overruns=0;
-            }
-        }
+        const double est_next_ms = prof.ema_hourly_ms();
 
         const auto dec = core::evaluate_speed5_next_tick(
             g_p3_cfg, ticks_done, elapsed_ms, est_next_ms, st);
@@ -355,7 +329,6 @@ void install_phase3_hooks(
     bool mimalloc_active) {
 
     g_p3_cfg = cfg.phase3;
-    core::log_info("[HourModel v1] enabled={} (same-hour prediction)", g_p3_cfg.enable_hour_model);
     const int64_t freq = profiling::TraceProfiler::instance().qpc_frequency();
     g_fresh_window_ticks = freq * 2; // 2.0s liveness freshness window
     g_alert_min_interval_qpc = (freq * static_cast<int64_t>(cfg.phase3.speed5_alert_interval_ms)) / 1000;

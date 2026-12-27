@@ -9,6 +9,7 @@
 
 #include <safetyhook.hpp>
 #include <windows.h>
+#include "hooks/supply_probe.hpp"
 #include "core/gpu_lpt.hpp"
 
 #include <algorithm>
@@ -91,6 +92,7 @@ std::vector<void*> g_ai_saved_order;
 std::vector<std::pair<uint64_t, uint32_t>> g_ai_sort_keys;
 
 uint64_t __fastcall detour_supply_update(uint64_t a1, uint64_t a2) {
+    if(g_breakdown_active)supply_window.begin(supply_clock());
     const int64_t t0 = g_breakdown_active ? profiling::TraceProfiler::qpc_now() : 0;
     uint64_t ret = 0;
     {
@@ -100,6 +102,7 @@ uint64_t __fastcall detour_supply_update(uint64_t a1, uint64_t a2) {
     if (g_breakdown_active) {
         const int64_t t1 = profiling::TraceProfiler::qpc_now();
         record_breakdown_external(1 /* kSlotSupplyOrUnit10K */, t1 - t0);
+        if(supply_window.end(supply_clock()))report_supply();
     }
     return ret;
 }
@@ -209,6 +212,7 @@ void install_phase2_hooks(const core::Config& cfg) {
     core::log_info("[LPT] Rust/OpenCL bridge v1 threshold={}",core::GpuLpt::threshold);
     g_readonly_epoch_enabled = cfg.phase2.enable_readonly_trigger_cache || cfg.phase3.enable_mod_trigger_cache;
     g_breakdown_active = cfg.profiling.enable_hourly_breakdown;
+    core::log_info("[SupplyProbe v2] enabled={} pacing=upstream-EMA",g_breakdown_active);
     g_owns_supply = false;
     g_owns_ai = false;
 

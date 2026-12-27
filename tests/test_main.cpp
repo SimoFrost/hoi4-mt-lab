@@ -1,6 +1,6 @@
 #include "core/aob_scanner.hpp"
 #include "core/config.hpp"
-#include "core/hour_model.hpp"
+#include "core/supply_window.hpp"
 #include "core/conflict_guard.hpp"
 #include "core/crash_guard.hpp"
 #include "core/offset_resolver.hpp"
@@ -584,41 +584,20 @@ void test_phase4_leaf_simd_exactness() {
 
 int main() {
     {
-        std::cout << "[TEST] HourModel\n";
-        using namespace hoi4mt::core;
-        BudgetGuard guard;
-        for(int i=0;i<7;i++)guard.record(i<6);
-        EXPECT(!guard.blocked());
-        guard.record(false);
-        EXPECT(guard.blocked());
-        guard={};
-        EXPECT(!guard.blocked());
-        HourModel model;
-        double est=0;
-        for(uint64_t i=1;i<=74;++i){
-            est=model.observe(i,(i-1)%24==0,24,40,false);
-            if(i<=73) EXPECT(est==40);
+        std::cout << "[TEST] Supply window\n";
+        hoi4mt::core::SupplyWindow w;
+        auto sample=[](int t){return hoi4mt::core::SupplySample{t,uint64_t(t*3),uint64_t(t*5),true,true};};
+        for(int n=0;n<120;n++){
+            w.begin(sample(0));w.mark(sample(2),12,1,627);
+            w.begin(sample(3));w.mark(sample(4),9,1,50);EXPECT(!w.end(sample(5)));
+            w.mark(sample(8),15,2,38);EXPECT(w.end(sample(10))==(n==119));
         }
-        EXPECT(est==26);
-        Phase3Config cfg;
-        cfg.speed5_frame_budget_ms=60;
-        Speed5FrameState s;
-        s.game_speed=4;s.is_paused=false;s.tick_advanced=true;
-        EXPECT(!evaluate_speed5_next_tick(cfg,1,30,40,s).should_continue);
-        EXPECT(evaluate_speed5_next_tick(cfg,1,30,est,s).should_continue);
-        s.input_pending=true;
-        EXPECT(!evaluate_speed5_next_tick(cfg,1,30,est,s).should_continue);
-        s.input_pending=false;s.num_players=2;
-        EXPECT(!evaluate_speed5_next_tick(cfg,1,30,est,s).should_continue);
-        EXPECT(model.observe(75,false,22,40,true)==40);
-        EXPECT(!model.synced);
-        HourModel::Bucket b;
-        b.push(24);b.push(25);b.push(140);
-        EXPECT(b.estimate(40)==40);
-        b.push(50);b.push(50);b.push(50);
-        EXPECT(b.estimate(30)==45);
-        model.observe(76,true,22,40,false);
-        EXPECT(model.observe(79,false,22,40,false)==40 && !model.synced);
+        EXPECT(w.used==3 && w.sites[0].wall==240 && w.sites[1].wall==720 && w.sites[2].wall==240);
+        EXPECT(w.sites[1].cpu==2160 && w.sites[1].cycles==3600 && w.sites[1].items==627*120);
+        EXPECT(w.sites[1].peak==6 && w.depth==0);
+        w={};w.begin(sample(0));
+        for(unsigned j=1;j<=55;++j)w.mark(sample(j),j,0,0);
+        EXPECT(w.used==48 && w.overflow==7);
     }
     test_aob_scanner();
     test_topology();

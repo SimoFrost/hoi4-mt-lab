@@ -9,6 +9,7 @@
 #include <mimalloc.h>
 #include <safetyhook.hpp>
 #include <windows.h>
+#include "hooks/supply_probe.hpp"
 #include <immintrin.h>
 #include <intrin.h>
 
@@ -159,6 +160,8 @@ CPdxParallelForDescriptor* __fastcall detour_pfor_desc_ctor(
         const auto ret_addr = reinterpret_cast<uintptr_t>(_ReturnAddress());
         const uint32_t rva = (ret_addr > g_exe_base && ret_addr - g_exe_base < 0x10000000ULL)
             ? static_cast<uint32_t>(ret_addr - g_exe_base) : 0u;
+        if(supply_window.depth==1)
+            supply_window.mark(supply_clock(),rva,res->job_type,res->end-res->begin);
         record_pfor_site(rva, res->job_type, res->end - res->begin);
     }
 
