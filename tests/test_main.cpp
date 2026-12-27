@@ -586,6 +586,13 @@ int main() {
     {
         std::cout << "[TEST] HourModel\n";
         using namespace hoi4mt::core;
+        BudgetGuard guard;
+        for(int i=0;i<7;i++)guard.record(i<6);
+        EXPECT(!guard.blocked());
+        guard.record(false);
+        EXPECT(guard.blocked());
+        guard={};
+        EXPECT(!guard.blocked());
         HourModel model;
         double est=0;
         for(uint64_t i=1;i<=74;++i){

@@ -142,6 +142,7 @@ void __fastcall detour_tick_command_execute(void* cmd) {
     const int64_t batch_t0 = profiling::TraceProfiler::qpc_now();
 
     static thread_local core::HourModel model{};
+    static thread_local core::BudgetGuard guard{};
     static thread_local int64_t prev_end=0;
     static thread_local uint64_t gained=0, held=0, overruns=0;
     bool extra=false;
@@ -169,19 +170,21 @@ void __fastcall detour_tick_command_execute(void* cmd) {
         double est_next_ms = prof.ema_hourly_ms();
         if(g_p3_cfg.enable_hour_model && st.tick_advanced && st.num_players<=1 && st.game_speed==4) {
             const double budget=g_p3_cfg.speed5_frame_budget_ms;
-            if(extra && elapsed_ms>budget) ++overruns;
+            if(extra){guard.record(elapsed_ms>budget);if(elapsed_ms>budget) ++overruns;}
             const auto normal=core::evaluate_speed5_next_tick(g_p3_cfg,ticks_done,elapsed_ms,est_next_ms,st);
             est_next_ms=model.observe(h_after,st.daily_occurred,(now-tick_start)*qpc_to_ms,
                 est_next_ms,!prev_end || (tick_start-prev_end)*qpc_to_ms>2000.0);
             prev_end=now;
             tick_start=now;
+            if(guard.blocked())est_next_ms=prof.ema_hourly_ms();
             const auto adjusted=core::evaluate_speed5_next_tick(g_p3_cfg,ticks_done,elapsed_ms,est_next_ms,st);
             extra=adjusted.should_continue && !normal.should_continue;
             gained+=extra;
             held+=normal.should_continue && !adjusted.should_continue;
             if(st.daily_occurred && d_after%30==0){
                 core::log_info("[HourModel] day={} additional={} held={} additional_over_budget={}",d_after,gained,held,overruns);
-                gained=held=overruns=0;
+                if(guard.blocked())core::log_info("[HourModel] prediction suspended after repeated budget overruns");
+                guard={};gained=held=overruns=0;
             }
         }
 

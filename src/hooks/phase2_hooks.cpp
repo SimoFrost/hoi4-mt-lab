@@ -9,6 +9,7 @@
 
 #include <safetyhook.hpp>
 #include <windows.h>
+#include "core/gpu_lpt.hpp"
 
 #include <algorithm>
 #include <atomic>
@@ -42,6 +43,7 @@ bool g_readonly_epoch_enabled = false;
 bool g_breakdown_active = false;
 bool g_owns_supply = false;
 bool g_owns_ai = false;
+core::GpuLpt g_lpt;
 
 // Read-only phase epoch state:
 // - g_next_epoch monotonically increases for every Supply/AI pass (never repeats).
@@ -120,15 +122,21 @@ uint64_t __fastcall detour_ai_update(uint64_t gamestate, CPdxPtrArray* ai_cores)
 
         if (has_nonzero_ema) {
             // Deterministic LPT sort: largest historical EMA cost first; ties broken by original index!
-            std::sort(g_ai_sort_keys.begin(), g_ai_sort_keys.end(), [](const auto& a, const auto& b) {
+            const bool was_failed=g_lpt.failed;
+            const bool accelerated=g_lpt.dispatch(g_ai_sort_keys);
+            if(!was_failed && g_lpt.failed) core::log_warn("[LPT] GPU unavailable or invalid result, CPU fallback");
+            if(accelerated && g_lpt.gpu==1) core::log_info("[LPT] GPU active on {}",g_lpt.name);
+            if(!accelerated) std::sort(g_ai_sort_keys.begin(), g_ai_sort_keys.end(), [](const auto& a, const auto& b) {
                 if (a.first != b.first) return a.first > b.first;
                 return a.second < b.second;
             });
             for (int32_t i = 0; i < n; ++i) {
-                ai_cores->data[i] = g_ai_saved_order[g_ai_sort_keys[static_cast<size_t>(i)].second];
+                ai_cores->data[i] = g_ai_saved_order[accelerated ? g_lpt.order[i] : g_ai_sort_keys[static_cast<size_t>(i)].second];
             }
             reordered = true;
-            g_ai_lpt_sorts.fetch_add(1, std::memory_order_relaxed);
+            auto count=g_ai_lpt_sorts.fetch_add(1, std::memory_order_relaxed)+1;
+            if(count==1 || count%720==0)
+                core::log_info("[LPT] CPU={} GPU={} max_tasks={} threshold={}",g_lpt.cpu,g_lpt.gpu,g_lpt.max_n,core::GpuLpt::threshold);
         }
     }
 
@@ -198,6 +206,7 @@ uint64_t active_readonly_epoch() noexcept {
 
 void install_phase2_hooks(const core::Config& cfg) {
     g_p2_cfg = cfg.phase2;
+    core::log_info("[LPT] Rust/OpenCL bridge v1 threshold={}",core::GpuLpt::threshold);
     g_readonly_epoch_enabled = cfg.phase2.enable_readonly_trigger_cache || cfg.phase3.enable_mod_trigger_cache;
     g_breakdown_active = cfg.profiling.enable_hourly_breakdown;
     g_owns_supply = false;

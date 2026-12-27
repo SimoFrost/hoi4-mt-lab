@@ -186,12 +186,12 @@ void report_window() {
     const auto d=p.daily_seq();
     if(!g_bd_enabled || !d || d%report_days) return;
     static uint64_t last_hour=0;
-    static int64_t previous[kSlotTopLevelCount]{};
+    static int64_t previous[kSlotCount]{};
     const auto current=p.hourly_seq();
     if(current<=last_hour) return;
     const double scale=1000.0 / static_cast<double>(p.qpc_frequency()) / static_cast<double>(current-last_hour);
     last_hour=current;
-    for(size_t i=0;i<kSlotTopLevelCount;++i){
+    for(size_t i=0;i<kSlotCount;++i){
         const auto t=g_bd_stats[i].total_qpc.load(std::memory_order_relaxed);
         core::log_info("[HourWindow] day={} {} ms/hour={:.4f}",d,g_bd_stats[i].name,static_cast<double>(t-previous[i])*scale);
         previous[i]=t;

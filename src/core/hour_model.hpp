@@ -4,6 +4,11 @@
 namespace hoi4mt::core {
 // Predict the next hour from the last three days at the same phase.
 // A long gap, skipped tick or irregular daily boundary starts a fresh history.
+struct BudgetGuard {
+    unsigned samples=0, late=0;
+    void record(bool over) noexcept { ++samples; late+=over; }
+    bool blocked() const noexcept { return samples>=8 && late*4>=samples*3; }
+};
 struct HourModel {
     struct Bucket {
         double a=0,b=0,c=0;
