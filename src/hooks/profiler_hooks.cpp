@@ -180,6 +180,24 @@ void __fastcall detour_hourly_update(void* gamestate) {
     check_and_mark_stable_uptime();
 }
 
+uint64_t report_days=30;
+void report_window() {
+    auto& p=profiling::TraceProfiler::instance();
+    const auto d=p.daily_seq();
+    if(!g_bd_enabled || !d || d%report_days) return;
+    static uint64_t last_hour=0;
+    static int64_t previous[kSlotTopLevelCount]{};
+    const auto current=p.hourly_seq();
+    if(current<=last_hour) return;
+    const double scale=1000.0 / static_cast<double>(p.qpc_frequency()) / static_cast<double>(current-last_hour);
+    last_hour=current;
+    for(size_t i=0;i<kSlotTopLevelCount;++i){
+        const auto t=g_bd_stats[i].total_qpc.load(std::memory_order_relaxed);
+        core::log_info("[HourWindow] day={} {} ms/hour={:.4f}",d,g_bd_stats[i].name,static_cast<double>(t-previous[i])*scale);
+        previous[i]=t;
+    }
+}
+
 void __fastcall detour_daily_update(void* gamestate) {
     phase3_on_daily_update_begin(gamestate);
     const int64_t t0 = profiling::TraceProfiler::qpc_now();
@@ -187,6 +205,7 @@ void __fastcall detour_daily_update(void* gamestate) {
     const int64_t t1 = profiling::TraceProfiler::qpc_now();
     phase3_on_daily_update_end();
     profiling::TraceProfiler::instance().record_daily_tick(t0, t1);
+    report_window();
 }
 
 void* __fastcall detour_scope_a_ctor(void* self, const char* name) {
@@ -256,6 +275,7 @@ void install_profiler_hooks(const core::Config& cfg, const threading::CpuTopolog
     }
     if (cfg.profiling.enable_hourly_breakdown) {
         g_bd_enabled = true;
+        report_days=static_cast<uint64_t>(cfg.profiling.summary_log_interval_days);
         g_bd_stats[kSlotCombatCareer].name = "Hourly::CombatCareer_0xf93c90";
         g_bd_stats[kSlotSupplyOrUnit10K].name = "Hourly::Sub10K_16PFor_0xf4f230";
         g_bd_stats[kSlotWeather].name = "Hourly::Weather_0xfa4720";

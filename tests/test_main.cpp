@@ -1,5 +1,6 @@
 #include "core/aob_scanner.hpp"
 #include "core/config.hpp"
+#include "core/hour_model.hpp"
 #include "core/conflict_guard.hpp"
 #include "core/crash_guard.hpp"
 #include "core/offset_resolver.hpp"
@@ -582,6 +583,36 @@ void test_phase4_leaf_simd_exactness() {
 } // namespace
 
 int main() {
+    {
+        std::cout << "[TEST] HourModel\n";
+        using namespace hoi4mt::core;
+        HourModel model;
+        double est=0;
+        for(uint64_t i=1;i<=74;++i){
+            est=model.observe(i,(i-1)%24==0,24,40,false);
+            if(i<=73) EXPECT(est==40);
+        }
+        EXPECT(est==26);
+        Phase3Config cfg;
+        cfg.speed5_frame_budget_ms=60;
+        Speed5FrameState s;
+        s.game_speed=4;s.is_paused=false;s.tick_advanced=true;
+        EXPECT(!evaluate_speed5_next_tick(cfg,1,30,40,s).should_continue);
+        EXPECT(evaluate_speed5_next_tick(cfg,1,30,est,s).should_continue);
+        s.input_pending=true;
+        EXPECT(!evaluate_speed5_next_tick(cfg,1,30,est,s).should_continue);
+        s.input_pending=false;s.num_players=2;
+        EXPECT(!evaluate_speed5_next_tick(cfg,1,30,est,s).should_continue);
+        EXPECT(model.observe(75,false,22,40,true)==40);
+        EXPECT(!model.synced);
+        HourModel::Bucket b;
+        b.push(24);b.push(25);b.push(140);
+        EXPECT(b.estimate(40)==40);
+        b.push(50);b.push(50);b.push(50);
+        EXPECT(b.estimate(30)==45);
+        model.observe(76,true,22,40,false);
+        EXPECT(model.observe(79,false,22,40,false)==40 && !model.synced);
+    }
     test_aob_scanner();
     test_topology();
     test_work_stealing_pool();

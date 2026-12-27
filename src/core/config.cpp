@@ -161,6 +161,7 @@ Config Config::load_or_create(const std::filesystem::path& config_path, std::str
 
         if (auto p3 = tbl["phase3"].as_table()) {
             cfg.phase3.enable_speed5_frame_pacing = (*p3)["enable_speed5_frame_pacing"].value_or(cfg.phase3.enable_speed5_frame_pacing);
+            cfg.phase3.enable_hour_model = (*p3)["enable_hour_model"].value_or(true);
             cfg.phase3.speed5_frame_budget_ms = std::clamp(
                 (*p3)["speed5_frame_budget_ms"].value_or(cfg.phase3.speed5_frame_budget_ms), 8.0, 120.0);
             cfg.phase3.speed5_max_ticks_per_frame = std::clamp(
