@@ -134,8 +134,8 @@ uint32_t __fastcall detour_worker_entry(void* worker_obj) {
             static_cast<uint32_t>(g_topo.worker_cpus.size());
         const uint32_t cpu = g_topo.worker_cpus[slot];
         const bool pinned = threading::pin_thread_to_cpu(GetCurrentThread(), cpu);
-        core::log_debug("[Scheduler] Worker idx={} prio={} pinned to logical CPU {} (ok={})",
-            worker_idx, priority, cpu, pinned);
+        core::log_info("[Scheduler] tid={} Worker idx={} prio={} pinned to logical CPU {} (ok={})",
+            GetCurrentThreadId(), worker_idx, priority, cpu, pinned);
     }
 
     const uint32_t ret = g_hook_worker_entry.unsafe_call<uint32_t>(worker_obj);
@@ -162,7 +162,10 @@ CPdxParallelForDescriptor* __fastcall detour_pfor_desc_ctor(
             ? static_cast<uint32_t>(ret_addr - g_exe_base) : 0u;
         if(supply_window.depth==1)
             supply_window.mark(supply_clock(),rva,res->job_type,res->end-res->begin);
-        record_pfor_site(rva, res->job_type, res->end - res->begin);
+        // Supply stages already have exact counts. Sample other sites outside the hot path.
+        static thread_local uint32_t sample=0;
+        if(!supply_window.depth && (++sample%61)==0)
+            record_pfor_site(rva, res->job_type, res->end - res->begin);
     }
 
     if (res && res->job_type != 3 && res->max_threads > 1) {
@@ -387,7 +390,7 @@ void shutdown_scheduler_hooks() {
         std::sort(sorted.begin(), sorted.end(), [](const auto& a, const auto& b) {
             return a.calls > b.calls;
         });
-        core::log_info("=== PFOR CALLSITE X-RAY ({} distinct sites) ===", n);
+        core::log_info("=== PFOR NON-SUPPLY SAMPLE 1/61 ({} distinct sites) ===", n);
         for (size_t i = 0; i < std::min<size_t>(n, 35); ++i) {
             const auto& s = sorted[i];
             const double avg_n = s.calls > 0 ? static_cast<double>(s.sum_count) / static_cast<double>(s.calls) : 0.0;

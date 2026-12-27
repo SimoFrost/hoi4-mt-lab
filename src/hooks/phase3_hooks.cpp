@@ -7,6 +7,8 @@
 #include "core/offset_resolver.hpp"
 #include "core/phase2_caches.hpp"
 #include "core/phase3_pacing.hpp"
+#include "core/budget_trial.hpp"
+#include <fstream>
 #include "profiling/trace_profiler.hpp"
 #include "threading/work_stealing_pool.hpp"
 
@@ -85,6 +87,24 @@ thread_local uint64_t tl_dec_misses = 0;
 thread_local uint64_t tl_dec_bypass = 0;
 
 thread_local bool tl_in_tick_batch = false;
+core::BudgetTrial trial{};
+std::filesystem::path trial_file;
+void record_trial(int64_t now,int64_t frequency,bool valid,bool daily) {
+    if(!trial.add(now,frequency,valid,daily))return;
+    const int i=trial.block-1;
+    core::log_info("[SpeedTrial] block={}/8 budget={} ms/day={:.2f} days/s={:.4f} excluded_days={}",
+        i+1,trial.sequence[i],trial.ms[i]/5,5000.0/trial.ms[i],trial.rejected);
+    if(trial.winner){
+        bool saved=false;
+        try{
+            std::ofstream out(trial_file);
+            out<<trial.winner<<std::endl;
+            saved=out.good();
+        }catch(...){}
+        core::log_info("[SpeedTrial] selected={} A60_days/s={:.4f} B100_days/s={:.4f} saved={}",
+            trial.winner,5000.0/trial.score(60),5000.0/trial.score(100),saved);
+    }
+}
 
 inline bool sample_live_frame_state(int64_t now_qpc, core::Speed5FrameState& out) noexcept {
     if (!g_frame_state_offsets_valid) return false;
@@ -154,6 +174,7 @@ void __fastcall detour_tick_command_execute(void* cmd) {
 
         core::Speed5FrameState st{};
         if (!sample_live_frame_state(now, st)) {
+            if(g_p3_cfg.speed5_budget_trial && h_after>h_before)trial.clean=false;
             break;
         }
         st.tick_advanced = (h_after > h_before);
@@ -162,8 +183,17 @@ void __fastcall detour_tick_command_execute(void* cmd) {
         const double elapsed_ms = static_cast<double>(now - batch_t0) * qpc_to_ms;
         const double est_next_ms = prof.ema_hourly_ms();
 
+        auto pacing=g_p3_cfg;
+        if(g_p3_cfg.speed5_budget_trial){
+            pacing.speed5_frame_budget_ms=trial.budget();
+            if(!trial.winner && st.tick_advanced){
+                const bool valid=st.num_players<=1 && st.game_speed==4 && !st.is_paused &&
+                    !st.is_modal_blocked && !st.input_pending && h_after==h_before+1;
+                record_trial(now,prof.qpc_frequency(),valid,st.daily_occurred);
+            }
+        }
         const auto dec = core::evaluate_speed5_next_tick(
-            g_p3_cfg, ticks_done, elapsed_ms, est_next_ms, st);
+            pacing, ticks_done, elapsed_ms, est_next_ms, st);
 
         if (!dec.should_continue) {
             if (ticks_done > 1) {
@@ -326,9 +356,16 @@ void phase3_on_daily_update_end() noexcept {
 void install_phase3_hooks(
     const core::Config& cfg,
     const threading::CpuTopology& topo,
-    bool mimalloc_active) {
+    bool mimalloc_active, const std::filesystem::path& out_dir) {
 
     g_p3_cfg = cfg.phase3;
+    if(g_p3_cfg.speed5_budget_trial){
+        trial_file=out_dir / "speed5_trial_v3.txt";
+        std::ifstream saved(trial_file);
+        int value=0;
+        if(saved>>value && (value==60 || value==100))trial.winner=value;
+        core::log_info("[SpeedTrial] starting={} saved_choice={} blocks=8 days/block=5",trial.budget(),trial.winner);
+    }
     const int64_t freq = profiling::TraceProfiler::instance().qpc_frequency();
     g_fresh_window_ticks = freq * 2; // 2.0s liveness freshness window
     g_alert_min_interval_qpc = (freq * static_cast<int64_t>(cfg.phase3.speed5_alert_interval_ms)) / 1000;
@@ -402,7 +439,7 @@ void install_phase3_hooks(
                         reinterpret_cast<void*>(&detour_tick_command_execute), g_hook_tick_cmd_execute)) {
                         core::log_info(
                             "[Phase3] Speed-5 Frame-Budget Pacing active (SP-only, budget={:.1f}ms, max_ticks={}, stop_on_daily={})",
-                            cfg.phase3.speed5_frame_budget_ms,
+                            g_p3_cfg.speed5_budget_trial ? double(trial.budget()) : cfg.phase3.speed5_frame_budget_ms,
                             cfg.phase3.speed5_max_ticks_per_frame,
                             cfg.phase3.stop_batch_on_daily);
                     }

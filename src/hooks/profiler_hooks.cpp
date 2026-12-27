@@ -193,6 +193,7 @@ void report_window() {
     last_hour=current;
     for(size_t i=0;i<kSlotCount;++i){
         const auto t=g_bd_stats[i].total_qpc.load(std::memory_order_relaxed);
+        if(i>=kSlotTopLevelCount && t==0)continue;
         core::log_info("[HourWindow] day={} {} ms/hour={:.4f}",d,g_bd_stats[i].name,static_cast<double>(t-previous[i])*scale);
         previous[i]=t;
     }
@@ -326,6 +327,11 @@ void install_profiler_hooks(const core::Config& cfg, const threading::CpuTopolog
         g_bd_stats[kXRaySupply12BFD80].name = "XRay::Supply_0x12bfd80";
         g_bd_stats[kXRaySupply12B8A20].name = "XRay::Supply_0x12b8a20";
 
+        // Keep the top-level and SupplyStage probes. Full XRay costs millions of shared counter updates.
+        if(!cfg.profiling.enable_scope_trace) {
+            core::log_info("[ProfileLite] top-level and supply stages active; deep XRay off");
+            return;
+        }
         try_hook(g_bd_stats[kXRayComp1].name, sigs::kComp1_7472d0, reinterpret_cast<void*>(&detour_bd_1<kXRayComp1>), g_bd_hooks[kXRayComp1]);
         try_hook(g_bd_stats[kXRayComp2].name, sigs::kComp2_746b60, reinterpret_cast<void*>(&detour_bd_1<kXRayComp2>), g_bd_hooks[kXRayComp2]);
         try_hook(g_bd_stats[kXRayComp3].name, sigs::kComp3_f8ce90, reinterpret_cast<void*>(&detour_bd_1<kXRayComp3>), g_bd_hooks[kXRayComp3]);

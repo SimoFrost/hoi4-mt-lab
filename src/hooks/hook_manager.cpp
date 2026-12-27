@@ -130,7 +130,7 @@ void initialize_plugin(const std::filesystem::path& game_dir) {
     install_phase2_hooks(cfg);
 
     // 4) Phase 3 Speed-5 Frame-Budget Pacing, Daily DAG Concurrency & Overhaul Mod Trigger Cache
-    install_phase3_hooks(cfg, topo, mimalloc_active);
+    install_phase3_hooks(cfg, topo, mimalloc_active, out_dir);
 
     // 4b) Phase 4B Surgical Zero-RNG Simulation Leaf Accelerators
     install_phase4_leaf_hooks(cfg.phase4);

@@ -1,6 +1,7 @@
 #include "core/aob_scanner.hpp"
 #include "core/config.hpp"
 #include "core/supply_window.hpp"
+#include "core/budget_trial.hpp"
 #include "core/conflict_guard.hpp"
 #include "core/crash_guard.hpp"
 #include "core/offset_resolver.hpp"
@@ -598,6 +599,26 @@ int main() {
         w={};w.begin(sample(0));
         for(unsigned j=1;j<=55;++j)w.mark(sample(j),j,0,0);
         EXPECT(w.used==48 && w.overflow==7);
+    }
+    {
+        std::cout<<"[TEST] SpeedTrial crossover, exclusion, freeze\n";
+        for(int faster:{60,100}){
+            hoi4mt::core::BudgetTrial t;
+            int64_t now=1;
+            t.add(now,1000,true,true);
+            for(int j=0;j<24;j++)t.add(now+=50,1000,j!=4,j==23);
+            for(int j=0;j<24;j++)t.add(now+=j==5?3000:50,1000,true,j==23);
+            EXPECT(t.rejected==2 && !t.days);
+            for(int i=0;i<8;i++){
+                EXPECT(t.budget()==t.sequence[i]);
+                for(int j=1;j<=120;j++){
+                    now+=(t.budget()==faster?50:70);
+                    EXPECT(t.add(now,1000,true,j%24==0)==(j==120));
+                }
+            }
+            EXPECT(t.winner==faster && t.budget()==faster);
+            EXPECT(!t.add(now+1,1000,true,true) && t.block==8);
+        }
     }
     test_aob_scanner();
     test_topology();

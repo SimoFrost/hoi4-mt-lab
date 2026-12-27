@@ -12,7 +12,7 @@ namespace hoi4mt::hooks {
 void install_phase3_hooks(
     const core::Config& cfg,
     const threading::CpuTopology& topo,
-    bool mimalloc_active);
+    bool mimalloc_active, const std::filesystem::path& out_dir);
 
 void shutdown_phase3_hooks();
 

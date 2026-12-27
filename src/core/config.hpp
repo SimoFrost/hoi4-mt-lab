@@ -58,6 +58,7 @@ struct Phase2Config {
 struct Phase3Config {
     // Pillar 3A: Adaptive Speed-5 Frame-Budget Tick Pacing (Singleplayer only)
     bool enable_speed5_frame_pacing = true;
+    bool speed5_budget_trial = false;
     double speed5_frame_budget_ms = 42.0;    // Empirically optimal knee: ~21-32 FPS UI while cutting render overhead 45-83%
     int speed5_max_ticks_per_frame = 6;      // Hard cap on ticks per render frame (1 = vanilla)
     bool stop_batch_on_daily = true;         // Always yield to render right after 00:00 DailyUpdate

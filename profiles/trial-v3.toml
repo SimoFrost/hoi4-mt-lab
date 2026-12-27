@@ -1,0 +1,150 @@
+# ============================================================================
+# HOI4-MT 原生多线程优化插件配置文件 (v0.4.0 - Phase 1 + 2 + 3 + 4)
+# 放置于 Hearts of Iron IV 根目录（与 hoi4.exe、version.dll 同级）
+# 修改后重启游戏生效；所有优化项均可单独开关，便于 A/B 对比与排错。
+# ============================================================================
+
+[general]
+# 总开关：设为 false 时插件完全休眠，仅透传 version.dll
+enabled = true
+
+# 日志级别：debug | info | warn | error
+log_level = "info"
+
+# 自动安全模式熔断阈值：连续异常崩溃达到该次数后，下次启动自动禁用全部游戏补丁
+safe_mode_crash_threshold = 2
+
+# 稳定运行达到该秒数后自动清零连续崩溃计数
+stable_uptime_reset_seconds = 60
+
+# 冲突防撞开关：false（推荐）= 检测到第三方原生性能插件（如 plugins\hoi4_perf_accel.dll）时
+# 本插件自动进入安全休眠透传，避免双 mimalloc 堆冲突导致崩溃；请勿在未关闭对方堆接管时设为 true
+allow_third_party_perf_coexist = false
+
+[allocator]
+# 仿 Victoria 3 使用 mimalloc 接管 hoi4.exe 全部静态 CRT 堆分配，消除多线程堆锁竞争
+enable_mimalloc = true
+
+[threading]
+# 启用 CPU 拓扑感知（识别 Intel P/E 大小核与 AMD 多 CCD L3 缓存域）与核心亲和性绑定
+enable_topology_affinity = true
+
+# 将主模拟线程绑定到主 CCD 的首个 P 核（减少 Windows 调度器跨核迁移造成的 L1/L2 缓存失效）
+pin_main_thread = true
+
+# 工作线程数量：0 = 按 CPU 拓扑自动选择最优数量；正整数 = 手动指定（建议 4 ~ 16）
+worker_threads = 0
+
+# 优先使用性能核（Intel P-Core），避免慢速 E-Core 拖慢并行屏障尾部
+prefer_p_cores = true
+
+# 优先把高同步开销任务收敛到单个 L3 CCD（在 AMD 7950X/9950X 等双 CCD 上减少跨 CCD 延迟）
+prefer_single_ccd = true
+
+# 是否允许工作线程扩展到同核心的 SMT/超线程逻辑核
+# 实测表明：在 8 核及以上 CPU 上配合活跃期短自旋，关闭 SMT（严格 1 线程/物理核）可消除超线程管线争抢并显著提速
+allow_smt = true
+
+# 重塑 CPdxParallelForDescriptor 静态分块（jobType==0）为动态细粒度分块，消除大国长尾
+enable_dynamic_chunking = true
+
+# 每个线程切分的动态块倍率（默认 4，即 8 线程切 32 块，实现自动负载均衡）
+parallel_for_chunks_per_thread = 4
+
+# 触发动态细分的最小元素数阈值（过小循环保持原样避免调度开销）
+parallel_for_min_items = 8
+
+# 修复 CTaskSystem::AddTask 仅唤醒 numTasks/2 个工作线程的问题
+enable_wake_all_fix = true
+
+# 在 WorkerSleep 陷入内核 SleepConditionVariableSRW 前进行活跃期短自旋，降低 5 速高频屏障延迟
+enable_hybrid_spin_wait = true
+
+# 活跃 Tick 期间最大自旋等待微秒数（默认 80us；游戏暂停超过 50ms 后自动归零不占 CPU）
+spin_microseconds = 20
+
+# 内部统一 Work-Stealing 池线程数（0 = 自动，供 Phase 2/3 并行任务与任务图复用）
+unified_pool_threads = 0
+
+[profiling]
+# 记录 HourlyUpdate / DailyUpdate 耗时分布（Mean / P50 / P95 / P99 / Max / 0点尖峰）
+enable_tick_metrics = true
+
+# 挂钩 HOI4 内置 CProfileScope 导出完整 Perfetto / Chrome Tracing 时间轴 JSON
+# （日常游玩建议保持 false 零开销；性能剖析/寻找 Phase 2 热点时改为 true）
+enable_scope_trace = false
+
+# 逐项统计 HourlyUpdate 内部 10 个顶层子系统真实耗时占比（用于 Phase 2 热点定位）
+enable_hourly_breakdown = true
+
+# 启用 scope_trace 时，每线程环形缓冲最大事件数
+trace_max_events_per_thread = 65536
+
+# 每经过多少个游戏日向日志输出一次实时汇总统计
+summary_log_interval_days = 30
+
+# 日志、崩溃转储与 Perfetto 跟踪输出目录（相对 hoi4.exe 目录）
+output_dir = "hoi4mt_logs"
+
+[phase2]
+# 智能 PdxParallelFor 批量自适应：
+# - 针对极小循环（<= pfor_serial_threshold 项）跳过线程屏障直接内联执行
+# - enable_balanced_chunking 针对 jobType==1 (balanced) 细化分块（8 核实测默认关闭更佳，多核高核数 CPU 可尝试开启）
+enable_smart_pfor_batching = true
+enable_balanced_chunking = false
+balanced_chunks_per_thread = 8
+pfor_fine_batch_threshold = 4096
+pfor_fine_max_chunk = 32
+pfor_serial_threshold = 2
+
+# 只读并行期零锁邻接规则 Epoch 缓存（针对高频 CAdjacencyRule_Check，实测 87%~90% 命中率）
+# 严格仅在 CSupplySystem::UpdateSupply 与 AIUpdate 只读阶段激活，离开阶段立即失效，100% 确定性
+enable_readonly_trigger_cache = true
+
+# AI 最长耗时优先（LPT）动态调度：按每国家 CAICore 历史 EMA 耗时降序优先派发大国，消除单大国 100ms 尾部拖累
+enable_ai_lpt_scheduling = true
+
+[phase3]
+# 5 速自适应帧预算解耦（仿 Victoria 3 帧/模拟解耦，严格仅限单人模式）：
+# 在保证 UI 与镜头流畅（默认单帧预算 32ms ≈ 30 FPS）的前提下，每帧连续推进多小时模拟，
+# 消除原版“每推进 1 小时强制完整 3D 渲染与 DX11 Present”造成的 35%~70% 真实墙钟浪费。
+# 检测到暂停、弹窗、联机、切回 1-4 速或任意键盘鼠标输入时立即零延迟中断。
+enable_speed5_frame_pacing = true
+
+# 单帧允许投入模拟的最大预算毫秒数（默认 42.0ms 为实测帕累托拐点：后期约 21 FPS / 前中期约 32 FPS，
+# 且任意点击/按键零延迟瞬间恢复满帧；偏好更高 5 速后台帧率可降至 32.0）
+speed5_frame_budget_ms = 60.0
+speed5_budget_trial = true
+
+# 单帧最多连续执行的模拟 Tick 上限（1 = 等价原版 1 Tick/帧；推荐 4 ~ 6）
+speed5_max_ticks_per_frame = 8
+
+# 遇到 00:00 DailyUpdate 后立即结束本帧批处理并交还渲染，防止 0 点尖峰叠加
+stop_batch_on_daily = true
+
+# 单人 5 速无按键输入时，将高频 alert_manager_update 节流到每 N 毫秒执行一次（100ms = 10Hz，0 = 禁用）
+# 暂停、1-4 速或有键鼠输入时立即恢复原版逐帧刷新
+speed5_alert_interval_ms = 200
+
+# DailyUpdate 跨子系统 DAG 并行（AirDaily || NavyDaily，零 RNG / 零共享写集 / 严格屏障汇合）
+enable_daily_dag_concurrency = true
+
+# 大修 Mod 纯读脚本触发器 Epoch 缓存（CDecision::IsAvailable，实测 87% 命中率）
+# 严格仅在 Supply / AI 只读并行期激活，离开阶段立即失效，100% 确定性
+enable_mod_trigger_cache = true
+
+[phase4]
+# 禁用 Win11 后台/切屏 EcoQoS 节能降频，确保 5 速模拟线程始终以高性能档位运行（零 Hook）
+enable_anti_bg_throttle = true
+
+# Phase-0 启动期零特征码 VFS 文件探测缓存（加速冷启动与大型 Mod 载入，首个游戏小时到来时自动摘除并释放内存）
+enable_startup_vfs_cache = true
+
+# 使用支持运行时 CPUID 派发（SSE2 保底 / AVX2+PCLMULQDQ 自动提速）的 zlib-ng 加速 .hoi4 存读档压缩与解压（100% 兼容原版存档）
+enable_zlib_ng_bridge = true
+
+# 零随机数、0-LSB 严格位级等价的模拟数学叶函数无锁查表缓存（定点数开方 Sqrt + 地图距离查表）
+enable_leaf_math_cache = true
+
+# 运行时 CPUID 派发（SSE2/AVX2）的核心模拟叶函数加速（CModifier::GetValue / CVariableMap::Find，直击大修 Mod 热点）
+enable_leaf_simd_accel = true
