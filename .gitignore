@@ -1,0 +1,11 @@
+/build*/
+/target/
+*.obj
+*.dll
+*.exe
+*.lib
+*.pdb
+*.exp
+*.hoi4
+.env
+/hoi4mt_logs/
