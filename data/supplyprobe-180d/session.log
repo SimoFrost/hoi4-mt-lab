@@ -1,0 +1,1004 @@
+[2026-12-27 18:42:46.553] [INFO ] [T:15336] ==================================================================
+[2026-12-27 18:42:46.554] [INFO ] [T:15336] HOI4-MT v0.4.0 (Phase 1+2+3+4) initializing in <GAME_DIR>
+[2026-12-27 18:42:46.555] [INFO ] [T:15336] [Topology] 6P/0E physical cores (12 logical), 1 L3 cluster(s) [primary=#0], hybrid=no, main_cpu=0, prioritized_workers=5
+[2026-12-27 18:42:46.555] [INFO ] [T:15336] [PowerGuard] Win11 anti-throttle: eco_qos_disabled=true, timer_throttle_disabled=true
+[2026-12-27 18:42:46.652] [INFO ] [T:15336] [Allocator] mimalloc v219 active! Hooked CRT RVAs: free=0x25fd4b0, malloc=0x25fd4ec, calloc=0x25ff9a0, realloc=0x2606138, msize=0x2609524
+[2026-12-27 18:42:46.652] [INFO ] [T:15336] [StartupVFS] Phase-0 Zero-Signature IAT cache active (GetFileAttributesExW=true, FindFirstFileW=true); will auto-detach & reclaim memory on 1st HourlyTick.
+[2026-12-27 18:42:46.809] [INFO ] [T:15336] [Compression] zlib-ng 2.2.4 Deflate bridge active! (init2=0x24d3eb0, def=0x24d3460, reset=0x24d4130, end=0x24d3de0)
+[2026-12-27 18:42:46.809] [INFO ] [T:15336] [Compression] zlib-ng 2.2.4 Inflate bridge active! (init2=0x24d65d0, init=0x24d6730, inf=0x24d4d50, reset=0x24d6850, end=0x24d6570)
+[2026-12-27 18:42:46.832] [INFO ] [T:15336] [Scheduler] Hooked GetCoreCount @ RVA 0x2560e20
+[2026-12-27 18:42:46.832] [INFO ] [T:15336] [Scheduler] Topology target: 5 worker threads (+1 main = 6 total)
+[2026-12-27 18:42:46.860] [INFO ] [T:15336] [OffsetResolver] CTaskWorker offsets auto-resolved: index=+0x38, priority=+0x3c
+[2026-12-27 18:42:46.888] [INFO ] [T:15336] [Scheduler] Hooked CTaskWorker_Entry @ RVA 0x2563c70
+[2026-12-27 18:42:46.928] [INFO ] [T:15336] [Scheduler] Hooked CPdxParallelForDescriptor_ctor @ RVA 0x257d960
+[2026-12-27 18:42:46.968] [INFO ] [T:15336] [Scheduler] Hooked CTaskSystem_WakeWorkers @ RVA 0x25620c0
+[2026-12-27 18:42:46.984] [INFO ] [T:15336] [OffsetResolver] WakeSignal::state offset auto-resolved: +0x98
+[2026-12-27 18:42:46.996] [INFO ] [T:15336] [Scheduler] Hooked CTaskWorker_Sleep @ RVA 0x2561fe0
+[2026-12-27 18:42:46.997] [INFO ] [T:15336] [LPT] Rust/OpenCL bridge v1 threshold=4096
+[2026-12-27 18:42:46.997] [INFO ] [T:15336] [SupplyProbe v2] enabled=true pacing=upstream-EMA
+[2026-12-27 18:42:47.047] [INFO ] [T:15336] [Phase2] Hooked CSupplySystem_UpdateSupply @ RVA 0xf4f230
+[2026-12-27 18:42:47.056] [INFO ] [T:15336] [Phase2] Hooked CGameState_AIUpdate @ RVA 0x1ee730
+[2026-12-27 18:42:47.074] [INFO ] [T:15336] [Phase2] Hooked CAICore_UpdateParallel @ RVA 0x20dd890
+[2026-12-27 18:42:47.104] [INFO ] [T:15336] [Phase2] Hooked CAdjacencyRule_Check @ RVA 0x15eb620
+[2026-12-27 18:42:47.218] [INFO ] [T:15336] [OffsetResolver] Phase 3A offsets auto-resolved: GS.speed=+0x4bc, GS.num_players=+0x104, Idler.is_paused=+0x6c1, Idler.modal_paused=+0x6c4
+[2026-12-27 18:42:47.280] [INFO ] [T:15336] [Phase3] Hooked CInGameIdler_Idle @ RVA 0xe46a70
+[2026-12-27 18:42:47.311] [INFO ] [T:15336] [Phase3] Hooked CGameState_UpdateSpeedTimer @ RVA 0x206b30
+[2026-12-27 18:42:47.337] [INFO ] [T:15336] [Phase3] Hooked CTickCommand_Execute @ RVA 0xf8a980
+[2026-12-27 18:42:47.337] [INFO ] [T:15336] [Phase3] Speed-5 Frame-Budget Pacing active (SP-only, budget=60.0ms, max_ticks=8, stop_on_daily=true)
+[2026-12-27 18:42:47.366] [INFO ] [T:15336] [Phase3] Hooked CAlertManager_Update @ RVA 0xb6f770
+[2026-12-27 18:42:47.366] [INFO ] [T:15336] [Phase3] Speed-5 Alert Throttling active (interval=200ms, instant on pause/input)
+[2026-12-27 18:42:47.406] [INFO ] [T:15336] [OffsetResolver] Phase 3B offset auto-resolved: GS.strategic_navy=+0x698
+[2026-12-27 18:42:47.434] [INFO ] [T:15336] [Phase3] Hooked CStrategicNavy_DailyUpdate @ RVA 0xf1c450
+[2026-12-27 18:42:47.496] [INFO ] [T:15336] [Phase3] Hooked CStrategicAir_DailyUpdate @ RVA 0xcb1100
+[2026-12-27 18:42:47.496] [INFO ] [T:15336] [Phase3] Daily DAG Concurrency active (AirDaily || NavyDaily, 1-worker DAG pool).
+[2026-12-27 18:42:47.519] [INFO ] [T:15336] [Phase3] Hooked CDecision_IsAvailable @ RVA 0x77af20
+[2026-12-27 18:42:47.519] [INFO ] [T:15336] [Phase4B] Runtime CPUID dispatch selected: AVX2 (256-bit)
+[2026-12-27 18:42:47.534] [INFO ] [T:15336] [Phase4B] Precomputed exact RO SqrtInt LUT[0..65535] (512 KB shared, 0-LSB bit-exact; sqrt(100)=1000005)
+[2026-12-27 18:42:47.546] [INFO ] [T:15336] [Phase4B] Hooked CFixedPoint_SqrtInt @ RVA 0x257d750
+[2026-12-27 18:42:47.572] [INFO ] [T:15336] [OffsetResolver] CModifierDef layout auto-resolved: global_ptr_rva=0x33edb50, stride=0x78, dlc=+0x68, flags=+0x60
+[2026-12-27 18:42:47.592] [INFO ] [T:15336] [Phase4B] Hooked CModifier_GetValue @ RVA 0x5a68b0
+[2026-12-27 18:42:47.610] [INFO ] [T:15336] [Phase4B] Hooked CVariableMap_Find @ RVA 0x233bd70
+[2026-12-27 18:42:47.639] [INFO ] [T:15336] [Profiler] Hooked CGameState_HourlyUpdate @ RVA 0x1f55f0
+[2026-12-27 18:42:47.651] [INFO ] [T:15336] [Profiler] Hooked CGameState_DailyUpdate @ RVA 0x1eb200
+[2026-12-27 18:42:47.711] [INFO ] [T:15336] [Profiler] Hooked Hourly::CombatCareer_0xf93c90 @ RVA 0xf93c90
+[2026-12-27 18:42:47.772] [INFO ] [T:15336] [Profiler] Hooked Hourly::Weather_0xfa4720 @ RVA 0xfa4720
+[2026-12-27 18:42:47.800] [INFO ] [T:15336] [Profiler] Hooked Hourly::StrategicAir_0xcb8d10 @ RVA 0xcb8d10
+[2026-12-27 18:42:47.830] [INFO ] [T:15336] [Profiler] Hooked Hourly::StrategicNavy_0xf20b00 @ RVA 0xf20b00
+[2026-12-27 18:42:47.858] [INFO ] [T:15336] [Profiler] Hooked Hourly::DoCountryHourlyUpdates_0x1eebb0 @ RVA 0x1eebb0
+[2026-12-27 18:42:47.919] [INFO ] [T:15336] [Profiler] Hooked Hourly::SerialSub_0xc10400 @ RVA 0xc10400
+[2026-12-27 18:42:47.948] [INFO ] [T:15336] [Profiler] Hooked Hourly::Faction_0xe02ee0 @ RVA 0xe02ee0
+[2026-12-27 18:42:47.972] [INFO ] [T:15336] [Profiler] Hooked Hourly::SerialSub_0x6db740 @ RVA 0x6db740
+[2026-12-27 18:42:47.989] [INFO ] [T:15336] [Profiler] Hooked XRay::Comp1_0x7472d0 @ RVA 0x7472d0
+[2026-12-27 18:42:47.997] [INFO ] [T:15336] [Profiler] Hooked XRay::Comp2_0x746b60 @ RVA 0x746b60
+[2026-12-27 18:42:48.014] [INFO ] [T:15336] [Profiler] Hooked XRay::Comp3_0xf8ce90 @ RVA 0xf8ce90
+[2026-12-27 18:42:48.034] [INFO ] [T:15336] [Profiler] Hooked XRay::Comp4_0xedfad0 @ RVA 0xedfad0
+[2026-12-27 18:42:48.054] [INFO ] [T:15336] [Profiler] Hooked XRay::Comp5_0x7622c0 @ RVA 0x7622c0
+[2026-12-27 18:42:48.072] [INFO ] [T:15336] [Profiler] Hooked XRay::Comp6_0x746c50 @ RVA 0x746c50
+[2026-12-27 18:42:48.089] [INFO ] [T:15336] [Profiler] Hooked XRay::UnitsA_0x7612e0 @ RVA 0x7612e0
+[2026-12-27 18:42:48.097] [INFO ] [T:15336] [Profiler] Hooked XRay::UnitsB_0x1184710 @ RVA 0x1184710
+[2026-12-27 18:42:48.114] [INFO ] [T:15336] [Profiler] Hooked XRay::Supply_0xf4e170 @ RVA 0xf4e170
+[2026-12-27 18:42:48.161] [INFO ] [T:15336] [Profiler] Hooked XRay::Supply_0xf4e650 @ RVA 0xf4e650
+[2026-12-27 18:42:48.190] [INFO ] [T:15336] [Profiler] Hooked XRay::Supply_0x12bfd80 @ RVA 0x12bfd80
+[2026-12-27 18:42:48.251] [INFO ] [T:15336] [Profiler] Hooked XRay::Supply_0x12b8a20 @ RVA 0x12b8a20
+[2026-12-27 18:42:48.251] [INFO ] [T:15336] HOI4-MT Phase 1+2+3+4 initialization complete.
+[2026-12-27 18:45:02.342] [INFO ] [T:15336] [StartupVFS] Auto-detached at +135.69s & reclaimed 262144 attr / 0 neg-dir entries | GetFileAttributesExW hits=214239 misses=1726571 (11.0% hit) bypass=72962 | FindFirstFileW calls=8920 neg_hits=0
+[2026-12-27 18:45:02.342] [INFO ] [T:15336] [Profiler] Pinned HOI4 main simulation thread (TID=15336) to logical CPU 0 (ok=true)
+[2026-12-27 18:45:02.686] [INFO ] [T:15336] [STARTUP] First HourlyTick reached at +135.787s
+[2026-12-27 18:45:02.686] [INFO ] [T:15336] [CrashGuard] Stable uptime (60s) reached; crash counter reset to 0.
+[2026-12-27 18:45:02.744] [INFO ] [T:15336] [LPT] CPU=1 GPU=0 max_tasks=38 threshold=4096
+[2026-12-27 18:45:09.213] [INFO ] [T:15336] [SupplyWindow] hour=115 passes=120 sites=21 dropped=0 ms/pass=13.3559
+[2026-12-27 18:45:09.213] [INFO ] [T:15336] [SupplyStage] hour=115 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00203 share=0.02 caller_ms/pass=0.00000 caller_Mcycles/pass=0.00475 max_ms=0.0230
+[2026-12-27 18:45:09.213] [INFO ] [T:15336] [SupplyStage] hour=115 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.11997 share=0.90 caller_ms/pass=0.00000 caller_Mcycles/pass=0.26136 max_ms=0.3013
+[2026-12-27 18:45:09.213] [INFO ] [T:15336] [SupplyStage] hour=115 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.22686 share=1.70 caller_ms/pass=0.00000 caller_Mcycles/pass=0.49801 max_ms=0.4093
+[2026-12-27 18:45:09.213] [INFO ] [T:15336] [SupplyStage] hour=115 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.48663 share=3.64 caller_ms/pass=0.26042 caller_Mcycles/pass=1.07873 max_ms=0.8987
+[2026-12-27 18:45:09.213] [INFO ] [T:15336] [SupplyStage] hour=115 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.36752 share=2.75 caller_ms/pass=0.26042 caller_Mcycles/pass=0.81015 max_ms=0.7290
+[2026-12-27 18:45:09.213] [INFO ] [T:15336] [SupplyStage] hour=115 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.14044 share=1.05 caller_ms/pass=0.13021 caller_Mcycles/pass=0.31039 max_ms=0.4505
+[2026-12-27 18:45:09.213] [INFO ] [T:15336] [SupplyStage] hour=115 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.05805 share=0.43 caller_ms/pass=0.13021 caller_Mcycles/pass=0.12887 max_ms=0.1649
+[2026-12-27 18:45:09.213] [INFO ] [T:15336] [SupplyStage] hour=115 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.29569 share=2.21 caller_ms/pass=0.00000 caller_Mcycles/pass=0.65310 max_ms=0.4932
+[2026-12-27 18:45:09.213] [INFO ] [T:15336] [SupplyStage] hour=115 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.36130 share=17.68 caller_ms/pass=2.86458 caller_Mcycles/pass=4.74857 max_ms=30.2483
+[2026-12-27 18:45:09.213] [INFO ] [T:15336] [SupplyStage] hour=115 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.10112 share=0.76 caller_ms/pass=0.13021 caller_Mcycles/pass=0.22641 max_ms=0.1792
+[2026-12-27 18:45:09.213] [INFO ] [T:15336] [SupplyStage] hour=115 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.45475 share=3.40 caller_ms/pass=0.39062 caller_Mcycles/pass=1.02788 max_ms=0.7975
+[2026-12-27 18:45:09.213] [INFO ] [T:15336] [SupplyStage] hour=115 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.18063 share=1.35 caller_ms/pass=0.13021 caller_Mcycles/pass=0.40190 max_ms=0.4866
+[2026-12-27 18:45:09.213] [INFO ] [T:15336] [SupplyStage] hour=115 rva=0x00f50ac0 job=2 calls=120 items=79.8 ms/pass=0.35372 share=2.65 caller_ms/pass=0.26042 caller_Mcycles/pass=0.53317 max_ms=4.1467
+[2026-12-27 18:45:09.213] [INFO ] [T:15336] [SupplyStage] hour=115 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.09767 share=0.73 caller_ms/pass=0.39062 caller_Mcycles/pass=0.21394 max_ms=0.1817
+[2026-12-27 18:45:09.213] [INFO ] [T:15336] [SupplyStage] hour=115 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=3.98618 share=29.85 caller_ms/pass=3.38542 caller_Mcycles/pass=8.55746 max_ms=11.3901
+[2026-12-27 18:45:09.213] [INFO ] [T:15336] [SupplyStage] hour=115 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.82905 share=6.21 caller_ms/pass=0.13021 caller_Mcycles/pass=1.41609 max_ms=21.9796
+[2026-12-27 18:45:09.213] [INFO ] [T:15336] [SupplyStage] hour=115 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.88454 share=6.62 caller_ms/pass=0.78125 caller_Mcycles/pass=2.00409 max_ms=1.4286
+[2026-12-27 18:45:09.213] [INFO ] [T:15336] [SupplyStage] hour=115 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.27877 share=2.09 caller_ms/pass=0.13021 caller_Mcycles/pass=0.62840 max_ms=0.4137
+[2026-12-27 18:45:09.213] [INFO ] [T:15336] [SupplyStage] hour=115 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.43460 share=3.25 caller_ms/pass=0.52083 caller_Mcycles/pass=0.97829 max_ms=1.8849
+[2026-12-27 18:45:09.213] [INFO ] [T:15336] [SupplyStage] hour=115 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.40000 share=10.48 caller_ms/pass=1.17188 caller_Mcycles/pass=3.16523 max_ms=2.2373
+[2026-12-27 18:45:09.213] [INFO ] [T:15336] [SupplyStage] hour=115 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.29640 share=2.22 caller_ms/pass=0.39062 caller_Mcycles/pass=0.66917 max_ms=0.7523
+[2026-12-27 18:45:21.887] [INFO ] [T:15336] [SupplyWindow] hour=235 passes=120 sites=21 dropped=0 ms/pass=13.1785
+[2026-12-27 18:45:21.887] [INFO ] [T:15336] [SupplyStage] hour=235 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00176 share=0.01 caller_ms/pass=0.00000 caller_Mcycles/pass=0.00448 max_ms=0.0085
+[2026-12-27 18:45:21.887] [INFO ] [T:15336] [SupplyStage] hour=235 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.12664 share=0.96 caller_ms/pass=0.00000 caller_Mcycles/pass=0.28975 max_ms=0.5827
+[2026-12-27 18:45:21.887] [INFO ] [T:15336] [SupplyStage] hour=235 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.24760 share=1.88 caller_ms/pass=0.26042 caller_Mcycles/pass=0.55482 max_ms=1.0970
+[2026-12-27 18:45:21.887] [INFO ] [T:15336] [SupplyStage] hour=235 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.50577 share=3.84 caller_ms/pass=0.39062 caller_Mcycles/pass=1.13525 max_ms=1.1404
+[2026-12-27 18:45:21.887] [INFO ] [T:15336] [SupplyStage] hour=235 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.44905 share=3.41 caller_ms/pass=0.39062 caller_Mcycles/pass=1.01344 max_ms=5.5498
+[2026-12-27 18:45:21.887] [INFO ] [T:15336] [SupplyStage] hour=235 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.13494 share=1.02 caller_ms/pass=0.13021 caller_Mcycles/pass=0.30313 max_ms=0.3136
+[2026-12-27 18:45:21.887] [INFO ] [T:15336] [SupplyStage] hour=235 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.05765 share=0.44 caller_ms/pass=0.26042 caller_Mcycles/pass=0.13300 max_ms=0.1637
+[2026-12-27 18:45:21.887] [INFO ] [T:15336] [SupplyStage] hour=235 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.33400 share=2.53 caller_ms/pass=0.26042 caller_Mcycles/pass=0.75571 max_ms=1.6505
+[2026-12-27 18:45:21.887] [INFO ] [T:15336] [SupplyStage] hour=235 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.15406 share=16.35 caller_ms/pass=2.34375 caller_Mcycles/pass=4.93402 max_ms=4.4929
+[2026-12-27 18:45:21.887] [INFO ] [T:15336] [SupplyStage] hour=235 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.10426 share=0.79 caller_ms/pass=0.13021 caller_Mcycles/pass=0.24645 max_ms=0.2808
+[2026-12-27 18:45:21.887] [INFO ] [T:15336] [SupplyStage] hour=235 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.46175 share=3.50 caller_ms/pass=0.00000 caller_Mcycles/pass=1.04344 max_ms=1.3214
+[2026-12-27 18:45:21.887] [INFO ] [T:15336] [SupplyStage] hour=235 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.18400 share=1.40 caller_ms/pass=0.00000 caller_Mcycles/pass=0.41798 max_ms=0.5762
+[2026-12-27 18:45:21.887] [INFO ] [T:15336] [SupplyStage] hour=235 rva=0x00f50ac0 job=2 calls=120 items=45.0 ms/pass=0.25631 share=1.94 caller_ms/pass=0.13021 caller_Mcycles/pass=0.59184 max_ms=1.0906
+[2026-12-27 18:45:21.887] [INFO ] [T:15336] [SupplyStage] hour=235 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.10308 share=0.78 caller_ms/pass=0.13021 caller_Mcycles/pass=0.23791 max_ms=0.4786
+[2026-12-27 18:45:21.887] [INFO ] [T:15336] [SupplyStage] hour=235 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.04541 share=30.70 caller_ms/pass=3.64583 caller_Mcycles/pass=9.14654 max_ms=17.6620
+[2026-12-27 18:45:21.887] [INFO ] [T:15336] [SupplyStage] hour=235 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.64232 share=4.87 caller_ms/pass=0.52083 caller_Mcycles/pass=1.46468 max_ms=1.1000
+[2026-12-27 18:45:21.887] [INFO ] [T:15336] [SupplyStage] hour=235 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.88090 share=6.68 caller_ms/pass=0.26042 caller_Mcycles/pass=2.00567 max_ms=1.5338
+[2026-12-27 18:45:21.887] [INFO ] [T:15336] [SupplyStage] hour=235 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.27849 share=2.11 caller_ms/pass=0.26042 caller_Mcycles/pass=0.64305 max_ms=0.4449
+[2026-12-27 18:45:21.887] [INFO ] [T:15336] [SupplyStage] hour=235 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.43149 share=3.27 caller_ms/pass=0.26042 caller_Mcycles/pass=0.97960 max_ms=1.8790
+[2026-12-27 18:45:21.887] [INFO ] [T:15336] [SupplyStage] hour=235 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.48738 share=11.29 caller_ms/pass=1.17188 caller_Mcycles/pass=3.37930 max_ms=2.5613
+[2026-12-27 18:45:21.888] [INFO ] [T:15336] [SupplyStage] hour=235 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.29164 share=2.21 caller_ms/pass=0.65104 caller_Mcycles/pass=0.67366 max_ms=0.5242
+[2026-12-27 18:45:31.924] [INFO ] [T:15336] [SupplyWindow] hour=355 passes=120 sites=21 dropped=0 ms/pass=13.1817
+[2026-12-27 18:45:31.925] [INFO ] [T:15336] [SupplyStage] hour=355 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00187 share=0.01 caller_ms/pass=0.13021 caller_Mcycles/pass=0.00476 max_ms=0.0108
+[2026-12-27 18:45:31.925] [INFO ] [T:15336] [SupplyStage] hour=355 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.12809 share=0.97 caller_ms/pass=0.00000 caller_Mcycles/pass=0.27396 max_ms=0.7298
+[2026-12-27 18:45:31.925] [INFO ] [T:15336] [SupplyStage] hour=355 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.23994 share=1.82 caller_ms/pass=0.13021 caller_Mcycles/pass=0.51275 max_ms=0.5977
+[2026-12-27 18:45:31.925] [INFO ] [T:15336] [SupplyStage] hour=355 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.49460 share=3.75 caller_ms/pass=0.65104 caller_Mcycles/pass=1.05208 max_ms=1.3408
+[2026-12-27 18:45:31.925] [INFO ] [T:15336] [SupplyStage] hour=355 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.44484 share=3.37 caller_ms/pass=0.39062 caller_Mcycles/pass=0.97500 max_ms=2.6530
+[2026-12-27 18:45:31.925] [INFO ] [T:15336] [SupplyStage] hour=355 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.14250 share=1.08 caller_ms/pass=0.00000 caller_Mcycles/pass=0.31587 max_ms=0.4502
+[2026-12-27 18:45:31.925] [INFO ] [T:15336] [SupplyStage] hour=355 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.06077 share=0.46 caller_ms/pass=0.00000 caller_Mcycles/pass=0.13634 max_ms=0.2071
+[2026-12-27 18:45:31.925] [INFO ] [T:15336] [SupplyStage] hour=355 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.32389 share=2.46 caller_ms/pass=0.13021 caller_Mcycles/pass=0.69874 max_ms=1.0485
+[2026-12-27 18:45:31.925] [INFO ] [T:15336] [SupplyStage] hour=355 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.27237 share=17.24 caller_ms/pass=1.69271 caller_Mcycles/pass=5.14731 max_ms=4.7863
+[2026-12-27 18:45:31.925] [INFO ] [T:15336] [SupplyStage] hour=355 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.10538 share=0.80 caller_ms/pass=0.13021 caller_Mcycles/pass=0.24483 max_ms=0.3122
+[2026-12-27 18:45:31.925] [INFO ] [T:15336] [SupplyStage] hour=355 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.46011 share=3.49 caller_ms/pass=0.39062 caller_Mcycles/pass=1.03550 max_ms=1.2100
+[2026-12-27 18:45:31.925] [INFO ] [T:15336] [SupplyStage] hour=355 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.18050 share=1.37 caller_ms/pass=0.26042 caller_Mcycles/pass=0.40912 max_ms=0.5149
+[2026-12-27 18:45:31.925] [INFO ] [T:15336] [SupplyStage] hour=355 rva=0x00f50ac0 job=2 calls=120 items=45.0 ms/pass=0.26559 share=2.01 caller_ms/pass=0.13021 caller_Mcycles/pass=0.58602 max_ms=2.0692
+[2026-12-27 18:45:31.925] [INFO ] [T:15336] [SupplyStage] hour=355 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.10527 share=0.80 caller_ms/pass=0.26042 caller_Mcycles/pass=0.23256 max_ms=0.3053
+[2026-12-27 18:45:31.925] [INFO ] [T:15336] [SupplyStage] hour=355 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.02294 share=30.52 caller_ms/pass=3.64583 caller_Mcycles/pass=8.88797 max_ms=9.7640
+[2026-12-27 18:45:31.925] [INFO ] [T:15336] [SupplyStage] hour=355 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.70508 share=5.35 caller_ms/pass=0.78125 caller_Mcycles/pass=1.54881 max_ms=2.9045
+[2026-12-27 18:45:31.925] [INFO ] [T:15336] [SupplyStage] hour=355 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.88827 share=6.74 caller_ms/pass=0.78125 caller_Mcycles/pass=1.96747 max_ms=1.5587
+[2026-12-27 18:45:31.925] [INFO ] [T:15336] [SupplyStage] hour=355 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.28397 share=2.15 caller_ms/pass=0.39062 caller_Mcycles/pass=0.63394 max_ms=0.5522
+[2026-12-27 18:45:31.925] [INFO ] [T:15336] [SupplyStage] hour=355 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.44380 share=3.37 caller_ms/pass=0.26042 caller_Mcycles/pass=0.98530 max_ms=2.0656
+[2026-12-27 18:45:31.925] [INFO ] [T:15336] [SupplyStage] hour=355 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.29750 share=9.84 caller_ms/pass=1.30208 caller_Mcycles/pass=2.96419 max_ms=2.8007
+[2026-12-27 18:45:31.925] [INFO ] [T:15336] [SupplyStage] hour=355 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.31446 share=2.39 caller_ms/pass=0.13021 caller_Mcycles/pass=0.69091 max_ms=1.2734
+[2026-12-27 18:45:42.024] [INFO ] [T:15336] [SupplyWindow] hour=475 passes=120 sites=21 dropped=0 ms/pass=13.6799
+[2026-12-27 18:45:42.024] [INFO ] [T:15336] [SupplyStage] hour=475 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00184 share=0.01 caller_ms/pass=0.26042 caller_Mcycles/pass=0.00486 max_ms=0.0031
+[2026-12-27 18:45:42.024] [INFO ] [T:15336] [SupplyStage] hour=475 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.13687 share=1.00 caller_ms/pass=0.13021 caller_Mcycles/pass=0.31422 max_ms=0.7071
+[2026-12-27 18:45:42.024] [INFO ] [T:15336] [SupplyStage] hour=475 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.27974 share=2.04 caller_ms/pass=0.26042 caller_Mcycles/pass=0.61006 max_ms=1.7959
+[2026-12-27 18:45:42.024] [INFO ] [T:15336] [SupplyStage] hour=475 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.53951 share=3.94 caller_ms/pass=0.00000 caller_Mcycles/pass=1.19926 max_ms=1.2333
+[2026-12-27 18:45:42.024] [INFO ] [T:15336] [SupplyStage] hour=475 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.40982 share=3.00 caller_ms/pass=0.78125 caller_Mcycles/pass=0.92416 max_ms=1.3062
+[2026-12-27 18:45:42.024] [INFO ] [T:15336] [SupplyStage] hour=475 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.14807 share=1.08 caller_ms/pass=0.13021 caller_Mcycles/pass=0.32673 max_ms=0.5005
+[2026-12-27 18:45:42.024] [INFO ] [T:15336] [SupplyStage] hour=475 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.05924 share=0.43 caller_ms/pass=0.26042 caller_Mcycles/pass=0.13749 max_ms=0.1434
+[2026-12-27 18:45:42.024] [INFO ] [T:15336] [SupplyStage] hour=475 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.32088 share=2.35 caller_ms/pass=0.26042 caller_Mcycles/pass=0.72315 max_ms=0.9819
+[2026-12-27 18:45:42.024] [INFO ] [T:15336] [SupplyStage] hour=475 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.25017 share=16.45 caller_ms/pass=2.08333 caller_Mcycles/pass=5.09777 max_ms=4.4663
+[2026-12-27 18:45:42.024] [INFO ] [T:15336] [SupplyStage] hour=475 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.11140 share=0.81 caller_ms/pass=0.26042 caller_Mcycles/pass=0.25346 max_ms=0.4293
+[2026-12-27 18:45:42.024] [INFO ] [T:15336] [SupplyStage] hour=475 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.46717 share=3.42 caller_ms/pass=0.39062 caller_Mcycles/pass=1.06414 max_ms=0.9266
+[2026-12-27 18:45:42.024] [INFO ] [T:15336] [SupplyStage] hour=475 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.18810 share=1.37 caller_ms/pass=0.39062 caller_Mcycles/pass=0.42298 max_ms=0.8293
+[2026-12-27 18:45:42.024] [INFO ] [T:15336] [SupplyStage] hour=475 rva=0x00f50ac0 job=2 calls=120 items=45.0 ms/pass=0.26318 share=1.92 caller_ms/pass=0.13021 caller_Mcycles/pass=0.58688 max_ms=0.7371
+[2026-12-27 18:45:42.024] [INFO ] [T:15336] [SupplyStage] hour=475 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.10493 share=0.77 caller_ms/pass=0.13021 caller_Mcycles/pass=0.23968 max_ms=0.3977
+[2026-12-27 18:45:42.024] [INFO ] [T:15336] [SupplyStage] hour=475 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.10098 share=29.98 caller_ms/pass=3.51562 caller_Mcycles/pass=9.14428 max_ms=12.1391
+[2026-12-27 18:45:42.024] [INFO ] [T:15336] [SupplyStage] hour=475 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.66751 share=4.88 caller_ms/pass=0.26042 caller_Mcycles/pass=1.47731 max_ms=1.5412
+[2026-12-27 18:45:42.024] [INFO ] [T:15336] [SupplyStage] hour=475 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.82758 share=6.05 caller_ms/pass=0.52083 caller_Mcycles/pass=1.86364 max_ms=1.5414
+[2026-12-27 18:45:42.024] [INFO ] [T:15336] [SupplyStage] hour=475 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.27595 share=2.02 caller_ms/pass=0.13021 caller_Mcycles/pass=0.62388 max_ms=0.7500
+[2026-12-27 18:45:42.024] [INFO ] [T:15336] [SupplyStage] hour=475 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.42078 share=3.08 caller_ms/pass=1.30208 caller_Mcycles/pass=0.96685 max_ms=0.6155
+[2026-12-27 18:45:42.024] [INFO ] [T:15336] [SupplyStage] hour=475 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.16426 share=8.51 caller_ms/pass=0.26042 caller_Mcycles/pass=2.66322 max_ms=1.7803
+[2026-12-27 18:45:42.024] [INFO ] [T:15336] [SupplyStage] hour=475 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.94195 share=6.89 caller_ms/pass=1.43229 caller_Mcycles/pass=2.18112 max_ms=21.3255
+[2026-12-27 18:45:51.215] [INFO ] [T:15336] [SupplyWindow] hour=595 passes=120 sites=21 dropped=0 ms/pass=13.9303
+[2026-12-27 18:45:51.215] [INFO ] [T:15336] [SupplyStage] hour=595 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00205 share=0.01 caller_ms/pass=0.26042 caller_Mcycles/pass=0.00528 max_ms=0.0101
+[2026-12-27 18:45:51.215] [INFO ] [T:15336] [SupplyStage] hour=595 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.14740 share=1.06 caller_ms/pass=0.00000 caller_Mcycles/pass=0.32387 max_ms=1.0178
+[2026-12-27 18:45:51.215] [INFO ] [T:15336] [SupplyStage] hour=595 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.26579 share=1.91 caller_ms/pass=0.00000 caller_Mcycles/pass=0.57147 max_ms=1.0170
+[2026-12-27 18:45:51.215] [INFO ] [T:15336] [SupplyStage] hour=595 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.52833 share=3.79 caller_ms/pass=0.39062 caller_Mcycles/pass=1.17066 max_ms=1.1976
+[2026-12-27 18:45:51.215] [INFO ] [T:15336] [SupplyStage] hour=595 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.45397 share=3.26 caller_ms/pass=0.78125 caller_Mcycles/pass=0.97958 max_ms=1.5086
+[2026-12-27 18:45:51.215] [INFO ] [T:15336] [SupplyStage] hour=595 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.21598 share=1.55 caller_ms/pass=0.00000 caller_Mcycles/pass=0.43874 max_ms=5.2979
+[2026-12-27 18:45:51.215] [INFO ] [T:15336] [SupplyStage] hour=595 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.06471 share=0.46 caller_ms/pass=0.13021 caller_Mcycles/pass=0.13722 max_ms=0.2994
+[2026-12-27 18:45:51.216] [INFO ] [T:15336] [SupplyStage] hour=595 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.33023 share=2.37 caller_ms/pass=0.00000 caller_Mcycles/pass=0.71499 max_ms=0.9942
+[2026-12-27 18:45:51.216] [INFO ] [T:15336] [SupplyStage] hour=595 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.44726 share=17.57 caller_ms/pass=1.69271 caller_Mcycles/pass=5.27643 max_ms=6.0678
+[2026-12-27 18:45:51.216] [INFO ] [T:15336] [SupplyStage] hour=595 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.10946 share=0.79 caller_ms/pass=0.26042 caller_Mcycles/pass=0.25436 max_ms=0.2015
+[2026-12-27 18:45:51.216] [INFO ] [T:15336] [SupplyStage] hour=595 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.49290 share=3.54 caller_ms/pass=0.13021 caller_Mcycles/pass=1.10872 max_ms=0.9565
+[2026-12-27 18:45:51.216] [INFO ] [T:15336] [SupplyStage] hour=595 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.20556 share=1.48 caller_ms/pass=0.13021 caller_Mcycles/pass=0.44416 max_ms=1.9149
+[2026-12-27 18:45:51.216] [INFO ] [T:15336] [SupplyStage] hour=595 rva=0x00f50ac0 job=2 calls=120 items=45.0 ms/pass=0.27799 share=2.00 caller_ms/pass=0.13021 caller_Mcycles/pass=0.57991 max_ms=1.0301
+[2026-12-27 18:45:51.216] [INFO ] [T:15336] [SupplyStage] hour=595 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.11356 share=0.82 caller_ms/pass=0.13021 caller_Mcycles/pass=0.25504 max_ms=0.6175
+[2026-12-27 18:45:51.216] [INFO ] [T:15336] [SupplyStage] hour=595 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.32733 share=31.06 caller_ms/pass=3.12500 caller_Mcycles/pass=9.12759 max_ms=7.1631
+[2026-12-27 18:45:51.216] [INFO ] [T:15336] [SupplyStage] hour=595 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.78491 share=5.63 caller_ms/pass=0.78125 caller_Mcycles/pass=1.55135 max_ms=3.7966
+[2026-12-27 18:45:51.216] [INFO ] [T:15336] [SupplyStage] hour=595 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.89027 share=6.39 caller_ms/pass=0.65104 caller_Mcycles/pass=1.92391 max_ms=2.4262
+[2026-12-27 18:45:51.216] [INFO ] [T:15336] [SupplyStage] hour=595 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.28644 share=2.06 caller_ms/pass=0.52083 caller_Mcycles/pass=0.63610 max_ms=0.7732
+[2026-12-27 18:45:51.216] [INFO ] [T:15336] [SupplyStage] hour=595 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.46552 share=3.34 caller_ms/pass=0.26042 caller_Mcycles/pass=1.01713 max_ms=1.2960
+[2026-12-27 18:45:51.216] [INFO ] [T:15336] [SupplyStage] hour=595 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.21388 share=8.71 caller_ms/pass=0.78125 caller_Mcycles/pass=2.74785 max_ms=2.5564
+[2026-12-27 18:45:51.216] [INFO ] [T:15336] [SupplyStage] hour=595 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.30675 share=2.20 caller_ms/pass=0.13021 caller_Mcycles/pass=0.71024 max_ms=0.5303
+[2026-12-27 18:45:59.520] [INFO ] [T:15336] [METRICS:INTERVAL] Hourly(n=715): mean=41.099ms p50=31.961ms p95=98.889ms p99=160.060ms max=1580.207ms | Daily(n=30): mean=95.081ms p50=90.198ms p95=113.562ms p99=114.015ms max=203.435ms | EstSim=1081.46ms/day (0.92 days/s), Wall=1606.20ms/day (0.62 real days/s), DailySpike=2.3x
+[2026-12-27 18:45:59.520] [INFO ] [T:15336] [HourWindow] day=30 Hourly::CombatCareer_0xf93c90 ms/hour=0.0000
+[2026-12-27 18:45:59.520] [INFO ] [T:15336] [HourWindow] day=30 Hourly::Sub10K_16PFor_0xf4f230 ms/hour=13.4909
+[2026-12-27 18:45:59.520] [INFO ] [T:15336] [HourWindow] day=30 Hourly::Weather_0xfa4720 ms/hour=0.4632
+[2026-12-27 18:45:59.520] [INFO ] [T:15336] [HourWindow] day=30 Hourly::StrategicAir_0xcb8d10 ms/hour=0.4862
+[2026-12-27 18:45:59.520] [INFO ] [T:15336] [HourWindow] day=30 Hourly::StrategicNavy_0xf20b00 ms/hour=0.4563
+[2026-12-27 18:45:59.520] [INFO ] [T:15336] [HourWindow] day=30 Hourly::DoCountryHourlyUpdates_0x1eebb0 ms/hour=16.4847
+[2026-12-27 18:45:59.520] [INFO ] [T:15336] [HourWindow] day=30 Hourly::SerialSub_0xc10400 ms/hour=0.0030
+[2026-12-27 18:45:59.520] [INFO ] [T:15336] [HourWindow] day=30 Hourly::Faction_0xe02ee0 ms/hour=1.8107
+[2026-12-27 18:45:59.520] [INFO ] [T:15336] [HourWindow] day=30 Hourly::AIUpdate_0x1ee730 ms/hour=7.0595
+[2026-12-27 18:45:59.520] [INFO ] [T:15336] [HourWindow] day=30 Hourly::SerialSub_0x6db740 ms/hour=0.0019
+[2026-12-27 18:45:59.520] [INFO ] [T:15336] [HourWindow] day=30 XRay::Comp1_0x7472d0 ms/hour=1.6530
+[2026-12-27 18:45:59.520] [INFO ] [T:15336] [HourWindow] day=30 XRay::Comp2_0x746b60 ms/hour=0.0026
+[2026-12-27 18:45:59.520] [INFO ] [T:15336] [HourWindow] day=30 XRay::Comp3_0xf8ce90 ms/hour=0.8066
+[2026-12-27 18:45:59.520] [INFO ] [T:15336] [HourWindow] day=30 XRay::Comp4_0xedfad0 ms/hour=0.2203
+[2026-12-27 18:45:59.520] [INFO ] [T:15336] [HourWindow] day=30 XRay::Comp5_0x7622c0 ms/hour=0.0037
+[2026-12-27 18:45:59.520] [INFO ] [T:15336] [HourWindow] day=30 XRay::Comp6_0x746c50 ms/hour=0.2056
+[2026-12-27 18:45:59.520] [INFO ] [T:15336] [HourWindow] day=30 XRay::UnitsA_0x7612e0 ms/hour=2.6852
+[2026-12-27 18:45:59.520] [INFO ] [T:15336] [HourWindow] day=30 XRay::UnitsB_0x1184710 ms/hour=0.2731
+[2026-12-27 18:45:59.520] [INFO ] [T:15336] [HourWindow] day=30 XRay::Supply_0xf4e170 ms/hour=0.0044
+[2026-12-27 18:45:59.520] [INFO ] [T:15336] [HourWindow] day=30 XRay::Supply_0xf4e650 ms/hour=0.0025
+[2026-12-27 18:45:59.520] [INFO ] [T:15336] [HourWindow] day=30 XRay::Supply_0x12bfd80 ms/hour=0.0897
+[2026-12-27 18:45:59.520] [INFO ] [T:15336] [HourWindow] day=30 XRay::Supply_0x12b8a20 ms/hour=0.0160
+[2026-12-27 18:45:59.554] [INFO ] [T:15336] [SupplyWindow] hour=715 passes=120 sites=21 dropped=0 ms/pass=13.1721
+[2026-12-27 18:45:59.554] [INFO ] [T:15336] [SupplyStage] hour=715 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00194 share=0.01 caller_ms/pass=0.39062 caller_Mcycles/pass=0.00490 max_ms=0.0122
+[2026-12-27 18:45:59.554] [INFO ] [T:15336] [SupplyStage] hour=715 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.12750 share=0.97 caller_ms/pass=0.00000 caller_Mcycles/pass=0.28637 max_ms=0.4869
+[2026-12-27 18:45:59.554] [INFO ] [T:15336] [SupplyStage] hour=715 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.26313 share=2.00 caller_ms/pass=0.26042 caller_Mcycles/pass=0.53779 max_ms=1.1812
+[2026-12-27 18:45:59.554] [INFO ] [T:15336] [SupplyStage] hour=715 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.52929 share=4.02 caller_ms/pass=0.13021 caller_Mcycles/pass=1.08591 max_ms=1.9300
+[2026-12-27 18:45:59.554] [INFO ] [T:15336] [SupplyStage] hour=715 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.43950 share=3.34 caller_ms/pass=0.13021 caller_Mcycles/pass=0.94931 max_ms=1.7001
+[2026-12-27 18:45:59.554] [INFO ] [T:15336] [SupplyStage] hour=715 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.15013 share=1.14 caller_ms/pass=0.13021 caller_Mcycles/pass=0.31895 max_ms=0.3960
+[2026-12-27 18:45:59.554] [INFO ] [T:15336] [SupplyStage] hour=715 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.06531 share=0.50 caller_ms/pass=0.26042 caller_Mcycles/pass=0.13952 max_ms=0.4531
+[2026-12-27 18:45:59.554] [INFO ] [T:15336] [SupplyStage] hour=715 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.35175 share=2.67 caller_ms/pass=0.00000 caller_Mcycles/pass=0.71856 max_ms=2.8349
+[2026-12-27 18:45:59.554] [INFO ] [T:15336] [SupplyStage] hour=715 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.28908 share=17.38 caller_ms/pass=1.30208 caller_Mcycles/pass=5.04636 max_ms=4.7004
+[2026-12-27 18:45:59.554] [INFO ] [T:15336] [SupplyStage] hour=715 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.10959 share=0.83 caller_ms/pass=0.52083 caller_Mcycles/pass=0.24782 max_ms=0.2738
+[2026-12-27 18:45:59.554] [INFO ] [T:15336] [SupplyStage] hour=715 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.47811 share=3.63 caller_ms/pass=0.26042 caller_Mcycles/pass=1.07774 max_ms=1.3954
+[2026-12-27 18:45:59.554] [INFO ] [T:15336] [SupplyStage] hour=715 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.18291 share=1.39 caller_ms/pass=0.13021 caller_Mcycles/pass=0.41708 max_ms=0.4956
+[2026-12-27 18:45:59.554] [INFO ] [T:15336] [SupplyStage] hour=715 rva=0x00f50ac0 job=2 calls=120 items=45.0 ms/pass=0.25520 share=1.94 caller_ms/pass=0.26042 caller_Mcycles/pass=0.57013 max_ms=0.6932
+[2026-12-27 18:45:59.554] [INFO ] [T:15336] [SupplyStage] hour=715 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.10786 share=0.82 caller_ms/pass=0.00000 caller_Mcycles/pass=0.23907 max_ms=0.6485
+[2026-12-27 18:45:59.554] [INFO ] [T:15336] [SupplyStage] hour=715 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.14140 share=31.44 caller_ms/pass=2.47396 caller_Mcycles/pass=8.89014 max_ms=7.9674
+[2026-12-27 18:45:59.554] [INFO ] [T:15336] [SupplyStage] hour=715 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.65838 share=5.00 caller_ms/pass=1.04167 caller_Mcycles/pass=1.46685 max_ms=1.2792
+[2026-12-27 18:45:59.554] [INFO ] [T:15336] [SupplyStage] hour=715 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.81399 share=6.18 caller_ms/pass=0.78125 caller_Mcycles/pass=1.81561 max_ms=1.7294
+[2026-12-27 18:45:59.554] [INFO ] [T:15336] [SupplyStage] hour=715 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.27603 share=2.10 caller_ms/pass=0.13021 caller_Mcycles/pass=0.62364 max_ms=0.6521
+[2026-12-27 18:45:59.554] [INFO ] [T:15336] [SupplyStage] hour=715 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.45426 share=3.45 caller_ms/pass=0.13021 caller_Mcycles/pass=0.98980 max_ms=1.3487
+[2026-12-27 18:45:59.554] [INFO ] [T:15336] [SupplyStage] hour=715 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.17025 share=8.88 caller_ms/pass=1.17188 caller_Mcycles/pass=2.66446 max_ms=2.1972
+[2026-12-27 18:45:59.554] [INFO ] [T:15336] [SupplyStage] hour=715 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.30650 share=2.33 caller_ms/pass=0.65104 caller_Mcycles/pass=0.69176 max_ms=0.6210
+[2026-12-27 18:45:59.828] [INFO ] [T:15336] [LPT] CPU=720 GPU=0 max_tasks=38 threshold=4096
+[2026-12-27 18:46:07.485] [INFO ] [T:15336] [SupplyWindow] hour=835 passes=120 sites=21 dropped=0 ms/pass=12.6370
+[2026-12-27 18:46:07.485] [INFO ] [T:15336] [SupplyStage] hour=835 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00208 share=0.02 caller_ms/pass=0.26042 caller_Mcycles/pass=0.00504 max_ms=0.0129
+[2026-12-27 18:46:07.485] [INFO ] [T:15336] [SupplyStage] hour=835 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.12244 share=0.97 caller_ms/pass=0.13021 caller_Mcycles/pass=0.28283 max_ms=0.2712
+[2026-12-27 18:46:07.485] [INFO ] [T:15336] [SupplyStage] hour=835 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.24963 share=1.98 caller_ms/pass=0.65104 caller_Mcycles/pass=0.55159 max_ms=0.6104
+[2026-12-27 18:46:07.485] [INFO ] [T:15336] [SupplyStage] hour=835 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.51764 share=4.10 caller_ms/pass=0.65104 caller_Mcycles/pass=1.14884 max_ms=1.1048
+[2026-12-27 18:46:07.485] [INFO ] [T:15336] [SupplyStage] hour=835 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.40125 share=3.18 caller_ms/pass=0.65104 caller_Mcycles/pass=0.88533 max_ms=0.8380
+[2026-12-27 18:46:07.485] [INFO ] [T:15336] [SupplyStage] hour=835 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.13971 share=1.11 caller_ms/pass=0.39062 caller_Mcycles/pass=0.31204 max_ms=0.3547
+[2026-12-27 18:46:07.485] [INFO ] [T:15336] [SupplyStage] hour=835 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.05683 share=0.45 caller_ms/pass=0.00000 caller_Mcycles/pass=0.13238 max_ms=0.1234
+[2026-12-27 18:46:07.485] [INFO ] [T:15336] [SupplyStage] hour=835 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.31765 share=2.51 caller_ms/pass=0.00000 caller_Mcycles/pass=0.69983 max_ms=1.2403
+[2026-12-27 18:46:07.485] [INFO ] [T:15336] [SupplyStage] hour=835 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.19555 share=17.37 caller_ms/pass=1.69271 caller_Mcycles/pass=4.94472 max_ms=3.7620
+[2026-12-27 18:46:07.485] [INFO ] [T:15336] [SupplyStage] hour=835 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.11098 share=0.88 caller_ms/pass=0.26042 caller_Mcycles/pass=0.23747 max_ms=0.6176
+[2026-12-27 18:46:07.485] [INFO ] [T:15336] [SupplyStage] hour=835 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.47166 share=3.73 caller_ms/pass=0.13021 caller_Mcycles/pass=1.05202 max_ms=1.0325
+[2026-12-27 18:46:07.485] [INFO ] [T:15336] [SupplyStage] hour=835 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.18105 share=1.43 caller_ms/pass=0.13021 caller_Mcycles/pass=0.40300 max_ms=0.6869
+[2026-12-27 18:46:07.485] [INFO ] [T:15336] [SupplyStage] hour=835 rva=0x00f50ac0 job=2 calls=120 items=45.0 ms/pass=0.24843 share=1.97 caller_ms/pass=0.26042 caller_Mcycles/pass=0.55643 max_ms=0.4662
+[2026-12-27 18:46:07.485] [INFO ] [T:15336] [SupplyStage] hour=835 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.10058 share=0.80 caller_ms/pass=0.00000 caller_Mcycles/pass=0.22882 max_ms=0.1636
+[2026-12-27 18:46:07.485] [INFO ] [T:15336] [SupplyStage] hour=835 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=3.93428 share=31.13 caller_ms/pass=2.47396 caller_Mcycles/pass=8.76927 max_ms=7.5678
+[2026-12-27 18:46:07.485] [INFO ] [T:15336] [SupplyStage] hour=835 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.64683 share=5.12 caller_ms/pass=0.26042 caller_Mcycles/pass=1.45600 max_ms=1.9490
+[2026-12-27 18:46:07.485] [INFO ] [T:15336] [SupplyStage] hour=835 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.79379 share=6.28 caller_ms/pass=0.78125 caller_Mcycles/pass=1.82340 max_ms=1.2762
+[2026-12-27 18:46:07.485] [INFO ] [T:15336] [SupplyStage] hour=835 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.26860 share=2.13 caller_ms/pass=0.26042 caller_Mcycles/pass=0.60967 max_ms=0.4252
+[2026-12-27 18:46:07.485] [INFO ] [T:15336] [SupplyStage] hour=835 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.41757 share=3.30 caller_ms/pass=0.52083 caller_Mcycles/pass=0.94093 max_ms=0.5936
+[2026-12-27 18:46:07.485] [INFO ] [T:15336] [SupplyStage] hour=835 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.16736 share=9.24 caller_ms/pass=0.26042 caller_Mcycles/pass=2.66361 max_ms=1.9080
+[2026-12-27 18:46:07.486] [INFO ] [T:15336] [SupplyStage] hour=835 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.29313 share=2.32 caller_ms/pass=0.52083 caller_Mcycles/pass=0.66282 max_ms=1.1802
+[2026-12-27 18:46:16.552] [INFO ] [T:15336] [SupplyWindow] hour=955 passes=120 sites=21 dropped=0 ms/pass=12.8005
+[2026-12-27 18:46:16.552] [INFO ] [T:15336] [SupplyStage] hour=955 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00166 share=0.01 caller_ms/pass=0.13021 caller_Mcycles/pass=0.00436 max_ms=0.0028
+[2026-12-27 18:46:16.552] [INFO ] [T:15336] [SupplyStage] hour=955 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.11927 share=0.93 caller_ms/pass=0.00000 caller_Mcycles/pass=0.26875 max_ms=0.4604
+[2026-12-27 18:46:16.552] [INFO ] [T:15336] [SupplyStage] hour=955 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.25860 share=2.02 caller_ms/pass=0.26042 caller_Mcycles/pass=0.55551 max_ms=1.7500
+[2026-12-27 18:46:16.552] [INFO ] [T:15336] [SupplyStage] hour=955 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.52935 share=4.14 caller_ms/pass=0.00000 caller_Mcycles/pass=1.15426 max_ms=1.4928
+[2026-12-27 18:46:16.552] [INFO ] [T:15336] [SupplyStage] hour=955 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.49961 share=3.90 caller_ms/pass=0.00000 caller_Mcycles/pass=0.86180 max_ms=12.7017
+[2026-12-27 18:46:16.552] [INFO ] [T:15336] [SupplyStage] hour=955 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.13897 share=1.09 caller_ms/pass=0.13021 caller_Mcycles/pass=0.31378 max_ms=0.2541
+[2026-12-27 18:46:16.552] [INFO ] [T:15336] [SupplyStage] hour=955 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.05920 share=0.46 caller_ms/pass=0.00000 caller_Mcycles/pass=0.13192 max_ms=0.2000
+[2026-12-27 18:46:16.552] [INFO ] [T:15336] [SupplyStage] hour=955 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.32205 share=2.52 caller_ms/pass=0.13021 caller_Mcycles/pass=0.71942 max_ms=1.4113
+[2026-12-27 18:46:16.552] [INFO ] [T:15336] [SupplyStage] hour=955 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.38491 share=18.63 caller_ms/pass=1.43229 caller_Mcycles/pass=5.00916 max_ms=14.1689
+[2026-12-27 18:46:16.552] [INFO ] [T:15336] [SupplyStage] hour=955 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.10646 share=0.83 caller_ms/pass=0.00000 caller_Mcycles/pass=0.23316 max_ms=0.7558
+[2026-12-27 18:46:16.552] [INFO ] [T:15336] [SupplyStage] hour=955 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.47272 share=3.69 caller_ms/pass=0.13021 caller_Mcycles/pass=1.05641 max_ms=1.5281
+[2026-12-27 18:46:16.552] [INFO ] [T:15336] [SupplyStage] hour=955 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.17119 share=1.34 caller_ms/pass=0.39062 caller_Mcycles/pass=0.39459 max_ms=0.3226
+[2026-12-27 18:46:16.552] [INFO ] [T:15336] [SupplyStage] hour=955 rva=0x00f50ac0 job=2 calls=120 items=45.0 ms/pass=0.24701 share=1.93 caller_ms/pass=0.39062 caller_Mcycles/pass=0.56471 max_ms=0.6145
+[2026-12-27 18:46:16.552] [INFO ] [T:15336] [SupplyStage] hour=955 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.10369 share=0.81 caller_ms/pass=0.26042 caller_Mcycles/pass=0.22749 max_ms=0.4416
+[2026-12-27 18:46:16.552] [INFO ] [T:15336] [SupplyStage] hour=955 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=3.89784 share=30.45 caller_ms/pass=2.99479 caller_Mcycles/pass=8.60619 max_ms=6.7508
+[2026-12-27 18:46:16.552] [INFO ] [T:15336] [SupplyStage] hour=955 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.65361 share=5.11 caller_ms/pass=1.43229 caller_Mcycles/pass=1.45327 max_ms=1.5196
+[2026-12-27 18:46:16.552] [INFO ] [T:15336] [SupplyStage] hour=955 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.74441 share=5.82 caller_ms/pass=0.39062 caller_Mcycles/pass=1.68583 max_ms=1.2911
+[2026-12-27 18:46:16.552] [INFO ] [T:15336] [SupplyStage] hour=955 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.26421 share=2.06 caller_ms/pass=0.39062 caller_Mcycles/pass=0.59848 max_ms=0.5237
+[2026-12-27 18:46:16.552] [INFO ] [T:15336] [SupplyStage] hour=955 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.41596 share=3.25 caller_ms/pass=0.26042 caller_Mcycles/pass=0.93016 max_ms=0.7559
+[2026-12-27 18:46:16.552] [INFO ] [T:15336] [SupplyStage] hour=955 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.10957 share=8.67 caller_ms/pass=0.39062 caller_Mcycles/pass=2.52964 max_ms=1.9731
+[2026-12-27 18:46:16.552] [INFO ] [T:15336] [SupplyStage] hour=955 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.30027 share=2.35 caller_ms/pass=0.39062 caller_Mcycles/pass=0.67376 max_ms=0.6617
+[2026-12-27 18:46:24.132] [INFO ] [T:15336] [SupplyWindow] hour=1075 passes=120 sites=21 dropped=0 ms/pass=13.6059
+[2026-12-27 18:46:24.132] [INFO ] [T:15336] [SupplyStage] hour=1075 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00189 share=0.01 caller_ms/pass=0.39062 caller_Mcycles/pass=0.00482 max_ms=0.0105
+[2026-12-27 18:46:24.132] [INFO ] [T:15336] [SupplyStage] hour=1075 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.13006 share=0.96 caller_ms/pass=0.00000 caller_Mcycles/pass=0.27795 max_ms=0.5388
+[2026-12-27 18:46:24.132] [INFO ] [T:15336] [SupplyStage] hour=1075 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.26522 share=1.95 caller_ms/pass=0.00000 caller_Mcycles/pass=0.56960 max_ms=0.8490
+[2026-12-27 18:46:24.132] [INFO ] [T:15336] [SupplyStage] hour=1075 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.51533 share=3.79 caller_ms/pass=0.65104 caller_Mcycles/pass=1.15712 max_ms=1.3040
+[2026-12-27 18:46:24.132] [INFO ] [T:15336] [SupplyStage] hour=1075 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.43762 share=3.22 caller_ms/pass=0.13021 caller_Mcycles/pass=0.92843 max_ms=2.0907
+[2026-12-27 18:46:24.132] [INFO ] [T:15336] [SupplyStage] hour=1075 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.14620 share=1.07 caller_ms/pass=0.26042 caller_Mcycles/pass=0.32983 max_ms=0.4934
+[2026-12-27 18:46:24.132] [INFO ] [T:15336] [SupplyStage] hour=1075 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.06306 share=0.46 caller_ms/pass=0.00000 caller_Mcycles/pass=0.14034 max_ms=0.1809
+[2026-12-27 18:46:24.132] [INFO ] [T:15336] [SupplyStage] hour=1075 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.33164 share=2.44 caller_ms/pass=0.13021 caller_Mcycles/pass=0.74008 max_ms=1.4007
+[2026-12-27 18:46:24.132] [INFO ] [T:15336] [SupplyStage] hour=1075 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.34823 share=17.26 caller_ms/pass=2.60417 caller_Mcycles/pass=5.27626 max_ms=4.0382
+[2026-12-27 18:46:24.132] [INFO ] [T:15336] [SupplyStage] hour=1075 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.10795 share=0.79 caller_ms/pass=0.26042 caller_Mcycles/pass=0.24549 max_ms=0.2887
+[2026-12-27 18:46:24.132] [INFO ] [T:15336] [SupplyStage] hour=1075 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.47376 share=3.48 caller_ms/pass=0.39062 caller_Mcycles/pass=1.07904 max_ms=0.8521
+[2026-12-27 18:46:24.132] [INFO ] [T:15336] [SupplyStage] hour=1075 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.19610 share=1.44 caller_ms/pass=0.13021 caller_Mcycles/pass=0.44246 max_ms=1.0122
+[2026-12-27 18:46:24.132] [INFO ] [T:15336] [SupplyStage] hour=1075 rva=0x00f50ac0 job=2 calls=120 items=45.0 ms/pass=0.28501 share=2.09 caller_ms/pass=0.00000 caller_Mcycles/pass=0.58847 max_ms=2.2628
+[2026-12-27 18:46:24.132] [INFO ] [T:15336] [SupplyStage] hour=1075 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.11825 share=0.87 caller_ms/pass=0.00000 caller_Mcycles/pass=0.24676 max_ms=0.3326
+[2026-12-27 18:46:24.132] [INFO ] [T:15336] [SupplyStage] hour=1075 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.37893 share=32.18 caller_ms/pass=3.38542 caller_Mcycles/pass=9.17837 max_ms=10.9065
+[2026-12-27 18:46:24.132] [INFO ] [T:15336] [SupplyStage] hour=1075 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.74309 share=5.46 caller_ms/pass=0.52083 caller_Mcycles/pass=1.51175 max_ms=4.1108
+[2026-12-27 18:46:24.132] [INFO ] [T:15336] [SupplyStage] hour=1075 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.82810 share=6.09 caller_ms/pass=0.78125 caller_Mcycles/pass=1.84364 max_ms=1.5906
+[2026-12-27 18:46:24.132] [INFO ] [T:15336] [SupplyStage] hour=1075 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.29721 share=2.18 caller_ms/pass=0.26042 caller_Mcycles/pass=0.61649 max_ms=3.4211
+[2026-12-27 18:46:24.132] [INFO ] [T:15336] [SupplyStage] hour=1075 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.45870 share=3.37 caller_ms/pass=0.39062 caller_Mcycles/pass=1.01769 max_ms=1.0516
+[2026-12-27 18:46:24.132] [INFO ] [T:15336] [SupplyStage] hour=1075 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.18013 share=8.67 caller_ms/pass=1.04167 caller_Mcycles/pass=2.68715 max_ms=5.2219
+[2026-12-27 18:46:24.132] [INFO ] [T:15336] [SupplyStage] hour=1075 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.29941 share=2.20 caller_ms/pass=0.00000 caller_Mcycles/pass=0.68312 max_ms=0.5402
+[2026-12-27 18:46:32.053] [INFO ] [T:15336] [SupplyWindow] hour=1195 passes=120 sites=21 dropped=0 ms/pass=14.0762
+[2026-12-27 18:46:32.053] [INFO ] [T:15336] [SupplyStage] hour=1195 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00241 share=0.02 caller_ms/pass=0.39062 caller_Mcycles/pass=0.00529 max_ms=0.0515
+[2026-12-27 18:46:32.053] [INFO ] [T:15336] [SupplyStage] hour=1195 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.15782 share=1.12 caller_ms/pass=0.00000 caller_Mcycles/pass=0.32948 max_ms=1.8551
+[2026-12-27 18:46:32.053] [INFO ] [T:15336] [SupplyStage] hour=1195 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.28976 share=2.06 caller_ms/pass=0.26042 caller_Mcycles/pass=0.61393 max_ms=1.1806
+[2026-12-27 18:46:32.053] [INFO ] [T:15336] [SupplyStage] hour=1195 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.54518 share=3.87 caller_ms/pass=0.13021 caller_Mcycles/pass=1.15211 max_ms=1.6514
+[2026-12-27 18:46:32.053] [INFO ] [T:15336] [SupplyStage] hour=1195 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.46330 share=3.29 caller_ms/pass=0.52083 caller_Mcycles/pass=0.96147 max_ms=2.0095
+[2026-12-27 18:46:32.053] [INFO ] [T:15336] [SupplyStage] hour=1195 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.15841 share=1.13 caller_ms/pass=0.26042 caller_Mcycles/pass=0.33503 max_ms=0.5524
+[2026-12-27 18:46:32.053] [INFO ] [T:15336] [SupplyStage] hour=1195 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.06531 share=0.46 caller_ms/pass=0.00000 caller_Mcycles/pass=0.14576 max_ms=0.3003
+[2026-12-27 18:46:32.053] [INFO ] [T:15336] [SupplyStage] hour=1195 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.34627 share=2.46 caller_ms/pass=0.00000 caller_Mcycles/pass=0.74880 max_ms=1.4490
+[2026-12-27 18:46:32.053] [INFO ] [T:15336] [SupplyStage] hour=1195 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.38780 share=16.96 caller_ms/pass=1.82292 caller_Mcycles/pass=5.25146 max_ms=5.8730
+[2026-12-27 18:46:32.053] [INFO ] [T:15336] [SupplyStage] hour=1195 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.12905 share=0.92 caller_ms/pass=0.13021 caller_Mcycles/pass=0.25240 max_ms=1.0538
+[2026-12-27 18:46:32.053] [INFO ] [T:15336] [SupplyStage] hour=1195 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.49145 share=3.49 caller_ms/pass=0.13021 caller_Mcycles/pass=1.10033 max_ms=1.4462
+[2026-12-27 18:46:32.053] [INFO ] [T:15336] [SupplyStage] hour=1195 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.21222 share=1.51 caller_ms/pass=0.52083 caller_Mcycles/pass=0.42487 max_ms=2.3745
+[2026-12-27 18:46:32.053] [INFO ] [T:15336] [SupplyStage] hour=1195 rva=0x00f50ac0 job=2 calls=120 items=45.0 ms/pass=0.27769 share=1.97 caller_ms/pass=0.13021 caller_Mcycles/pass=0.58925 max_ms=1.2731
+[2026-12-27 18:46:32.053] [INFO ] [T:15336] [SupplyStage] hour=1195 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.12311 share=0.87 caller_ms/pass=0.00000 caller_Mcycles/pass=0.26589 max_ms=1.1726
+[2026-12-27 18:46:32.053] [INFO ] [T:15336] [SupplyStage] hour=1195 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.47968 share=31.82 caller_ms/pass=3.12500 caller_Mcycles/pass=8.94379 max_ms=13.0920
+[2026-12-27 18:46:32.053] [INFO ] [T:15336] [SupplyStage] hour=1195 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.77690 share=5.52 caller_ms/pass=0.52083 caller_Mcycles/pass=1.50500 max_ms=2.5600
+[2026-12-27 18:46:32.053] [INFO ] [T:15336] [SupplyStage] hour=1195 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.87553 share=6.22 caller_ms/pass=0.65104 caller_Mcycles/pass=1.86668 max_ms=4.1684
+[2026-12-27 18:46:32.053] [INFO ] [T:15336] [SupplyStage] hour=1195 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.27939 share=1.98 caller_ms/pass=0.00000 caller_Mcycles/pass=0.63531 max_ms=0.5387
+[2026-12-27 18:46:32.053] [INFO ] [T:15336] [SupplyStage] hour=1195 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.44415 share=3.16 caller_ms/pass=0.91146 caller_Mcycles/pass=1.00795 max_ms=0.6852
+[2026-12-27 18:46:32.053] [INFO ] [T:15336] [SupplyStage] hour=1195 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.24689 share=8.86 caller_ms/pass=1.82292 caller_Mcycles/pass=2.77697 max_ms=2.5690
+[2026-12-27 18:46:32.053] [INFO ] [T:15336] [SupplyStage] hour=1195 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.32394 share=2.30 caller_ms/pass=0.52083 caller_Mcycles/pass=0.72136 max_ms=1.0665
+[2026-12-27 18:46:39.939] [INFO ] [T:15336] [SupplyWindow] hour=1315 passes=120 sites=21 dropped=0 ms/pass=15.0488
+[2026-12-27 18:46:39.939] [INFO ] [T:15336] [SupplyStage] hour=1315 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00243 share=0.02 caller_ms/pass=0.52083 caller_Mcycles/pass=0.00569 max_ms=0.0128
+[2026-12-27 18:46:39.939] [INFO ] [T:15336] [SupplyStage] hour=1315 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.17009 share=1.13 caller_ms/pass=0.00000 caller_Mcycles/pass=0.31474 max_ms=1.7065
+[2026-12-27 18:46:39.940] [INFO ] [T:15336] [SupplyStage] hour=1315 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.31693 share=2.11 caller_ms/pass=0.00000 caller_Mcycles/pass=0.62532 max_ms=1.6880
+[2026-12-27 18:46:39.940] [INFO ] [T:15336] [SupplyStage] hour=1315 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.55577 share=3.69 caller_ms/pass=0.65104 caller_Mcycles/pass=1.19253 max_ms=2.5634
+[2026-12-27 18:46:39.940] [INFO ] [T:15336] [SupplyStage] hour=1315 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.48401 share=3.22 caller_ms/pass=0.13021 caller_Mcycles/pass=0.96892 max_ms=2.9800
+[2026-12-27 18:46:39.940] [INFO ] [T:15336] [SupplyStage] hour=1315 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.21810 share=1.45 caller_ms/pass=0.00000 caller_Mcycles/pass=0.35912 max_ms=3.9789
+[2026-12-27 18:46:39.940] [INFO ] [T:15336] [SupplyStage] hour=1315 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.09232 share=0.61 caller_ms/pass=0.13021 caller_Mcycles/pass=0.14345 max_ms=1.6651
+[2026-12-27 18:46:39.940] [INFO ] [T:15336] [SupplyStage] hour=1315 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.36678 share=2.44 caller_ms/pass=0.00000 caller_Mcycles/pass=0.79218 max_ms=1.6328
+[2026-12-27 18:46:39.940] [INFO ] [T:15336] [SupplyStage] hour=1315 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.51755 share=16.73 caller_ms/pass=2.21354 caller_Mcycles/pass=5.22013 max_ms=7.8418
+[2026-12-27 18:46:39.940] [INFO ] [T:15336] [SupplyStage] hour=1315 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.12463 share=0.83 caller_ms/pass=0.26042 caller_Mcycles/pass=0.26275 max_ms=0.6412
+[2026-12-27 18:46:39.940] [INFO ] [T:15336] [SupplyStage] hour=1315 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.53224 share=3.54 caller_ms/pass=0.13021 caller_Mcycles/pass=1.16443 max_ms=1.7040
+[2026-12-27 18:46:39.940] [INFO ] [T:15336] [SupplyStage] hour=1315 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.22235 share=1.48 caller_ms/pass=0.13021 caller_Mcycles/pass=0.45852 max_ms=1.5062
+[2026-12-27 18:46:39.940] [INFO ] [T:15336] [SupplyStage] hour=1315 rva=0x00f50ac0 job=2 calls=120 items=45.0 ms/pass=0.34517 share=2.29 caller_ms/pass=0.26042 caller_Mcycles/pass=0.62348 max_ms=4.5955
+[2026-12-27 18:46:39.940] [INFO ] [T:15336] [SupplyStage] hour=1315 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.12710 share=0.84 caller_ms/pass=0.13021 caller_Mcycles/pass=0.25443 max_ms=1.2213
+[2026-12-27 18:46:39.940] [INFO ] [T:15336] [SupplyStage] hour=1315 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.75450 share=31.59 caller_ms/pass=4.55729 caller_Mcycles/pass=9.07217 max_ms=12.3802
+[2026-12-27 18:46:39.940] [INFO ] [T:15336] [SupplyStage] hour=1315 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.80861 share=5.37 caller_ms/pass=0.78125 caller_Mcycles/pass=1.57399 max_ms=3.5770
+[2026-12-27 18:46:39.940] [INFO ] [T:15336] [SupplyStage] hour=1315 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.98619 share=6.55 caller_ms/pass=0.26042 caller_Mcycles/pass=1.98506 max_ms=5.5749
+[2026-12-27 18:46:39.940] [INFO ] [T:15336] [SupplyStage] hour=1315 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.31399 share=2.09 caller_ms/pass=0.52083 caller_Mcycles/pass=0.64460 max_ms=1.7293
+[2026-12-27 18:46:39.940] [INFO ] [T:15336] [SupplyStage] hour=1315 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.48042 share=3.19 caller_ms/pass=0.65104 caller_Mcycles/pass=1.02408 max_ms=1.8601
+[2026-12-27 18:46:39.940] [INFO ] [T:15336] [SupplyStage] hour=1315 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.30616 share=8.68 caller_ms/pass=1.56250 caller_Mcycles/pass=2.84416 max_ms=3.9012
+[2026-12-27 18:46:39.940] [INFO ] [T:15336] [SupplyStage] hour=1315 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.32348 share=2.15 caller_ms/pass=0.39062 caller_Mcycles/pass=0.72510 max_ms=0.7981
+[2026-12-27 18:46:48.171] [INFO ] [T:15336] [METRICS:INTERVAL] Hourly(n=1435): mean=40.376ms p50=32.491ms p95=76.306ms p99=154.189ms max=1580.207ms | Daily(n=60): mean=99.772ms p50=95.259ms p95=126.244ms p99=186.885ms max=203.435ms | EstSim=1068.80ms/day (0.94 days/s), Wall=1613.32ms/day (0.62 real days/s), DailySpike=2.5x
+[2026-12-27 18:46:48.171] [INFO ] [T:15336] [HourWindow] day=60 Hourly::CombatCareer_0xf93c90 ms/hour=0.0000
+[2026-12-27 18:46:48.171] [INFO ] [T:15336] [HourWindow] day=60 Hourly::Sub10K_16PFor_0xf4f230 ms/hour=13.6932
+[2026-12-27 18:46:48.171] [INFO ] [T:15336] [HourWindow] day=60 Hourly::Weather_0xfa4720 ms/hour=0.3285
+[2026-12-27 18:46:48.171] [INFO ] [T:15336] [HourWindow] day=60 Hourly::StrategicAir_0xcb8d10 ms/hour=0.5314
+[2026-12-27 18:46:48.171] [INFO ] [T:15336] [HourWindow] day=60 Hourly::StrategicNavy_0xf20b00 ms/hour=0.5317
+[2026-12-27 18:46:48.171] [INFO ] [T:15336] [HourWindow] day=60 Hourly::DoCountryHourlyUpdates_0x1eebb0 ms/hour=15.4766
+[2026-12-27 18:46:48.171] [INFO ] [T:15336] [HourWindow] day=60 Hourly::SerialSub_0xc10400 ms/hour=0.0031
+[2026-12-27 18:46:48.171] [INFO ] [T:15336] [HourWindow] day=60 Hourly::Faction_0xe02ee0 ms/hour=1.8398
+[2026-12-27 18:46:48.171] [INFO ] [T:15336] [HourWindow] day=60 Hourly::AIUpdate_0x1ee730 ms/hour=6.5080
+[2026-12-27 18:46:48.171] [INFO ] [T:15336] [HourWindow] day=60 Hourly::SerialSub_0x6db740 ms/hour=0.0020
+[2026-12-27 18:46:48.171] [INFO ] [T:15336] [HourWindow] day=60 XRay::Comp1_0x7472d0 ms/hour=0.2313
+[2026-12-27 18:46:48.171] [INFO ] [T:15336] [HourWindow] day=60 XRay::Comp2_0x746b60 ms/hour=0.0030
+[2026-12-27 18:46:48.171] [INFO ] [T:15336] [HourWindow] day=60 XRay::Comp3_0xf8ce90 ms/hour=0.8601
+[2026-12-27 18:46:48.171] [INFO ] [T:15336] [HourWindow] day=60 XRay::Comp4_0xedfad0 ms/hour=0.2232
+[2026-12-27 18:46:48.171] [INFO ] [T:15336] [HourWindow] day=60 XRay::Comp5_0x7622c0 ms/hour=0.0028
+[2026-12-27 18:46:48.171] [INFO ] [T:15336] [HourWindow] day=60 XRay::Comp6_0x746c50 ms/hour=0.2129
+[2026-12-27 18:46:48.171] [INFO ] [T:15336] [HourWindow] day=60 XRay::UnitsA_0x7612e0 ms/hour=2.7556
+[2026-12-27 18:46:48.171] [INFO ] [T:15336] [HourWindow] day=60 XRay::UnitsB_0x1184710 ms/hour=0.2851
+[2026-12-27 18:46:48.171] [INFO ] [T:15336] [HourWindow] day=60 XRay::Supply_0xf4e170 ms/hour=0.0000
+[2026-12-27 18:46:48.171] [INFO ] [T:15336] [HourWindow] day=60 XRay::Supply_0xf4e650 ms/hour=0.0000
+[2026-12-27 18:46:48.171] [INFO ] [T:15336] [HourWindow] day=60 XRay::Supply_0x12bfd80 ms/hour=0.0870
+[2026-12-27 18:46:48.171] [INFO ] [T:15336] [HourWindow] day=60 XRay::Supply_0x12b8a20 ms/hour=0.0157
+[2026-12-27 18:46:48.205] [INFO ] [T:15336] [SupplyWindow] hour=1435 passes=120 sites=21 dropped=0 ms/pass=14.0330
+[2026-12-27 18:46:48.205] [INFO ] [T:15336] [SupplyStage] hour=1435 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.01120 share=0.08 caller_ms/pass=0.00000 caller_Mcycles/pass=0.00571 max_ms=1.0970
+[2026-12-27 18:46:48.205] [INFO ] [T:15336] [SupplyStage] hour=1435 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.14361 share=1.02 caller_ms/pass=0.13021 caller_Mcycles/pass=0.31257 max_ms=0.7234
+[2026-12-27 18:46:48.205] [INFO ] [T:15336] [SupplyStage] hour=1435 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.28597 share=2.04 caller_ms/pass=0.00000 caller_Mcycles/pass=0.61211 max_ms=1.7782
+[2026-12-27 18:46:48.205] [INFO ] [T:15336] [SupplyStage] hour=1435 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.50609 share=3.61 caller_ms/pass=0.39062 caller_Mcycles/pass=1.11669 max_ms=1.7258
+[2026-12-27 18:46:48.205] [INFO ] [T:15336] [SupplyStage] hour=1435 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.46350 share=3.30 caller_ms/pass=0.39062 caller_Mcycles/pass=0.97743 max_ms=3.1167
+[2026-12-27 18:46:48.205] [INFO ] [T:15336] [SupplyStage] hour=1435 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.16299 share=1.16 caller_ms/pass=0.52083 caller_Mcycles/pass=0.33005 max_ms=0.8570
+[2026-12-27 18:46:48.205] [INFO ] [T:15336] [SupplyStage] hour=1435 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.06961 share=0.50 caller_ms/pass=0.26042 caller_Mcycles/pass=0.15185 max_ms=1.0551
+[2026-12-27 18:46:48.205] [INFO ] [T:15336] [SupplyStage] hour=1435 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.37089 share=2.64 caller_ms/pass=0.26042 caller_Mcycles/pass=0.75863 max_ms=2.8927
+[2026-12-27 18:46:48.205] [INFO ] [T:15336] [SupplyStage] hour=1435 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.39604 share=17.07 caller_ms/pass=1.82292 caller_Mcycles/pass=5.08765 max_ms=6.5816
+[2026-12-27 18:46:48.205] [INFO ] [T:15336] [SupplyStage] hour=1435 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.11812 share=0.84 caller_ms/pass=0.26042 caller_Mcycles/pass=0.24370 max_ms=0.9088
+[2026-12-27 18:46:48.205] [INFO ] [T:15336] [SupplyStage] hour=1435 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.50286 share=3.58 caller_ms/pass=0.26042 caller_Mcycles/pass=1.10463 max_ms=2.0430
+[2026-12-27 18:46:48.205] [INFO ] [T:15336] [SupplyStage] hour=1435 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.21249 share=1.51 caller_ms/pass=0.39062 caller_Mcycles/pass=0.42545 max_ms=1.2166
+[2026-12-27 18:46:48.205] [INFO ] [T:15336] [SupplyStage] hour=1435 rva=0x00f50ac0 job=2 calls=120 items=45.0 ms/pass=0.29194 share=2.08 caller_ms/pass=0.26042 caller_Mcycles/pass=0.57476 max_ms=1.4330
+[2026-12-27 18:46:48.205] [INFO ] [T:15336] [SupplyStage] hour=1435 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.11114 share=0.79 caller_ms/pass=0.00000 caller_Mcycles/pass=0.24316 max_ms=0.6056
+[2026-12-27 18:46:48.205] [INFO ] [T:15336] [SupplyStage] hour=1435 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.37298 share=31.16 caller_ms/pass=3.25521 caller_Mcycles/pass=8.80001 max_ms=9.6839
+[2026-12-27 18:46:48.205] [INFO ] [T:15336] [SupplyStage] hour=1435 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.75717 share=5.40 caller_ms/pass=0.78125 caller_Mcycles/pass=1.51290 max_ms=7.4392
+[2026-12-27 18:46:48.205] [INFO ] [T:15336] [SupplyStage] hour=1435 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.86875 share=6.19 caller_ms/pass=1.04167 caller_Mcycles/pass=1.88249 max_ms=2.7515
+[2026-12-27 18:46:48.205] [INFO ] [T:15336] [SupplyStage] hour=1435 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.28571 share=2.04 caller_ms/pass=0.26042 caller_Mcycles/pass=0.61578 max_ms=1.3424
+[2026-12-27 18:46:48.205] [INFO ] [T:15336] [SupplyStage] hour=1435 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.47954 share=3.42 caller_ms/pass=0.26042 caller_Mcycles/pass=1.07193 max_ms=2.1591
+[2026-12-27 18:46:48.205] [INFO ] [T:15336] [SupplyStage] hour=1435 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.27620 share=9.09 caller_ms/pass=1.17188 caller_Mcycles/pass=2.77191 max_ms=3.1809
+[2026-12-27 18:46:48.205] [INFO ] [T:15336] [SupplyStage] hour=1435 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.34620 share=2.47 caller_ms/pass=0.39062 caller_Mcycles/pass=0.73938 max_ms=1.5329
+[2026-12-27 18:46:48.789] [INFO ] [T:15336] [LPT] CPU=1440 GPU=0 max_tasks=38 threshold=4096
+[2026-12-27 18:46:56.486] [INFO ] [T:15336] [SupplyWindow] hour=1555 passes=120 sites=21 dropped=0 ms/pass=14.4684
+[2026-12-27 18:46:56.486] [INFO ] [T:15336] [SupplyStage] hour=1555 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00295 share=0.02 caller_ms/pass=0.39062 caller_Mcycles/pass=0.00538 max_ms=0.0665
+[2026-12-27 18:46:56.486] [INFO ] [T:15336] [SupplyStage] hour=1555 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.15105 share=1.04 caller_ms/pass=0.00000 caller_Mcycles/pass=0.31064 max_ms=0.7298
+[2026-12-27 18:46:56.486] [INFO ] [T:15336] [SupplyStage] hour=1555 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.37714 share=2.61 caller_ms/pass=0.26042 caller_Mcycles/pass=0.68416 max_ms=8.8421
+[2026-12-27 18:46:56.486] [INFO ] [T:15336] [SupplyStage] hour=1555 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.59600 share=4.12 caller_ms/pass=0.26042 caller_Mcycles/pass=1.21760 max_ms=3.4914
+[2026-12-27 18:46:56.486] [INFO ] [T:15336] [SupplyStage] hour=1555 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.49026 share=3.39 caller_ms/pass=0.39062 caller_Mcycles/pass=0.99015 max_ms=2.4227
+[2026-12-27 18:46:56.486] [INFO ] [T:15336] [SupplyStage] hour=1555 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.15740 share=1.09 caller_ms/pass=0.13021 caller_Mcycles/pass=0.33570 max_ms=0.7140
+[2026-12-27 18:46:56.486] [INFO ] [T:15336] [SupplyStage] hour=1555 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.06442 share=0.45 caller_ms/pass=0.00000 caller_Mcycles/pass=0.14358 max_ms=0.2586
+[2026-12-27 18:46:56.486] [INFO ] [T:15336] [SupplyStage] hour=1555 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.33309 share=2.30 caller_ms/pass=0.13021 caller_Mcycles/pass=0.71671 max_ms=0.7338
+[2026-12-27 18:46:56.486] [INFO ] [T:15336] [SupplyStage] hour=1555 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.44770 share=16.92 caller_ms/pass=1.69271 caller_Mcycles/pass=5.25379 max_ms=6.2321
+[2026-12-27 18:46:56.486] [INFO ] [T:15336] [SupplyStage] hour=1555 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.13467 share=0.93 caller_ms/pass=0.13021 caller_Mcycles/pass=0.26653 max_ms=1.0485
+[2026-12-27 18:46:56.486] [INFO ] [T:15336] [SupplyStage] hour=1555 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.54144 share=3.74 caller_ms/pass=0.26042 caller_Mcycles/pass=1.13489 max_ms=2.5397
+[2026-12-27 18:46:56.486] [INFO ] [T:15336] [SupplyStage] hour=1555 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.21823 share=1.51 caller_ms/pass=0.00000 caller_Mcycles/pass=0.44918 max_ms=1.3699
+[2026-12-27 18:46:56.486] [INFO ] [T:15336] [SupplyStage] hour=1555 rva=0x00f50ac0 job=2 calls=120 items=45.1 ms/pass=0.28957 share=2.00 caller_ms/pass=0.13021 caller_Mcycles/pass=0.60467 max_ms=0.9667
+[2026-12-27 18:46:56.486] [INFO ] [T:15336] [SupplyStage] hour=1555 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.11758 share=0.81 caller_ms/pass=0.00000 caller_Mcycles/pass=0.23950 max_ms=0.5214
+[2026-12-27 18:46:56.486] [INFO ] [T:15336] [SupplyStage] hour=1555 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.55899 share=31.51 caller_ms/pass=3.77604 caller_Mcycles/pass=8.71296 max_ms=15.8229
+[2026-12-27 18:46:56.486] [INFO ] [T:15336] [SupplyStage] hour=1555 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.75734 share=5.23 caller_ms/pass=1.17188 caller_Mcycles/pass=1.50443 max_ms=2.5710
+[2026-12-27 18:46:56.486] [INFO ] [T:15336] [SupplyStage] hour=1555 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.85150 share=5.89 caller_ms/pass=1.04167 caller_Mcycles/pass=1.88696 max_ms=2.1849
+[2026-12-27 18:46:56.486] [INFO ] [T:15336] [SupplyStage] hour=1555 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.31729 share=2.19 caller_ms/pass=0.65104 caller_Mcycles/pass=0.64263 max_ms=1.9106
+[2026-12-27 18:46:56.486] [INFO ] [T:15336] [SupplyStage] hour=1555 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.46383 share=3.21 caller_ms/pass=0.26042 caller_Mcycles/pass=1.03079 max_ms=0.9967
+[2026-12-27 18:46:56.486] [INFO ] [T:15336] [SupplyStage] hour=1555 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.27954 share=8.84 caller_ms/pass=1.69271 caller_Mcycles/pass=2.76036 max_ms=3.9667
+[2026-12-27 18:46:56.486] [INFO ] [T:15336] [SupplyStage] hour=1555 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.31842 share=2.20 caller_ms/pass=0.39062 caller_Mcycles/pass=0.73431 max_ms=0.9344
+[2026-12-27 18:47:04.237] [INFO ] [T:15336] [SupplyWindow] hour=1675 passes=120 sites=21 dropped=0 ms/pass=15.4726
+[2026-12-27 18:47:04.237] [INFO ] [T:15336] [SupplyStage] hour=1675 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00201 share=0.01 caller_ms/pass=0.13021 caller_Mcycles/pass=0.00526 max_ms=0.0037
+[2026-12-27 18:47:04.237] [INFO ] [T:15336] [SupplyStage] hour=1675 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.14193 share=0.92 caller_ms/pass=0.13021 caller_Mcycles/pass=0.30707 max_ms=0.3971
+[2026-12-27 18:47:04.238] [INFO ] [T:15336] [SupplyStage] hour=1675 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.29395 share=1.90 caller_ms/pass=0.13021 caller_Mcycles/pass=0.62885 max_ms=0.8092
+[2026-12-27 18:47:04.238] [INFO ] [T:15336] [SupplyStage] hour=1675 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.57561 share=3.72 caller_ms/pass=0.52083 caller_Mcycles/pass=1.22514 max_ms=2.5545
+[2026-12-27 18:47:04.238] [INFO ] [T:15336] [SupplyStage] hour=1675 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.49038 share=3.17 caller_ms/pass=0.39062 caller_Mcycles/pass=1.04894 max_ms=5.2201
+[2026-12-27 18:47:04.238] [INFO ] [T:15336] [SupplyStage] hour=1675 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.17266 share=1.12 caller_ms/pass=0.13021 caller_Mcycles/pass=0.36247 max_ms=0.8098
+[2026-12-27 18:47:04.238] [INFO ] [T:15336] [SupplyStage] hour=1675 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.08906 share=0.58 caller_ms/pass=0.13021 caller_Mcycles/pass=0.19504 max_ms=3.1519
+[2026-12-27 18:47:04.238] [INFO ] [T:15336] [SupplyStage] hour=1675 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.36655 share=2.37 caller_ms/pass=0.26042 caller_Mcycles/pass=0.75524 max_ms=2.2159
+[2026-12-27 18:47:04.238] [INFO ] [T:15336] [SupplyStage] hour=1675 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.77787 share=17.95 caller_ms/pass=2.73438 caller_Mcycles/pass=5.53830 max_ms=14.2112
+[2026-12-27 18:47:04.238] [INFO ] [T:15336] [SupplyStage] hour=1675 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.14413 share=0.93 caller_ms/pass=0.00000 caller_Mcycles/pass=0.26967 max_ms=0.9234
+[2026-12-27 18:47:04.238] [INFO ] [T:15336] [SupplyStage] hour=1675 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.64683 share=4.18 caller_ms/pass=0.39062 caller_Mcycles/pass=1.23615 max_ms=7.7463
+[2026-12-27 18:47:04.238] [INFO ] [T:15336] [SupplyStage] hour=1675 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.24609 share=1.59 caller_ms/pass=0.00000 caller_Mcycles/pass=0.45703 max_ms=2.1288
+[2026-12-27 18:47:04.238] [INFO ] [T:15336] [SupplyStage] hour=1675 rva=0x00f50ac0 job=2 calls=120 items=45.1 ms/pass=0.30452 share=1.97 caller_ms/pass=0.39062 caller_Mcycles/pass=0.61009 max_ms=1.1238
+[2026-12-27 18:47:04.238] [INFO ] [T:15336] [SupplyStage] hour=1675 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.13190 share=0.85 caller_ms/pass=0.13021 caller_Mcycles/pass=0.25698 max_ms=0.5850
+[2026-12-27 18:47:04.238] [INFO ] [T:15336] [SupplyStage] hour=1675 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.71528 share=30.48 caller_ms/pass=2.47396 caller_Mcycles/pass=9.49385 max_ms=8.7807
+[2026-12-27 18:47:04.238] [INFO ] [T:15336] [SupplyStage] hour=1675 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.93366 share=6.03 caller_ms/pass=1.17188 caller_Mcycles/pass=1.71947 max_ms=10.2106
+[2026-12-27 18:47:04.238] [INFO ] [T:15336] [SupplyStage] hour=1675 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.93572 share=6.05 caller_ms/pass=0.65104 caller_Mcycles/pass=2.01890 max_ms=2.1866
+[2026-12-27 18:47:04.238] [INFO ] [T:15336] [SupplyStage] hour=1675 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.30483 share=1.97 caller_ms/pass=0.52083 caller_Mcycles/pass=0.65416 max_ms=0.7797
+[2026-12-27 18:47:04.238] [INFO ] [T:15336] [SupplyStage] hour=1675 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.49876 share=3.22 caller_ms/pass=0.26042 caller_Mcycles/pass=1.06294 max_ms=1.1507
+[2026-12-27 18:47:04.238] [INFO ] [T:15336] [SupplyStage] hour=1675 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.35749 share=8.77 caller_ms/pass=2.08333 caller_Mcycles/pass=2.96086 max_ms=3.1730
+[2026-12-27 18:47:04.238] [INFO ] [T:15336] [SupplyStage] hour=1675 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.34334 share=2.22 caller_ms/pass=0.39062 caller_Mcycles/pass=0.74497 max_ms=1.2941
+[2026-12-27 18:47:12.280] [INFO ] [T:15336] [SupplyWindow] hour=1795 passes=120 sites=21 dropped=0 ms/pass=14.1314
+[2026-12-27 18:47:12.280] [INFO ] [T:15336] [SupplyStage] hour=1795 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00195 share=0.01 caller_ms/pass=0.26042 caller_Mcycles/pass=0.00514 max_ms=0.0034
+[2026-12-27 18:47:12.280] [INFO ] [T:15336] [SupplyStage] hour=1795 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.15803 share=1.12 caller_ms/pass=0.00000 caller_Mcycles/pass=0.33493 max_ms=1.9391
+[2026-12-27 18:47:12.280] [INFO ] [T:15336] [SupplyStage] hour=1795 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.31502 share=2.23 caller_ms/pass=0.00000 caller_Mcycles/pass=0.56669 max_ms=3.9889
+[2026-12-27 18:47:12.280] [INFO ] [T:15336] [SupplyStage] hour=1795 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.55326 share=3.92 caller_ms/pass=0.52083 caller_Mcycles/pass=1.18158 max_ms=2.0628
+[2026-12-27 18:47:12.280] [INFO ] [T:15336] [SupplyStage] hour=1795 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.45022 share=3.19 caller_ms/pass=0.39062 caller_Mcycles/pass=0.94707 max_ms=1.2779
+[2026-12-27 18:47:12.280] [INFO ] [T:15336] [SupplyStage] hour=1795 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.15506 share=1.10 caller_ms/pass=0.26042 caller_Mcycles/pass=0.33016 max_ms=0.6634
+[2026-12-27 18:47:12.280] [INFO ] [T:15336] [SupplyStage] hour=1795 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.06650 share=0.47 caller_ms/pass=0.00000 caller_Mcycles/pass=0.13890 max_ms=0.3744
+[2026-12-27 18:47:12.280] [INFO ] [T:15336] [SupplyStage] hour=1795 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.36428 share=2.58 caller_ms/pass=0.26042 caller_Mcycles/pass=0.76960 max_ms=1.4777
+[2026-12-27 18:47:12.280] [INFO ] [T:15336] [SupplyStage] hour=1795 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.43038 share=17.20 caller_ms/pass=2.21354 caller_Mcycles/pass=5.27022 max_ms=10.6584
+[2026-12-27 18:47:12.280] [INFO ] [T:15336] [SupplyStage] hour=1795 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.12524 share=0.89 caller_ms/pass=0.13021 caller_Mcycles/pass=0.25265 max_ms=1.1215
+[2026-12-27 18:47:12.280] [INFO ] [T:15336] [SupplyStage] hour=1795 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.50344 share=3.56 caller_ms/pass=0.26042 caller_Mcycles/pass=1.11552 max_ms=1.6266
+[2026-12-27 18:47:12.280] [INFO ] [T:15336] [SupplyStage] hour=1795 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.19226 share=1.36 caller_ms/pass=0.13021 caller_Mcycles/pass=0.42744 max_ms=0.6551
+[2026-12-27 18:47:12.280] [INFO ] [T:15336] [SupplyStage] hour=1795 rva=0x00f50ac0 job=2 calls=120 items=45.1 ms/pass=0.29451 share=2.08 caller_ms/pass=0.78125 caller_Mcycles/pass=0.58325 max_ms=3.1306
+[2026-12-27 18:47:12.280] [INFO ] [T:15336] [SupplyStage] hour=1795 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.16742 share=1.18 caller_ms/pass=0.26042 caller_Mcycles/pass=0.33159 max_ms=2.8104
+[2026-12-27 18:47:12.280] [INFO ] [T:15336] [SupplyStage] hour=1795 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.41186 share=31.22 caller_ms/pass=3.12500 caller_Mcycles/pass=8.71211 max_ms=9.7252
+[2026-12-27 18:47:12.280] [INFO ] [T:15336] [SupplyStage] hour=1795 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.71877 share=5.09 caller_ms/pass=1.04167 caller_Mcycles/pass=1.52029 max_ms=1.8097
+[2026-12-27 18:47:12.280] [INFO ] [T:15336] [SupplyStage] hour=1795 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.86350 share=6.11 caller_ms/pass=0.52083 caller_Mcycles/pass=1.91679 max_ms=1.5092
+[2026-12-27 18:47:12.280] [INFO ] [T:15336] [SupplyStage] hour=1795 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.29739 share=2.10 caller_ms/pass=0.00000 caller_Mcycles/pass=0.62647 max_ms=1.6291
+[2026-12-27 18:47:12.280] [INFO ] [T:15336] [SupplyStage] hour=1795 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.45120 share=3.19 caller_ms/pass=0.52083 caller_Mcycles/pass=1.00732 max_ms=0.7669
+[2026-12-27 18:47:12.280] [INFO ] [T:15336] [SupplyStage] hour=1795 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.26684 share=8.96 caller_ms/pass=1.04167 caller_Mcycles/pass=2.76953 max_ms=2.8824
+[2026-12-27 18:47:12.280] [INFO ] [T:15336] [SupplyStage] hour=1795 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.34424 share=2.44 caller_ms/pass=0.26042 caller_Mcycles/pass=0.72231 max_ms=2.9348
+[2026-12-27 18:47:20.426] [INFO ] [T:15336] [SupplyWindow] hour=1915 passes=120 sites=21 dropped=0 ms/pass=14.6109
+[2026-12-27 18:47:20.426] [INFO ] [T:15336] [SupplyStage] hour=1915 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00212 share=0.01 caller_ms/pass=0.00000 caller_Mcycles/pass=0.00513 max_ms=0.0125
+[2026-12-27 18:47:20.426] [INFO ] [T:15336] [SupplyStage] hour=1915 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.13978 share=0.96 caller_ms/pass=0.00000 caller_Mcycles/pass=0.28623 max_ms=0.6764
+[2026-12-27 18:47:20.427] [INFO ] [T:15336] [SupplyStage] hour=1915 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.29051 share=1.99 caller_ms/pass=0.00000 caller_Mcycles/pass=0.56814 max_ms=1.9807
+[2026-12-27 18:47:20.427] [INFO ] [T:15336] [SupplyStage] hour=1915 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.55318 share=3.79 caller_ms/pass=0.00000 caller_Mcycles/pass=1.08380 max_ms=1.4048
+[2026-12-27 18:47:20.427] [INFO ] [T:15336] [SupplyStage] hour=1915 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.53049 share=3.63 caller_ms/pass=0.65104 caller_Mcycles/pass=0.91011 max_ms=8.9325
+[2026-12-27 18:47:20.427] [INFO ] [T:15336] [SupplyStage] hour=1915 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.18631 share=1.28 caller_ms/pass=0.26042 caller_Mcycles/pass=0.32732 max_ms=2.3324
+[2026-12-27 18:47:20.427] [INFO ] [T:15336] [SupplyStage] hour=1915 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.08727 share=0.60 caller_ms/pass=0.13021 caller_Mcycles/pass=0.17661 max_ms=2.3346
+[2026-12-27 18:47:20.427] [INFO ] [T:15336] [SupplyStage] hour=1915 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.39311 share=2.69 caller_ms/pass=0.13021 caller_Mcycles/pass=0.79610 max_ms=3.5074
+[2026-12-27 18:47:20.427] [INFO ] [T:15336] [SupplyStage] hour=1915 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.44236 share=16.72 caller_ms/pass=1.95312 caller_Mcycles/pass=5.07662 max_ms=5.5119
+[2026-12-27 18:47:20.427] [INFO ] [T:15336] [SupplyStage] hour=1915 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.11603 share=0.79 caller_ms/pass=0.00000 caller_Mcycles/pass=0.23988 max_ms=0.4214
+[2026-12-27 18:47:20.427] [INFO ] [T:15336] [SupplyStage] hour=1915 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.54327 share=3.72 caller_ms/pass=0.00000 caller_Mcycles/pass=1.14790 max_ms=1.8838
+[2026-12-27 18:47:20.427] [INFO ] [T:15336] [SupplyStage] hour=1915 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.21802 share=1.49 caller_ms/pass=0.26042 caller_Mcycles/pass=0.42521 max_ms=0.7631
+[2026-12-27 18:47:20.427] [INFO ] [T:15336] [SupplyStage] hour=1915 rva=0x00f50ac0 job=2 calls=120 items=45.1 ms/pass=0.29914 share=2.05 caller_ms/pass=0.26042 caller_Mcycles/pass=0.57243 max_ms=1.5656
+[2026-12-27 18:47:20.427] [INFO ] [T:15336] [SupplyStage] hour=1915 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.13955 share=0.96 caller_ms/pass=0.26042 caller_Mcycles/pass=0.28524 max_ms=2.6972
+[2026-12-27 18:47:20.427] [INFO ] [T:15336] [SupplyStage] hour=1915 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.58082 share=31.35 caller_ms/pass=2.73438 caller_Mcycles/pass=8.65881 max_ms=9.9558
+[2026-12-27 18:47:20.427] [INFO ] [T:15336] [SupplyStage] hour=1915 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.73893 share=5.06 caller_ms/pass=1.43229 caller_Mcycles/pass=1.45538 max_ms=2.0201
+[2026-12-27 18:47:20.427] [INFO ] [T:15336] [SupplyStage] hour=1915 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.87276 share=5.97 caller_ms/pass=0.52083 caller_Mcycles/pass=1.85753 max_ms=1.5731
+[2026-12-27 18:47:20.427] [INFO ] [T:15336] [SupplyStage] hour=1915 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.29716 share=2.03 caller_ms/pass=0.78125 caller_Mcycles/pass=0.62475 max_ms=0.7261
+[2026-12-27 18:47:20.427] [INFO ] [T:15336] [SupplyStage] hour=1915 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.48977 share=3.35 caller_ms/pass=0.39062 caller_Mcycles/pass=1.02282 max_ms=1.5267
+[2026-12-27 18:47:20.427] [INFO ] [T:15336] [SupplyStage] hour=1915 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.34432 share=9.20 caller_ms/pass=2.08333 caller_Mcycles/pass=2.80049 max_ms=3.4276
+[2026-12-27 18:47:20.427] [INFO ] [T:15336] [SupplyStage] hour=1915 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.34606 share=2.37 caller_ms/pass=0.13021 caller_Mcycles/pass=0.73352 max_ms=0.8484
+[2026-12-27 18:47:27.591] [INFO ] [T:15336] [SupplyWindow] hour=2035 passes=120 sites=21 dropped=0 ms/pass=13.5586
+[2026-12-27 18:47:27.591] [INFO ] [T:15336] [SupplyStage] hour=2035 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00189 share=0.01 caller_ms/pass=0.26042 caller_Mcycles/pass=0.00492 max_ms=0.0033
+[2026-12-27 18:47:27.591] [INFO ] [T:15336] [SupplyStage] hour=2035 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.13758 share=1.01 caller_ms/pass=0.00000 caller_Mcycles/pass=0.28199 max_ms=0.9829
+[2026-12-27 18:47:27.591] [INFO ] [T:15336] [SupplyStage] hour=2035 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.28461 share=2.10 caller_ms/pass=0.13021 caller_Mcycles/pass=0.59417 max_ms=2.8232
+[2026-12-27 18:47:27.591] [INFO ] [T:15336] [SupplyStage] hour=2035 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.53016 share=3.91 caller_ms/pass=0.52083 caller_Mcycles/pass=1.13557 max_ms=1.3843
+[2026-12-27 18:47:27.591] [INFO ] [T:15336] [SupplyStage] hour=2035 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.43214 share=3.19 caller_ms/pass=0.65104 caller_Mcycles/pass=0.94402 max_ms=1.1491
+[2026-12-27 18:47:27.591] [INFO ] [T:15336] [SupplyStage] hour=2035 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.16893 share=1.25 caller_ms/pass=0.13021 caller_Mcycles/pass=0.34244 max_ms=1.1373
+[2026-12-27 18:47:27.591] [INFO ] [T:15336] [SupplyStage] hour=2035 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.06215 share=0.46 caller_ms/pass=0.13021 caller_Mcycles/pass=0.13823 max_ms=0.2495
+[2026-12-27 18:47:27.591] [INFO ] [T:15336] [SupplyStage] hour=2035 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.36528 share=2.69 caller_ms/pass=0.13021 caller_Mcycles/pass=0.72761 max_ms=1.7727
+[2026-12-27 18:47:27.591] [INFO ] [T:15336] [SupplyStage] hour=2035 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.34474 share=17.29 caller_ms/pass=1.56250 caller_Mcycles/pass=5.09948 max_ms=5.4513
+[2026-12-27 18:47:27.591] [INFO ] [T:15336] [SupplyStage] hour=2035 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.11306 share=0.83 caller_ms/pass=0.39062 caller_Mcycles/pass=0.25380 max_ms=0.2565
+[2026-12-27 18:47:27.591] [INFO ] [T:15336] [SupplyStage] hour=2035 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.51150 share=3.77 caller_ms/pass=0.13021 caller_Mcycles/pass=1.12355 max_ms=1.3365
+[2026-12-27 18:47:27.591] [INFO ] [T:15336] [SupplyStage] hour=2035 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.20547 share=1.52 caller_ms/pass=0.26042 caller_Mcycles/pass=0.42436 max_ms=1.0054
+[2026-12-27 18:47:27.591] [INFO ] [T:15336] [SupplyStage] hour=2035 rva=0x00f50ac0 job=2 calls=120 items=45.1 ms/pass=0.26289 share=1.94 caller_ms/pass=0.26042 caller_Mcycles/pass=0.58115 max_ms=0.5838
+[2026-12-27 18:47:27.591] [INFO ] [T:15336] [SupplyStage] hour=2035 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.11307 share=0.83 caller_ms/pass=0.39062 caller_Mcycles/pass=0.23617 max_ms=0.4037
+[2026-12-27 18:47:27.591] [INFO ] [T:15336] [SupplyStage] hour=2035 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.19788 share=30.96 caller_ms/pass=3.12500 caller_Mcycles/pass=8.43603 max_ms=7.4085
+[2026-12-27 18:47:27.591] [INFO ] [T:15336] [SupplyStage] hour=2035 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.68070 share=5.02 caller_ms/pass=0.65104 caller_Mcycles/pass=1.44455 max_ms=1.5155
+[2026-12-27 18:47:27.591] [INFO ] [T:15336] [SupplyStage] hour=2035 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.84798 share=6.25 caller_ms/pass=0.39062 caller_Mcycles/pass=1.84440 max_ms=2.4957
+[2026-12-27 18:47:27.591] [INFO ] [T:15336] [SupplyStage] hour=2035 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.30774 share=2.27 caller_ms/pass=0.39062 caller_Mcycles/pass=0.64108 max_ms=1.3954
+[2026-12-27 18:47:27.591] [INFO ] [T:15336] [SupplyStage] hour=2035 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.47817 share=3.53 caller_ms/pass=0.52083 caller_Mcycles/pass=0.98214 max_ms=1.8702
+[2026-12-27 18:47:27.591] [INFO ] [T:15336] [SupplyStage] hour=2035 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.20646 share=8.90 caller_ms/pass=0.91146 caller_Mcycles/pass=2.71312 max_ms=2.0157
+[2026-12-27 18:47:27.591] [INFO ] [T:15336] [SupplyStage] hour=2035 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.30623 share=2.26 caller_ms/pass=0.26042 caller_Mcycles/pass=0.69400 max_ms=0.5932
+[2026-12-27 18:47:35.508] [INFO ] [T:15336] [METRICS:INTERVAL] Hourly(n=2155): mean=40.514ms p50=32.977ms p95=76.415ms p99=152.385ms max=1580.207ms | Daily(n=90): mean=107.377ms p50=96.301ms p95=126.244ms p99=208.154ms max=692.503ms | EstSim=1079.72ms/day (0.93 days/s), Wall=1601.64ms/day (0.62 real days/s), DailySpike=2.7x
+[2026-12-27 18:47:35.508] [INFO ] [T:15336] [HourWindow] day=90 Hourly::CombatCareer_0xf93c90 ms/hour=0.0000
+[2026-12-27 18:47:35.508] [INFO ] [T:15336] [HourWindow] day=90 Hourly::Sub10K_16PFor_0xf4f230 ms/hour=14.4026
+[2026-12-27 18:47:35.508] [INFO ] [T:15336] [HourWindow] day=90 Hourly::Weather_0xfa4720 ms/hour=0.3613
+[2026-12-27 18:47:35.508] [INFO ] [T:15336] [HourWindow] day=90 Hourly::StrategicAir_0xcb8d10 ms/hour=0.5694
+[2026-12-27 18:47:35.508] [INFO ] [T:15336] [HourWindow] day=90 Hourly::StrategicNavy_0xf20b00 ms/hour=0.7267
+[2026-12-27 18:47:35.508] [INFO ] [T:15336] [HourWindow] day=90 Hourly::DoCountryHourlyUpdates_0x1eebb0 ms/hour=15.2236
+[2026-12-27 18:47:35.508] [INFO ] [T:15336] [HourWindow] day=90 Hourly::SerialSub_0xc10400 ms/hour=0.0033
+[2026-12-27 18:47:35.508] [INFO ] [T:15336] [HourWindow] day=90 Hourly::Faction_0xe02ee0 ms/hour=1.9284
+[2026-12-27 18:47:35.508] [INFO ] [T:15336] [HourWindow] day=90 Hourly::AIUpdate_0x1ee730 ms/hour=6.7955
+[2026-12-27 18:47:35.508] [INFO ] [T:15336] [HourWindow] day=90 Hourly::SerialSub_0x6db740 ms/hour=0.0020
+[2026-12-27 18:47:35.508] [INFO ] [T:15336] [HourWindow] day=90 XRay::Comp1_0x7472d0 ms/hour=0.1749
+[2026-12-27 18:47:35.508] [INFO ] [T:15336] [HourWindow] day=90 XRay::Comp2_0x746b60 ms/hour=0.0027
+[2026-12-27 18:47:35.508] [INFO ] [T:15336] [HourWindow] day=90 XRay::Comp3_0xf8ce90 ms/hour=0.8888
+[2026-12-27 18:47:35.508] [INFO ] [T:15336] [HourWindow] day=90 XRay::Comp4_0xedfad0 ms/hour=0.2292
+[2026-12-27 18:47:35.508] [INFO ] [T:15336] [HourWindow] day=90 XRay::Comp5_0x7622c0 ms/hour=0.0030
+[2026-12-27 18:47:35.508] [INFO ] [T:15336] [HourWindow] day=90 XRay::Comp6_0x746c50 ms/hour=0.2176
+[2026-12-27 18:47:35.508] [INFO ] [T:15336] [HourWindow] day=90 XRay::UnitsA_0x7612e0 ms/hour=2.6441
+[2026-12-27 18:47:35.508] [INFO ] [T:15336] [HourWindow] day=90 XRay::UnitsB_0x1184710 ms/hour=0.2914
+[2026-12-27 18:47:35.508] [INFO ] [T:15336] [HourWindow] day=90 XRay::Supply_0xf4e170 ms/hour=0.0000
+[2026-12-27 18:47:35.508] [INFO ] [T:15336] [HourWindow] day=90 XRay::Supply_0xf4e650 ms/hour=0.0000
+[2026-12-27 18:47:35.508] [INFO ] [T:15336] [HourWindow] day=90 XRay::Supply_0x12bfd80 ms/hour=0.0926
+[2026-12-27 18:47:35.508] [INFO ] [T:15336] [HourWindow] day=90 XRay::Supply_0x12b8a20 ms/hour=0.0176
+[2026-12-27 18:47:35.559] [INFO ] [T:15336] [SupplyWindow] hour=2155 passes=120 sites=21 dropped=0 ms/pass=14.1953
+[2026-12-27 18:47:35.559] [INFO ] [T:15336] [SupplyStage] hour=2155 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00195 share=0.01 caller_ms/pass=0.39062 caller_Mcycles/pass=0.00510 max_ms=0.0035
+[2026-12-27 18:47:35.559] [INFO ] [T:15336] [SupplyStage] hour=2155 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.13750 share=0.97 caller_ms/pass=0.00000 caller_Mcycles/pass=0.28585 max_ms=0.8794
+[2026-12-27 18:47:35.559] [INFO ] [T:15336] [SupplyStage] hour=2155 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.29450 share=2.07 caller_ms/pass=0.52083 caller_Mcycles/pass=0.57657 max_ms=1.2602
+[2026-12-27 18:47:35.559] [INFO ] [T:15336] [SupplyStage] hour=2155 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.54921 share=3.87 caller_ms/pass=0.39062 caller_Mcycles/pass=1.13114 max_ms=1.9181
+[2026-12-27 18:47:35.559] [INFO ] [T:15336] [SupplyStage] hour=2155 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.46303 share=3.26 caller_ms/pass=0.52083 caller_Mcycles/pass=0.95184 max_ms=2.6241
+[2026-12-27 18:47:35.559] [INFO ] [T:15336] [SupplyStage] hour=2155 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.16732 share=1.18 caller_ms/pass=0.13021 caller_Mcycles/pass=0.32191 max_ms=0.9251
+[2026-12-27 18:47:35.559] [INFO ] [T:15336] [SupplyStage] hour=2155 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.06713 share=0.47 caller_ms/pass=0.00000 caller_Mcycles/pass=0.14140 max_ms=0.5081
+[2026-12-27 18:47:35.559] [INFO ] [T:15336] [SupplyStage] hour=2155 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.36407 share=2.56 caller_ms/pass=0.26042 caller_Mcycles/pass=0.73699 max_ms=1.9621
+[2026-12-27 18:47:35.559] [INFO ] [T:15336] [SupplyStage] hour=2155 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.41492 share=17.01 caller_ms/pass=1.43229 caller_Mcycles/pass=5.14116 max_ms=5.9490
+[2026-12-27 18:47:35.559] [INFO ] [T:15336] [SupplyStage] hour=2155 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.13981 share=0.98 caller_ms/pass=0.26042 caller_Mcycles/pass=0.26935 max_ms=1.4048
+[2026-12-27 18:47:35.559] [INFO ] [T:15336] [SupplyStage] hour=2155 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.51870 share=3.65 caller_ms/pass=0.26042 caller_Mcycles/pass=1.13212 max_ms=1.4769
+[2026-12-27 18:47:35.559] [INFO ] [T:15336] [SupplyStage] hour=2155 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.20467 share=1.44 caller_ms/pass=0.26042 caller_Mcycles/pass=0.43649 max_ms=0.4927
+[2026-12-27 18:47:35.559] [INFO ] [T:15336] [SupplyStage] hour=2155 rva=0x00f50ac0 job=2 calls=120 items=45.1 ms/pass=0.27930 share=1.97 caller_ms/pass=0.78125 caller_Mcycles/pass=0.58592 max_ms=0.9837
+[2026-12-27 18:47:35.559] [INFO ] [T:15336] [SupplyStage] hour=2155 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.13439 share=0.95 caller_ms/pass=0.13021 caller_Mcycles/pass=0.28125 max_ms=1.7742
+[2026-12-27 18:47:35.559] [INFO ] [T:15336] [SupplyStage] hour=2155 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.40729 share=31.05 caller_ms/pass=3.77604 caller_Mcycles/pass=8.72039 max_ms=7.9169
+[2026-12-27 18:47:35.559] [INFO ] [T:15336] [SupplyStage] hour=2155 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.73339 share=5.17 caller_ms/pass=0.39062 caller_Mcycles/pass=1.48514 max_ms=1.9024
+[2026-12-27 18:47:35.559] [INFO ] [T:15336] [SupplyStage] hour=2155 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.89206 share=6.28 caller_ms/pass=0.39062 caller_Mcycles/pass=1.85198 max_ms=3.4298
+[2026-12-27 18:47:35.559] [INFO ] [T:15336] [SupplyStage] hour=2155 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.30210 share=2.13 caller_ms/pass=0.13021 caller_Mcycles/pass=0.63807 max_ms=1.3998
+[2026-12-27 18:47:35.559] [INFO ] [T:15336] [SupplyStage] hour=2155 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.47545 share=3.35 caller_ms/pass=0.52083 caller_Mcycles/pass=1.01564 max_ms=1.2428
+[2026-12-27 18:47:35.559] [INFO ] [T:15336] [SupplyStage] hour=2155 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.29384 share=9.11 caller_ms/pass=1.17188 caller_Mcycles/pass=2.82598 max_ms=2.3692
+[2026-12-27 18:47:35.559] [INFO ] [T:15336] [SupplyStage] hour=2155 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.35467 share=2.50 caller_ms/pass=0.39062 caller_Mcycles/pass=0.73099 max_ms=1.7151
+[2026-12-27 18:47:35.825] [INFO ] [T:15336] [LPT] CPU=2160 GPU=0 max_tasks=38 threshold=4096
+[2026-12-27 18:47:43.625] [INFO ] [T:15336] [SupplyWindow] hour=2275 passes=120 sites=21 dropped=0 ms/pass=14.7164
+[2026-12-27 18:47:43.625] [INFO ] [T:15336] [SupplyStage] hour=2275 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00212 share=0.01 caller_ms/pass=0.13021 caller_Mcycles/pass=0.00544 max_ms=0.0109
+[2026-12-27 18:47:43.625] [INFO ] [T:15336] [SupplyStage] hour=2275 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.14456 share=0.98 caller_ms/pass=0.00000 caller_Mcycles/pass=0.30198 max_ms=0.5205
+[2026-12-27 18:47:43.625] [INFO ] [T:15336] [SupplyStage] hour=2275 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.31521 share=2.14 caller_ms/pass=0.00000 caller_Mcycles/pass=0.58414 max_ms=1.0752
+[2026-12-27 18:47:43.625] [INFO ] [T:15336] [SupplyStage] hour=2275 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.59739 share=4.06 caller_ms/pass=0.26042 caller_Mcycles/pass=1.15480 max_ms=2.6939
+[2026-12-27 18:47:43.625] [INFO ] [T:15336] [SupplyStage] hour=2275 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.47347 share=3.22 caller_ms/pass=0.13021 caller_Mcycles/pass=0.98002 max_ms=1.4211
+[2026-12-27 18:47:43.625] [INFO ] [T:15336] [SupplyStage] hour=2275 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.17453 share=1.19 caller_ms/pass=0.26042 caller_Mcycles/pass=0.34434 max_ms=1.0219
+[2026-12-27 18:47:43.625] [INFO ] [T:15336] [SupplyStage] hour=2275 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.09045 share=0.61 caller_ms/pass=0.13021 caller_Mcycles/pass=0.14401 max_ms=1.5600
+[2026-12-27 18:47:43.625] [INFO ] [T:15336] [SupplyStage] hour=2275 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.36289 share=2.47 caller_ms/pass=0.52083 caller_Mcycles/pass=0.76992 max_ms=1.2264
+[2026-12-27 18:47:43.625] [INFO ] [T:15336] [SupplyStage] hour=2275 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.56253 share=17.41 caller_ms/pass=2.99479 caller_Mcycles/pass=5.35599 max_ms=9.5990
+[2026-12-27 18:47:43.625] [INFO ] [T:15336] [SupplyStage] hour=2275 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.12400 share=0.84 caller_ms/pass=0.00000 caller_Mcycles/pass=0.25586 max_ms=1.0876
+[2026-12-27 18:47:43.625] [INFO ] [T:15336] [SupplyStage] hour=2275 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.54667 share=3.71 caller_ms/pass=0.78125 caller_Mcycles/pass=1.13505 max_ms=1.8843
+[2026-12-27 18:47:43.625] [INFO ] [T:15336] [SupplyStage] hour=2275 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.21838 share=1.48 caller_ms/pass=0.26042 caller_Mcycles/pass=0.44371 max_ms=1.0119
+[2026-12-27 18:47:43.625] [INFO ] [T:15336] [SupplyStage] hour=2275 rva=0x00f50ac0 job=2 calls=120 items=45.1 ms/pass=0.32393 share=2.20 caller_ms/pass=0.26042 caller_Mcycles/pass=0.59835 max_ms=2.0156
+[2026-12-27 18:47:43.625] [INFO ] [T:15336] [SupplyStage] hour=2275 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.13447 share=0.91 caller_ms/pass=0.26042 caller_Mcycles/pass=0.25303 max_ms=0.9258
+[2026-12-27 18:47:43.625] [INFO ] [T:15336] [SupplyStage] hour=2275 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.48506 share=30.48 caller_ms/pass=2.86458 caller_Mcycles/pass=8.78313 max_ms=10.7401
+[2026-12-27 18:47:43.625] [INFO ] [T:15336] [SupplyStage] hour=2275 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.76671 share=5.21 caller_ms/pass=0.39062 caller_Mcycles/pass=1.45942 max_ms=2.0369
+[2026-12-27 18:47:43.625] [INFO ] [T:15336] [SupplyStage] hour=2275 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.92469 share=6.28 caller_ms/pass=0.65104 caller_Mcycles/pass=1.92811 max_ms=2.9359
+[2026-12-27 18:47:43.625] [INFO ] [T:15336] [SupplyStage] hour=2275 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.33548 share=2.28 caller_ms/pass=0.00000 caller_Mcycles/pass=0.65316 max_ms=1.9225
+[2026-12-27 18:47:43.626] [INFO ] [T:15336] [SupplyStage] hour=2275 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.51464 share=3.50 caller_ms/pass=0.39062 caller_Mcycles/pass=1.02421 max_ms=2.1937
+[2026-12-27 18:47:43.626] [INFO ] [T:15336] [SupplyStage] hour=2275 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.29424 share=8.79 caller_ms/pass=0.91146 caller_Mcycles/pass=2.79028 max_ms=3.4761
+[2026-12-27 18:47:43.626] [INFO ] [T:15336] [SupplyStage] hour=2275 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.32499 share=2.21 caller_ms/pass=0.39062 caller_Mcycles/pass=0.71533 max_ms=0.9065
+[2026-12-27 18:47:51.495] [INFO ] [T:15336] [SupplyWindow] hour=2395 passes=120 sites=21 dropped=0 ms/pass=14.2340
+[2026-12-27 18:47:51.495] [INFO ] [T:15336] [SupplyStage] hour=2395 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00211 share=0.01 caller_ms/pass=0.00000 caller_Mcycles/pass=0.00509 max_ms=0.0113
+[2026-12-27 18:47:51.495] [INFO ] [T:15336] [SupplyStage] hour=2395 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.14359 share=1.01 caller_ms/pass=0.00000 caller_Mcycles/pass=0.30607 max_ms=0.6083
+[2026-12-27 18:47:51.495] [INFO ] [T:15336] [SupplyStage] hour=2395 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.27949 share=1.96 caller_ms/pass=0.52083 caller_Mcycles/pass=0.57062 max_ms=1.2603
+[2026-12-27 18:47:51.495] [INFO ] [T:15336] [SupplyStage] hour=2395 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.52917 share=3.72 caller_ms/pass=0.13021 caller_Mcycles/pass=1.12757 max_ms=1.3994
+[2026-12-27 18:47:51.495] [INFO ] [T:15336] [SupplyStage] hour=2395 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.50451 share=3.54 caller_ms/pass=0.26042 caller_Mcycles/pass=1.04373 max_ms=2.7307
+[2026-12-27 18:47:51.495] [INFO ] [T:15336] [SupplyStage] hour=2395 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.14806 share=1.04 caller_ms/pass=0.39062 caller_Mcycles/pass=0.33822 max_ms=0.3423
+[2026-12-27 18:47:51.495] [INFO ] [T:15336] [SupplyStage] hour=2395 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.06605 share=0.46 caller_ms/pass=0.13021 caller_Mcycles/pass=0.13709 max_ms=0.7045
+[2026-12-27 18:47:51.495] [INFO ] [T:15336] [SupplyStage] hour=2395 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.36857 share=2.59 caller_ms/pass=0.26042 caller_Mcycles/pass=0.78077 max_ms=1.3994
+[2026-12-27 18:47:51.495] [INFO ] [T:15336] [SupplyStage] hour=2395 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.38843 share=16.78 caller_ms/pass=1.82292 caller_Mcycles/pass=5.16155 max_ms=4.4875
+[2026-12-27 18:47:51.495] [INFO ] [T:15336] [SupplyStage] hour=2395 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.20413 share=1.43 caller_ms/pass=0.13021 caller_Mcycles/pass=0.25511 max_ms=11.3117
+[2026-12-27 18:47:51.495] [INFO ] [T:15336] [SupplyStage] hour=2395 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.55381 share=3.89 caller_ms/pass=0.39062 caller_Mcycles/pass=1.11796 max_ms=4.3112
+[2026-12-27 18:47:51.495] [INFO ] [T:15336] [SupplyStage] hour=2395 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.19639 share=1.38 caller_ms/pass=0.00000 caller_Mcycles/pass=0.42974 max_ms=0.5915
+[2026-12-27 18:47:51.495] [INFO ] [T:15336] [SupplyStage] hour=2395 rva=0x00f50ac0 job=2 calls=120 items=45.1 ms/pass=0.29246 share=2.05 caller_ms/pass=0.00000 caller_Mcycles/pass=0.58447 max_ms=1.8513
+[2026-12-27 18:47:51.495] [INFO ] [T:15336] [SupplyStage] hour=2395 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.11381 share=0.80 caller_ms/pass=0.13021 caller_Mcycles/pass=0.23871 max_ms=0.2969
+[2026-12-27 18:47:51.495] [INFO ] [T:15336] [SupplyStage] hour=2395 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.49377 share=31.57 caller_ms/pass=3.90625 caller_Mcycles/pass=8.88984 max_ms=11.9187
+[2026-12-27 18:47:51.495] [INFO ] [T:15336] [SupplyStage] hour=2395 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.76507 share=5.37 caller_ms/pass=0.65104 caller_Mcycles/pass=1.60398 max_ms=4.1869
+[2026-12-27 18:47:51.495] [INFO ] [T:15336] [SupplyStage] hour=2395 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.86939 share=6.11 caller_ms/pass=0.78125 caller_Mcycles/pass=1.88075 max_ms=3.5992
+[2026-12-27 18:47:51.495] [INFO ] [T:15336] [SupplyStage] hour=2395 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.28793 share=2.02 caller_ms/pass=0.26042 caller_Mcycles/pass=0.62271 max_ms=0.6151
+[2026-12-27 18:47:51.495] [INFO ] [T:15336] [SupplyStage] hour=2395 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.46006 share=3.23 caller_ms/pass=0.39062 caller_Mcycles/pass=1.02890 max_ms=0.9995
+[2026-12-27 18:47:51.495] [INFO ] [T:15336] [SupplyStage] hour=2395 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.23859 share=8.70 caller_ms/pass=1.43229 caller_Mcycles/pass=2.73513 max_ms=2.5496
+[2026-12-27 18:47:51.495] [INFO ] [T:15336] [SupplyStage] hour=2395 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.32863 share=2.31 caller_ms/pass=0.13021 caller_Mcycles/pass=0.70654 max_ms=1.3390
+[2026-12-27 18:47:58.491] [INFO ] [T:15336] [SupplyWindow] hour=2515 passes=120 sites=21 dropped=0 ms/pass=13.1942
+[2026-12-27 18:47:58.491] [INFO ] [T:15336] [SupplyStage] hour=2515 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00220 share=0.02 caller_ms/pass=0.39062 caller_Mcycles/pass=0.00497 max_ms=0.0316
+[2026-12-27 18:47:58.491] [INFO ] [T:15336] [SupplyStage] hour=2515 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.13328 share=1.01 caller_ms/pass=0.00000 caller_Mcycles/pass=0.28494 max_ms=0.5471
+[2026-12-27 18:47:58.491] [INFO ] [T:15336] [SupplyStage] hour=2515 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.27286 share=2.07 caller_ms/pass=0.26042 caller_Mcycles/pass=0.57720 max_ms=1.4952
+[2026-12-27 18:47:58.491] [INFO ] [T:15336] [SupplyStage] hour=2515 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.52698 share=3.99 caller_ms/pass=0.26042 caller_Mcycles/pass=1.16208 max_ms=2.4592
+[2026-12-27 18:47:58.491] [INFO ] [T:15336] [SupplyStage] hour=2515 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.44811 share=3.40 caller_ms/pass=0.39062 caller_Mcycles/pass=0.96285 max_ms=3.1116
+[2026-12-27 18:47:58.491] [INFO ] [T:15336] [SupplyStage] hour=2515 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.14784 share=1.12 caller_ms/pass=0.00000 caller_Mcycles/pass=0.32957 max_ms=0.2842
+[2026-12-27 18:47:58.491] [INFO ] [T:15336] [SupplyStage] hour=2515 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.12806 share=0.97 caller_ms/pass=0.39062 caller_Mcycles/pass=0.23245 max_ms=5.2260
+[2026-12-27 18:47:58.491] [INFO ] [T:15336] [SupplyStage] hour=2515 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.32467 share=2.46 caller_ms/pass=0.13021 caller_Mcycles/pass=0.71720 max_ms=0.7465
+[2026-12-27 18:47:58.491] [INFO ] [T:15336] [SupplyStage] hour=2515 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.28419 share=17.31 caller_ms/pass=1.43229 caller_Mcycles/pass=5.08267 max_ms=8.9942
+[2026-12-27 18:47:58.491] [INFO ] [T:15336] [SupplyStage] hour=2515 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.12476 share=0.95 caller_ms/pass=0.13021 caller_Mcycles/pass=0.24117 max_ms=2.0466
+[2026-12-27 18:47:58.491] [INFO ] [T:15336] [SupplyStage] hour=2515 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.47951 share=3.63 caller_ms/pass=0.39062 caller_Mcycles/pass=1.07602 max_ms=0.7701
+[2026-12-27 18:47:58.491] [INFO ] [T:15336] [SupplyStage] hour=2515 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.17863 share=1.35 caller_ms/pass=0.00000 caller_Mcycles/pass=0.40715 max_ms=0.5171
+[2026-12-27 18:47:58.491] [INFO ] [T:15336] [SupplyStage] hour=2515 rva=0x00f50ac0 job=2 calls=120 items=45.1 ms/pass=0.25292 share=1.92 caller_ms/pass=0.13021 caller_Mcycles/pass=0.56083 max_ms=0.7287
+[2026-12-27 18:47:58.491] [INFO ] [T:15336] [SupplyStage] hour=2515 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.10906 share=0.83 caller_ms/pass=0.00000 caller_Mcycles/pass=0.23015 max_ms=0.6320
+[2026-12-27 18:47:58.491] [INFO ] [T:15336] [SupplyStage] hour=2515 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.09480 share=31.03 caller_ms/pass=4.03646 caller_Mcycles/pass=8.71140 max_ms=6.8056
+[2026-12-27 18:47:58.491] [INFO ] [T:15336] [SupplyStage] hour=2515 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.67328 share=5.10 caller_ms/pass=0.13021 caller_Mcycles/pass=1.45645 max_ms=1.6378
+[2026-12-27 18:47:58.491] [INFO ] [T:15336] [SupplyStage] hour=2515 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.80894 share=6.13 caller_ms/pass=0.52083 caller_Mcycles/pass=1.81071 max_ms=2.1190
+[2026-12-27 18:47:58.491] [INFO ] [T:15336] [SupplyStage] hour=2515 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.27062 share=2.05 caller_ms/pass=0.00000 caller_Mcycles/pass=0.61338 max_ms=0.5869
+[2026-12-27 18:47:58.491] [INFO ] [T:15336] [SupplyStage] hour=2515 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.44327 share=3.36 caller_ms/pass=0.26042 caller_Mcycles/pass=0.98353 max_ms=1.5028
+[2026-12-27 18:47:58.491] [INFO ] [T:15336] [SupplyStage] hour=2515 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.18960 share=9.02 caller_ms/pass=0.78125 caller_Mcycles/pass=2.67623 max_ms=2.3873
+[2026-12-27 18:47:58.491] [INFO ] [T:15336] [SupplyStage] hour=2515 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.30068 share=2.28 caller_ms/pass=0.26042 caller_Mcycles/pass=0.68080 max_ms=0.7412
+[2026-12-27 18:48:06.390] [INFO ] [T:15336] [SupplyWindow] hour=2635 passes=120 sites=21 dropped=0 ms/pass=13.9607
+[2026-12-27 18:48:06.390] [INFO ] [T:15336] [SupplyStage] hour=2635 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00212 share=0.02 caller_ms/pass=0.13021 caller_Mcycles/pass=0.00505 max_ms=0.0201
+[2026-12-27 18:48:06.390] [INFO ] [T:15336] [SupplyStage] hour=2635 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.14021 share=1.00 caller_ms/pass=0.00000 caller_Mcycles/pass=0.31241 max_ms=1.2549
+[2026-12-27 18:48:06.390] [INFO ] [T:15336] [SupplyStage] hour=2635 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.25888 share=1.85 caller_ms/pass=0.39062 caller_Mcycles/pass=0.54780 max_ms=0.6320
+[2026-12-27 18:48:06.390] [INFO ] [T:15336] [SupplyStage] hour=2635 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.56748 share=4.06 caller_ms/pass=0.65104 caller_Mcycles/pass=1.21284 max_ms=1.2514
+[2026-12-27 18:48:06.390] [INFO ] [T:15336] [SupplyStage] hour=2635 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.59744 share=4.28 caller_ms/pass=0.65104 caller_Mcycles/pass=0.91514 max_ms=20.1879
+[2026-12-27 18:48:06.390] [INFO ] [T:15336] [SupplyStage] hour=2635 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.17440 share=1.25 caller_ms/pass=0.39062 caller_Mcycles/pass=0.34757 max_ms=1.4722
+[2026-12-27 18:48:06.390] [INFO ] [T:15336] [SupplyStage] hour=2635 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.06766 share=0.48 caller_ms/pass=0.13021 caller_Mcycles/pass=0.15246 max_ms=0.8705
+[2026-12-27 18:48:06.390] [INFO ] [T:15336] [SupplyStage] hour=2635 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.33692 share=2.41 caller_ms/pass=0.39062 caller_Mcycles/pass=0.73824 max_ms=1.9247
+[2026-12-27 18:48:06.390] [INFO ] [T:15336] [SupplyStage] hour=2635 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.34921 share=16.83 caller_ms/pass=1.56250 caller_Mcycles/pass=5.17928 max_ms=3.9955
+[2026-12-27 18:48:06.390] [INFO ] [T:15336] [SupplyStage] hour=2635 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.11053 share=0.79 caller_ms/pass=0.00000 caller_Mcycles/pass=0.24005 max_ms=0.2676
+[2026-12-27 18:48:06.390] [INFO ] [T:15336] [SupplyStage] hour=2635 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.51039 share=3.66 caller_ms/pass=0.26042 caller_Mcycles/pass=1.12021 max_ms=1.1360
+[2026-12-27 18:48:06.390] [INFO ] [T:15336] [SupplyStage] hour=2635 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.19642 share=1.41 caller_ms/pass=0.13021 caller_Mcycles/pass=0.42632 max_ms=0.5874
+[2026-12-27 18:48:06.390] [INFO ] [T:15336] [SupplyStage] hour=2635 rva=0x00f50ac0 job=2 calls=120 items=45.1 ms/pass=0.31034 share=2.22 caller_ms/pass=0.13021 caller_Mcycles/pass=0.56152 max_ms=5.8233
+[2026-12-27 18:48:06.390] [INFO ] [T:15336] [SupplyStage] hour=2635 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.12855 share=0.92 caller_ms/pass=0.26042 caller_Mcycles/pass=0.26855 max_ms=1.4907
+[2026-12-27 18:48:06.390] [INFO ] [T:15336] [SupplyStage] hour=2635 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.27384 share=30.61 caller_ms/pass=3.64583 caller_Mcycles/pass=8.71129 max_ms=8.4008
+[2026-12-27 18:48:06.390] [INFO ] [T:15336] [SupplyStage] hour=2635 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.71801 share=5.14 caller_ms/pass=0.78125 caller_Mcycles/pass=1.45981 max_ms=2.7044
+[2026-12-27 18:48:06.390] [INFO ] [T:15336] [SupplyStage] hour=2635 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.85500 share=6.12 caller_ms/pass=0.39062 caller_Mcycles/pass=1.90334 max_ms=1.7926
+[2026-12-27 18:48:06.390] [INFO ] [T:15336] [SupplyStage] hour=2635 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.28767 share=2.06 caller_ms/pass=0.00000 caller_Mcycles/pass=0.62821 max_ms=0.5993
+[2026-12-27 18:48:06.390] [INFO ] [T:15336] [SupplyStage] hour=2635 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.46036 share=3.30 caller_ms/pass=0.00000 caller_Mcycles/pass=1.00785 max_ms=1.1483
+[2026-12-27 18:48:06.390] [INFO ] [T:15336] [SupplyStage] hour=2635 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.27812 share=9.16 caller_ms/pass=0.65104 caller_Mcycles/pass=2.77073 max_ms=3.4964
+[2026-12-27 18:48:06.390] [INFO ] [T:15336] [SupplyStage] hour=2635 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.33715 share=2.41 caller_ms/pass=0.26042 caller_Mcycles/pass=0.73671 max_ms=0.7284
+[2026-12-27 18:48:14.170] [INFO ] [T:15336] [SupplyWindow] hour=2755 passes=120 sites=21 dropped=0 ms/pass=14.0343
+[2026-12-27 18:48:14.170] [INFO ] [T:15336] [SupplyStage] hour=2755 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00293 share=0.02 caller_ms/pass=0.00000 caller_Mcycles/pass=0.00510 max_ms=0.0607
+[2026-12-27 18:48:14.170] [INFO ] [T:15336] [SupplyStage] hour=2755 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.13251 share=0.94 caller_ms/pass=0.00000 caller_Mcycles/pass=0.28107 max_ms=0.2954
+[2026-12-27 18:48:14.170] [INFO ] [T:15336] [SupplyStage] hour=2755 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.25769 share=1.84 caller_ms/pass=0.26042 caller_Mcycles/pass=0.53975 max_ms=1.0536
+[2026-12-27 18:48:14.170] [INFO ] [T:15336] [SupplyStage] hour=2755 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.53650 share=3.82 caller_ms/pass=0.78125 caller_Mcycles/pass=1.17381 max_ms=2.2035
+[2026-12-27 18:48:14.170] [INFO ] [T:15336] [SupplyStage] hour=2755 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.46467 share=3.31 caller_ms/pass=0.91146 caller_Mcycles/pass=0.93324 max_ms=1.9159
+[2026-12-27 18:48:14.170] [INFO ] [T:15336] [SupplyStage] hour=2755 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.14991 share=1.07 caller_ms/pass=0.00000 caller_Mcycles/pass=0.33749 max_ms=0.5502
+[2026-12-27 18:48:14.170] [INFO ] [T:15336] [SupplyStage] hour=2755 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.06010 share=0.43 caller_ms/pass=0.13021 caller_Mcycles/pass=0.13621 max_ms=0.1099
+[2026-12-27 18:48:14.170] [INFO ] [T:15336] [SupplyStage] hour=2755 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.34582 share=2.46 caller_ms/pass=0.00000 caller_Mcycles/pass=0.71641 max_ms=1.5040
+[2026-12-27 18:48:14.170] [INFO ] [T:15336] [SupplyStage] hour=2755 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.34539 share=16.71 caller_ms/pass=2.47396 caller_Mcycles/pass=5.13547 max_ms=4.6522
+[2026-12-27 18:48:14.170] [INFO ] [T:15336] [SupplyStage] hour=2755 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.10996 share=0.78 caller_ms/pass=0.00000 caller_Mcycles/pass=0.25063 max_ms=0.4827
+[2026-12-27 18:48:14.170] [INFO ] [T:15336] [SupplyStage] hour=2755 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.49850 share=3.55 caller_ms/pass=0.13021 caller_Mcycles/pass=1.10458 max_ms=1.2409
+[2026-12-27 18:48:14.170] [INFO ] [T:15336] [SupplyStage] hour=2755 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.19707 share=1.40 caller_ms/pass=0.13021 caller_Mcycles/pass=0.42296 max_ms=0.4228
+[2026-12-27 18:48:14.170] [INFO ] [T:15336] [SupplyStage] hour=2755 rva=0x00f50ac0 job=2 calls=120 items=45.1 ms/pass=0.28829 share=2.05 caller_ms/pass=0.26042 caller_Mcycles/pass=0.59286 max_ms=1.6750
+[2026-12-27 18:48:14.170] [INFO ] [T:15336] [SupplyStage] hour=2755 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.11362 share=0.81 caller_ms/pass=0.00000 caller_Mcycles/pass=0.23780 max_ms=0.2948
+[2026-12-27 18:48:14.170] [INFO ] [T:15336] [SupplyStage] hour=2755 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.41128 share=31.43 caller_ms/pass=3.51562 caller_Mcycles/pass=8.81453 max_ms=16.6802
+[2026-12-27 18:48:14.171] [INFO ] [T:15336] [SupplyStage] hour=2755 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.89689 share=6.39 caller_ms/pass=0.39062 caller_Mcycles/pass=1.56496 max_ms=9.7068
+[2026-12-27 18:48:14.171] [INFO ] [T:15336] [SupplyStage] hour=2755 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.92907 share=6.62 caller_ms/pass=1.04167 caller_Mcycles/pass=1.95580 max_ms=4.7511
+[2026-12-27 18:48:14.171] [INFO ] [T:15336] [SupplyStage] hour=2755 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.29760 share=2.12 caller_ms/pass=0.26042 caller_Mcycles/pass=0.63066 max_ms=1.1526
+[2026-12-27 18:48:14.171] [INFO ] [T:15336] [SupplyStage] hour=2755 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.43892 share=3.13 caller_ms/pass=0.39062 caller_Mcycles/pass=0.98587 max_ms=0.7625
+[2026-12-27 18:48:14.171] [INFO ] [T:15336] [SupplyStage] hour=2755 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.23966 share=8.83 caller_ms/pass=1.17188 caller_Mcycles/pass=2.71226 max_ms=4.0096
+[2026-12-27 18:48:14.171] [INFO ] [T:15336] [SupplyStage] hour=2755 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.31792 share=2.27 caller_ms/pass=0.00000 caller_Mcycles/pass=0.70564 max_ms=0.8041
+[2026-12-27 18:48:21.078] [INFO ] [T:15336] [METRICS:INTERVAL] Hourly(n=2875): mean=40.263ms p50=33.005ms p95=75.759ms p99=147.851ms max=1580.207ms | Daily(n=120): mean=105.214ms p50=96.767ms p95=126.244ms p99=203.435ms max=692.503ms | EstSim=1071.53ms/day (0.93 days/s), Wall=1580.89ms/day (0.63 real days/s), DailySpike=2.6x
+[2026-12-27 18:48:21.078] [INFO ] [T:15336] [HourWindow] day=120 Hourly::CombatCareer_0xf93c90 ms/hour=0.0000
+[2026-12-27 18:48:21.078] [INFO ] [T:15336] [HourWindow] day=120 Hourly::Sub10K_16PFor_0xf4f230 ms/hour=13.9300
+[2026-12-27 18:48:21.078] [INFO ] [T:15336] [HourWindow] day=120 Hourly::Weather_0xfa4720 ms/hour=0.3540
+[2026-12-27 18:48:21.078] [INFO ] [T:15336] [HourWindow] day=120 Hourly::StrategicAir_0xcb8d10 ms/hour=0.5431
+[2026-12-27 18:48:21.078] [INFO ] [T:15336] [HourWindow] day=120 Hourly::StrategicNavy_0xf20b00 ms/hour=0.4758
+[2026-12-27 18:48:21.078] [INFO ] [T:15336] [HourWindow] day=120 Hourly::DoCountryHourlyUpdates_0x1eebb0 ms/hour=15.2458
+[2026-12-27 18:48:21.078] [INFO ] [T:15336] [HourWindow] day=120 Hourly::SerialSub_0xc10400 ms/hour=0.0035
+[2026-12-27 18:48:21.078] [INFO ] [T:15336] [HourWindow] day=120 Hourly::Faction_0xe02ee0 ms/hour=1.8811
+[2026-12-27 18:48:21.078] [INFO ] [T:15336] [HourWindow] day=120 Hourly::AIUpdate_0x1ee730 ms/hour=6.3851
+[2026-12-27 18:48:21.078] [INFO ] [T:15336] [HourWindow] day=120 Hourly::SerialSub_0x6db740 ms/hour=0.0020
+[2026-12-27 18:48:21.078] [INFO ] [T:15336] [HourWindow] day=120 XRay::Comp1_0x7472d0 ms/hour=0.1587
+[2026-12-27 18:48:21.078] [INFO ] [T:15336] [HourWindow] day=120 XRay::Comp2_0x746b60 ms/hour=0.0027
+[2026-12-27 18:48:21.078] [INFO ] [T:15336] [HourWindow] day=120 XRay::Comp3_0xf8ce90 ms/hour=0.8843
+[2026-12-27 18:48:21.078] [INFO ] [T:15336] [HourWindow] day=120 XRay::Comp4_0xedfad0 ms/hour=0.2432
+[2026-12-27 18:48:21.078] [INFO ] [T:15336] [HourWindow] day=120 XRay::Comp5_0x7622c0 ms/hour=0.0030
+[2026-12-27 18:48:21.078] [INFO ] [T:15336] [HourWindow] day=120 XRay::Comp6_0x746c50 ms/hour=0.2264
+[2026-12-27 18:48:21.078] [INFO ] [T:15336] [HourWindow] day=120 XRay::UnitsA_0x7612e0 ms/hour=2.5758
+[2026-12-27 18:48:21.078] [INFO ] [T:15336] [HourWindow] day=120 XRay::UnitsB_0x1184710 ms/hour=0.2911
+[2026-12-27 18:48:21.078] [INFO ] [T:15336] [HourWindow] day=120 XRay::Supply_0xf4e170 ms/hour=0.0000
+[2026-12-27 18:48:21.078] [INFO ] [T:15336] [HourWindow] day=120 XRay::Supply_0xf4e650 ms/hour=0.0000
+[2026-12-27 18:48:21.078] [INFO ] [T:15336] [HourWindow] day=120 XRay::Supply_0x12bfd80 ms/hour=0.0929
+[2026-12-27 18:48:21.078] [INFO ] [T:15336] [HourWindow] day=120 XRay::Supply_0x12b8a20 ms/hour=0.0165
+[2026-12-27 18:48:21.124] [INFO ] [T:15336] [SupplyWindow] hour=2875 passes=120 sites=21 dropped=0 ms/pass=13.4004
+[2026-12-27 18:48:21.124] [INFO ] [T:15336] [SupplyStage] hour=2875 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00299 share=0.02 caller_ms/pass=0.26042 caller_Mcycles/pass=0.00493 max_ms=0.1409
+[2026-12-27 18:48:21.124] [INFO ] [T:15336] [SupplyStage] hour=2875 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.12993 share=0.97 caller_ms/pass=0.00000 caller_Mcycles/pass=0.28562 max_ms=0.2338
+[2026-12-27 18:48:21.124] [INFO ] [T:15336] [SupplyStage] hour=2875 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.24743 share=1.85 caller_ms/pass=0.00000 caller_Mcycles/pass=0.52631 max_ms=0.4716
+[2026-12-27 18:48:21.124] [INFO ] [T:15336] [SupplyStage] hour=2875 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.53463 share=3.99 caller_ms/pass=0.26042 caller_Mcycles/pass=1.14996 max_ms=2.9727
+[2026-12-27 18:48:21.124] [INFO ] [T:15336] [SupplyStage] hour=2875 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.43990 share=3.28 caller_ms/pass=0.13021 caller_Mcycles/pass=0.90566 max_ms=2.6867
+[2026-12-27 18:48:21.124] [INFO ] [T:15336] [SupplyStage] hour=2875 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.14562 share=1.09 caller_ms/pass=0.13021 caller_Mcycles/pass=0.32611 max_ms=0.5161
+[2026-12-27 18:48:21.124] [INFO ] [T:15336] [SupplyStage] hour=2875 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.06027 share=0.45 caller_ms/pass=0.26042 caller_Mcycles/pass=0.13950 max_ms=0.1815
+[2026-12-27 18:48:21.124] [INFO ] [T:15336] [SupplyStage] hour=2875 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.32246 share=2.41 caller_ms/pass=0.26042 caller_Mcycles/pass=0.70315 max_ms=0.6715
+[2026-12-27 18:48:21.124] [INFO ] [T:15336] [SupplyStage] hour=2875 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.24876 share=16.78 caller_ms/pass=2.47396 caller_Mcycles/pass=4.87307 max_ms=3.8575
+[2026-12-27 18:48:21.124] [INFO ] [T:15336] [SupplyStage] hour=2875 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.11312 share=0.84 caller_ms/pass=0.26042 caller_Mcycles/pass=0.24636 max_ms=0.4558
+[2026-12-27 18:48:21.124] [INFO ] [T:15336] [SupplyStage] hour=2875 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.51048 share=3.81 caller_ms/pass=0.26042 caller_Mcycles/pass=1.10128 max_ms=1.8222
+[2026-12-27 18:48:21.124] [INFO ] [T:15336] [SupplyStage] hour=2875 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.19407 share=1.45 caller_ms/pass=0.13021 caller_Mcycles/pass=0.41691 max_ms=1.0069
+[2026-12-27 18:48:21.124] [INFO ] [T:15336] [SupplyStage] hour=2875 rva=0x00f50ac0 job=2 calls=120 items=45.1 ms/pass=0.26024 share=1.94 caller_ms/pass=0.26042 caller_Mcycles/pass=0.55691 max_ms=0.8538
+[2026-12-27 18:48:21.124] [INFO ] [T:15336] [SupplyStage] hour=2875 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.11782 share=0.88 caller_ms/pass=0.13021 caller_Mcycles/pass=0.23579 max_ms=0.5015
+[2026-12-27 18:48:21.124] [INFO ] [T:15336] [SupplyStage] hour=2875 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.22782 share=31.55 caller_ms/pass=2.34375 caller_Mcycles/pass=8.76222 max_ms=7.3270
+[2026-12-27 18:48:21.124] [INFO ] [T:15336] [SupplyStage] hour=2875 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.71773 share=5.36 caller_ms/pass=0.65104 caller_Mcycles/pass=1.52193 max_ms=1.9009
+[2026-12-27 18:48:21.124] [INFO ] [T:15336] [SupplyStage] hour=2875 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.85006 share=6.34 caller_ms/pass=0.26042 caller_Mcycles/pass=1.87656 max_ms=1.8025
+[2026-12-27 18:48:21.124] [INFO ] [T:15336] [SupplyStage] hour=2875 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.28384 share=2.12 caller_ms/pass=0.39062 caller_Mcycles/pass=0.62193 max_ms=0.8543
+[2026-12-27 18:48:21.124] [INFO ] [T:15336] [SupplyStage] hour=2875 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.47820 share=3.57 caller_ms/pass=0.65104 caller_Mcycles/pass=1.00909 max_ms=2.7392
+[2026-12-27 18:48:21.124] [INFO ] [T:15336] [SupplyStage] hour=2875 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.20262 share=8.97 caller_ms/pass=0.52083 caller_Mcycles/pass=2.72691 max_ms=2.1853
+[2026-12-27 18:48:21.124] [INFO ] [T:15336] [SupplyStage] hour=2875 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.31239 share=2.33 caller_ms/pass=0.00000 caller_Mcycles/pass=0.70639 max_ms=0.5552
+[2026-12-27 18:48:21.553] [INFO ] [T:15336] [LPT] CPU=2880 GPU=0 max_tasks=38 threshold=4096
+[2026-12-27 18:48:29.243] [INFO ] [T:15336] [SupplyWindow] hour=2995 passes=120 sites=21 dropped=0 ms/pass=14.5762
+[2026-12-27 18:48:29.243] [INFO ] [T:15336] [SupplyStage] hour=2995 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00216 share=0.01 caller_ms/pass=0.39062 caller_Mcycles/pass=0.00521 max_ms=0.0127
+[2026-12-27 18:48:29.243] [INFO ] [T:15336] [SupplyStage] hour=2995 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.17766 share=1.22 caller_ms/pass=0.00000 caller_Mcycles/pass=0.33206 max_ms=2.3483
+[2026-12-27 18:48:29.243] [INFO ] [T:15336] [SupplyStage] hour=2995 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.28604 share=1.96 caller_ms/pass=0.52083 caller_Mcycles/pass=0.56723 max_ms=1.5098
+[2026-12-27 18:48:29.243] [INFO ] [T:15336] [SupplyStage] hour=2995 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.53202 share=3.65 caller_ms/pass=0.78125 caller_Mcycles/pass=1.16110 max_ms=1.3225
+[2026-12-27 18:48:29.243] [INFO ] [T:15336] [SupplyStage] hour=2995 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.45373 share=3.11 caller_ms/pass=0.26042 caller_Mcycles/pass=0.99893 max_ms=1.4604
+[2026-12-27 18:48:29.243] [INFO ] [T:15336] [SupplyStage] hour=2995 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.15993 share=1.10 caller_ms/pass=0.00000 caller_Mcycles/pass=0.34501 max_ms=0.4717
+[2026-12-27 18:48:29.243] [INFO ] [T:15336] [SupplyStage] hour=2995 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.06370 share=0.44 caller_ms/pass=0.26042 caller_Mcycles/pass=0.14266 max_ms=0.3077
+[2026-12-27 18:48:29.243] [INFO ] [T:15336] [SupplyStage] hour=2995 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.35635 share=2.44 caller_ms/pass=0.13021 caller_Mcycles/pass=0.73136 max_ms=1.4913
+[2026-12-27 18:48:29.243] [INFO ] [T:15336] [SupplyStage] hour=2995 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.42314 share=16.62 caller_ms/pass=2.08333 caller_Mcycles/pass=5.12644 max_ms=5.3492
+[2026-12-27 18:48:29.243] [INFO ] [T:15336] [SupplyStage] hour=2995 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.13868 share=0.95 caller_ms/pass=0.26042 caller_Mcycles/pass=0.27699 max_ms=2.2713
+[2026-12-27 18:48:29.243] [INFO ] [T:15336] [SupplyStage] hour=2995 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.52931 share=3.63 caller_ms/pass=0.65104 caller_Mcycles/pass=1.15245 max_ms=2.0827
+[2026-12-27 18:48:29.243] [INFO ] [T:15336] [SupplyStage] hour=2995 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.21083 share=1.45 caller_ms/pass=0.39062 caller_Mcycles/pass=0.44501 max_ms=1.2301
+[2026-12-27 18:48:29.243] [INFO ] [T:15336] [SupplyStage] hour=2995 rva=0x00f50ac0 job=2 calls=120 items=45.1 ms/pass=0.27717 share=1.90 caller_ms/pass=0.00000 caller_Mcycles/pass=0.60017 max_ms=0.8913
+[2026-12-27 18:48:29.243] [INFO ] [T:15336] [SupplyStage] hour=2995 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.12434 share=0.85 caller_ms/pass=0.00000 caller_Mcycles/pass=0.25167 max_ms=0.8453
+[2026-12-27 18:48:29.243] [INFO ] [T:15336] [SupplyStage] hour=2995 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.71434 share=32.34 caller_ms/pass=3.64583 caller_Mcycles/pass=8.95635 max_ms=33.6060
+[2026-12-27 18:48:29.243] [INFO ] [T:15336] [SupplyStage] hour=2995 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.76929 share=5.28 caller_ms/pass=1.04167 caller_Mcycles/pass=1.51778 max_ms=3.8582
+[2026-12-27 18:48:29.243] [INFO ] [T:15336] [SupplyStage] hour=2995 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.95069 share=6.52 caller_ms/pass=0.65104 caller_Mcycles/pass=1.92862 max_ms=2.8876
+[2026-12-27 18:48:29.243] [INFO ] [T:15336] [SupplyStage] hour=2995 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.29924 share=2.05 caller_ms/pass=0.13021 caller_Mcycles/pass=0.63890 max_ms=1.2946
+[2026-12-27 18:48:29.243] [INFO ] [T:15336] [SupplyStage] hour=2995 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.48211 share=3.31 caller_ms/pass=0.39062 caller_Mcycles/pass=1.04458 max_ms=1.8862
+[2026-12-27 18:48:29.243] [INFO ] [T:15336] [SupplyStage] hour=2995 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.28447 share=8.81 caller_ms/pass=0.65104 caller_Mcycles/pass=2.78561 max_ms=6.9124
+[2026-12-27 18:48:29.243] [INFO ] [T:15336] [SupplyStage] hour=2995 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.34103 share=2.34 caller_ms/pass=0.39062 caller_Mcycles/pass=0.73512 max_ms=1.0242
+[2026-12-27 18:48:36.974] [INFO ] [T:15336] [SupplyWindow] hour=3115 passes=120 sites=21 dropped=0 ms/pass=13.7239
+[2026-12-27 18:48:36.974] [INFO ] [T:15336] [SupplyStage] hour=3115 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00345 share=0.03 caller_ms/pass=0.26042 caller_Mcycles/pass=0.00513 max_ms=0.1192
+[2026-12-27 18:48:36.974] [INFO ] [T:15336] [SupplyStage] hour=3115 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.13849 share=1.01 caller_ms/pass=0.13021 caller_Mcycles/pass=0.27985 max_ms=0.8849
+[2026-12-27 18:48:36.974] [INFO ] [T:15336] [SupplyStage] hour=3115 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.25917 share=1.89 caller_ms/pass=0.00000 caller_Mcycles/pass=0.52205 max_ms=0.7601
+[2026-12-27 18:48:36.974] [INFO ] [T:15336] [SupplyStage] hour=3115 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.55387 share=4.04 caller_ms/pass=0.39062 caller_Mcycles/pass=1.18776 max_ms=2.4645
+[2026-12-27 18:48:36.974] [INFO ] [T:15336] [SupplyStage] hour=3115 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.45568 share=3.32 caller_ms/pass=0.13021 caller_Mcycles/pass=0.97316 max_ms=1.4803
+[2026-12-27 18:48:36.974] [INFO ] [T:15336] [SupplyStage] hour=3115 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.17313 share=1.26 caller_ms/pass=0.26042 caller_Mcycles/pass=0.32061 max_ms=0.7468
+[2026-12-27 18:48:36.974] [INFO ] [T:15336] [SupplyStage] hour=3115 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.07285 share=0.53 caller_ms/pass=0.13021 caller_Mcycles/pass=0.15721 max_ms=0.6078
+[2026-12-27 18:48:36.974] [INFO ] [T:15336] [SupplyStage] hour=3115 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.34655 share=2.53 caller_ms/pass=0.39062 caller_Mcycles/pass=0.73018 max_ms=1.2529
+[2026-12-27 18:48:36.974] [INFO ] [T:15336] [SupplyStage] hour=3115 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.31430 share=16.86 caller_ms/pass=1.04167 caller_Mcycles/pass=5.02379 max_ms=4.5188
+[2026-12-27 18:48:36.974] [INFO ] [T:15336] [SupplyStage] hour=3115 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.12418 share=0.90 caller_ms/pass=0.26042 caller_Mcycles/pass=0.25193 max_ms=0.6619
+[2026-12-27 18:48:36.974] [INFO ] [T:15336] [SupplyStage] hour=3115 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.50782 share=3.70 caller_ms/pass=0.65104 caller_Mcycles/pass=1.10874 max_ms=1.3746
+[2026-12-27 18:48:36.974] [INFO ] [T:15336] [SupplyStage] hour=3115 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.19892 share=1.45 caller_ms/pass=0.52083 caller_Mcycles/pass=0.44399 max_ms=0.7617
+[2026-12-27 18:48:36.974] [INFO ] [T:15336] [SupplyStage] hour=3115 rva=0x00f50ac0 job=2 calls=120 items=45.1 ms/pass=0.25752 share=1.88 caller_ms/pass=0.00000 caller_Mcycles/pass=0.56752 max_ms=0.7092
+[2026-12-27 18:48:36.974] [INFO ] [T:15336] [SupplyStage] hour=3115 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.10572 share=0.77 caller_ms/pass=0.00000 caller_Mcycles/pass=0.22942 max_ms=0.3613
+[2026-12-27 18:48:36.974] [INFO ] [T:15336] [SupplyStage] hour=3115 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.28164 share=31.20 caller_ms/pass=3.51562 caller_Mcycles/pass=8.55201 max_ms=7.4031
+[2026-12-27 18:48:36.974] [INFO ] [T:15336] [SupplyStage] hour=3115 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.70508 share=5.14 caller_ms/pass=0.65104 caller_Mcycles/pass=1.49640 max_ms=1.7794
+[2026-12-27 18:48:36.974] [INFO ] [T:15336] [SupplyStage] hour=3115 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.86012 share=6.27 caller_ms/pass=0.65104 caller_Mcycles/pass=1.85964 max_ms=2.7251
+[2026-12-27 18:48:36.974] [INFO ] [T:15336] [SupplyStage] hour=3115 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.28335 share=2.06 caller_ms/pass=0.39062 caller_Mcycles/pass=0.63893 max_ms=1.2753
+[2026-12-27 18:48:36.974] [INFO ] [T:15336] [SupplyStage] hour=3115 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.45293 share=3.30 caller_ms/pass=0.78125 caller_Mcycles/pass=1.02784 max_ms=1.1079
+[2026-12-27 18:48:36.974] [INFO ] [T:15336] [SupplyStage] hour=3115 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.26693 share=9.23 caller_ms/pass=1.17188 caller_Mcycles/pass=2.75481 max_ms=3.2958
+[2026-12-27 18:48:36.974] [INFO ] [T:15336] [SupplyStage] hour=3115 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.36219 share=2.64 caller_ms/pass=0.26042 caller_Mcycles/pass=0.72148 max_ms=3.2504
+[2026-12-27 18:48:46.276] [INFO ] [T:15336] [SupplyWindow] hour=3235 passes=120 sites=21 dropped=0 ms/pass=14.1549
+[2026-12-27 18:48:46.276] [INFO ] [T:15336] [SupplyStage] hour=3235 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00257 share=0.02 caller_ms/pass=0.13021 caller_Mcycles/pass=0.00534 max_ms=0.0637
+[2026-12-27 18:48:46.276] [INFO ] [T:15336] [SupplyStage] hour=3235 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.14254 share=1.01 caller_ms/pass=0.00000 caller_Mcycles/pass=0.30144 max_ms=1.0480
+[2026-12-27 18:48:46.276] [INFO ] [T:15336] [SupplyStage] hour=3235 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.25835 share=1.83 caller_ms/pass=0.52083 caller_Mcycles/pass=0.54844 max_ms=1.2086
+[2026-12-27 18:48:46.276] [INFO ] [T:15336] [SupplyStage] hour=3235 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.59426 share=4.20 caller_ms/pass=0.39062 caller_Mcycles/pass=1.26567 max_ms=2.2269
+[2026-12-27 18:48:46.276] [INFO ] [T:15336] [SupplyStage] hour=3235 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.48936 share=3.46 caller_ms/pass=0.13021 caller_Mcycles/pass=1.04835 max_ms=1.3292
+[2026-12-27 18:48:46.276] [INFO ] [T:15336] [SupplyStage] hour=3235 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.16084 share=1.14 caller_ms/pass=0.26042 caller_Mcycles/pass=0.35425 max_ms=0.3937
+[2026-12-27 18:48:46.276] [INFO ] [T:15336] [SupplyStage] hour=3235 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.07142 share=0.50 caller_ms/pass=0.39062 caller_Mcycles/pass=0.14506 max_ms=0.3322
+[2026-12-27 18:48:46.276] [INFO ] [T:15336] [SupplyStage] hour=3235 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.36046 share=2.55 caller_ms/pass=0.39062 caller_Mcycles/pass=0.78107 max_ms=1.1579
+[2026-12-27 18:48:46.276] [INFO ] [T:15336] [SupplyStage] hour=3235 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.44106 share=17.25 caller_ms/pass=2.60417 caller_Mcycles/pass=5.34989 max_ms=4.1765
+[2026-12-27 18:48:46.276] [INFO ] [T:15336] [SupplyStage] hour=3235 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.10831 share=0.77 caller_ms/pass=0.39062 caller_Mcycles/pass=0.24669 max_ms=0.1993
+[2026-12-27 18:48:46.276] [INFO ] [T:15336] [SupplyStage] hour=3235 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.53715 share=3.79 caller_ms/pass=0.26042 caller_Mcycles/pass=1.18118 max_ms=1.7606
+[2026-12-27 18:48:46.276] [INFO ] [T:15336] [SupplyStage] hour=3235 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.19790 share=1.40 caller_ms/pass=0.39062 caller_Mcycles/pass=0.44200 max_ms=0.8221
+[2026-12-27 18:48:46.276] [INFO ] [T:15336] [SupplyStage] hour=3235 rva=0x00f50ac0 job=2 calls=120 items=45.1 ms/pass=0.26998 share=1.91 caller_ms/pass=0.13021 caller_Mcycles/pass=0.58636 max_ms=0.6148
+[2026-12-27 18:48:46.276] [INFO ] [T:15336] [SupplyStage] hour=3235 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.11188 share=0.79 caller_ms/pass=0.39062 caller_Mcycles/pass=0.24590 max_ms=0.3112
+[2026-12-27 18:48:46.276] [INFO ] [T:15336] [SupplyStage] hour=3235 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.38852 share=31.00 caller_ms/pass=3.38542 caller_Mcycles/pass=9.23226 max_ms=9.0239
+[2026-12-27 18:48:46.276] [INFO ] [T:15336] [SupplyStage] hour=3235 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.69910 share=4.94 caller_ms/pass=0.39062 caller_Mcycles/pass=1.54249 max_ms=1.2503
+[2026-12-27 18:48:46.276] [INFO ] [T:15336] [SupplyStage] hour=3235 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.87536 share=6.18 caller_ms/pass=0.78125 caller_Mcycles/pass=1.95373 max_ms=2.4871
+[2026-12-27 18:48:46.276] [INFO ] [T:15336] [SupplyStage] hour=3235 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.30256 share=2.14 caller_ms/pass=0.13021 caller_Mcycles/pass=0.66652 max_ms=0.9042
+[2026-12-27 18:48:46.276] [INFO ] [T:15336] [SupplyStage] hour=3235 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.49076 share=3.47 caller_ms/pass=0.39062 caller_Mcycles/pass=1.07121 max_ms=1.2433
+[2026-12-27 18:48:46.276] [INFO ] [T:15336] [SupplyStage] hour=3235 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.30369 share=9.21 caller_ms/pass=0.78125 caller_Mcycles/pass=2.92904 max_ms=2.2099
+[2026-12-27 18:48:46.276] [INFO ] [T:15336] [SupplyStage] hour=3235 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.34889 share=2.46 caller_ms/pass=0.39062 caller_Mcycles/pass=0.75625 max_ms=1.0393
+[2026-12-27 18:48:54.018] [INFO ] [T:15336] [SupplyWindow] hour=3355 passes=120 sites=21 dropped=0 ms/pass=14.5997
+[2026-12-27 18:48:54.018] [INFO ] [T:15336] [SupplyStage] hour=3355 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00214 share=0.01 caller_ms/pass=0.26042 caller_Mcycles/pass=0.00540 max_ms=0.0125
+[2026-12-27 18:48:54.018] [INFO ] [T:15336] [SupplyStage] hour=3355 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.16547 share=1.13 caller_ms/pass=0.00000 caller_Mcycles/pass=0.31870 max_ms=1.1169
+[2026-12-27 18:48:54.018] [INFO ] [T:15336] [SupplyStage] hour=3355 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.26617 share=1.82 caller_ms/pass=0.13021 caller_Mcycles/pass=0.57958 max_ms=1.2903
+[2026-12-27 18:48:54.018] [INFO ] [T:15336] [SupplyStage] hour=3355 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.59592 share=4.08 caller_ms/pass=0.13021 caller_Mcycles/pass=1.18900 max_ms=3.6770
+[2026-12-27 18:48:54.018] [INFO ] [T:15336] [SupplyStage] hour=3355 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.46235 share=3.17 caller_ms/pass=0.65104 caller_Mcycles/pass=0.98316 max_ms=1.7698
+[2026-12-27 18:48:54.018] [INFO ] [T:15336] [SupplyStage] hour=3355 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.15315 share=1.05 caller_ms/pass=0.13021 caller_Mcycles/pass=0.33835 max_ms=0.8386
+[2026-12-27 18:48:54.018] [INFO ] [T:15336] [SupplyStage] hour=3355 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.06026 share=0.41 caller_ms/pass=0.39062 caller_Mcycles/pass=0.13684 max_ms=0.1363
+[2026-12-27 18:48:54.018] [INFO ] [T:15336] [SupplyStage] hour=3355 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.34978 share=2.40 caller_ms/pass=0.26042 caller_Mcycles/pass=0.74003 max_ms=1.2626
+[2026-12-27 18:48:54.018] [INFO ] [T:15336] [SupplyStage] hour=3355 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.51856 share=17.25 caller_ms/pass=2.47396 caller_Mcycles/pass=5.35360 max_ms=13.0115
+[2026-12-27 18:48:54.018] [INFO ] [T:15336] [SupplyStage] hour=3355 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.11706 share=0.80 caller_ms/pass=0.13021 caller_Mcycles/pass=0.25748 max_ms=0.6485
+[2026-12-27 18:48:54.018] [INFO ] [T:15336] [SupplyStage] hour=3355 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.57468 share=3.94 caller_ms/pass=0.26042 caller_Mcycles/pass=1.13530 max_ms=7.0551
+[2026-12-27 18:48:54.018] [INFO ] [T:15336] [SupplyStage] hour=3355 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.19961 share=1.37 caller_ms/pass=0.26042 caller_Mcycles/pass=0.43437 max_ms=0.7318
+[2026-12-27 18:48:54.018] [INFO ] [T:15336] [SupplyStage] hour=3355 rva=0x00f50ac0 job=2 calls=120 items=45.1 ms/pass=0.29217 share=2.00 caller_ms/pass=0.39062 caller_Mcycles/pass=0.61489 max_ms=1.6666
+[2026-12-27 18:48:54.018] [INFO ] [T:15336] [SupplyStage] hour=3355 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.13707 share=0.94 caller_ms/pass=0.26042 caller_Mcycles/pass=0.25546 max_ms=1.2626
+[2026-12-27 18:48:54.018] [INFO ] [T:15336] [SupplyStage] hour=3355 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.48229 share=30.70 caller_ms/pass=3.64583 caller_Mcycles/pass=9.08342 max_ms=12.8723
+[2026-12-27 18:48:54.018] [INFO ] [T:15336] [SupplyStage] hour=3355 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.79914 share=5.47 caller_ms/pass=0.78125 caller_Mcycles/pass=1.61634 max_ms=2.6889
+[2026-12-27 18:48:54.018] [INFO ] [T:15336] [SupplyStage] hour=3355 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.95118 share=6.52 caller_ms/pass=0.91146 caller_Mcycles/pass=2.01016 max_ms=3.7489
+[2026-12-27 18:48:54.018] [INFO ] [T:15336] [SupplyStage] hour=3355 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.30860 share=2.11 caller_ms/pass=0.13021 caller_Mcycles/pass=0.63854 max_ms=2.4754
+[2026-12-27 18:48:54.018] [INFO ] [T:15336] [SupplyStage] hour=3355 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.46889 share=3.21 caller_ms/pass=0.39062 caller_Mcycles/pass=1.04102 max_ms=1.0170
+[2026-12-27 18:48:54.018] [INFO ] [T:15336] [SupplyStage] hour=3355 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.35383 share=9.27 caller_ms/pass=1.95312 caller_Mcycles/pass=2.87956 max_ms=7.4829
+[2026-12-27 18:48:54.018] [INFO ] [T:15336] [SupplyStage] hour=3355 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.34140 share=2.34 caller_ms/pass=0.26042 caller_Mcycles/pass=0.76786 max_ms=0.8922
+[2026-12-27 18:49:01.702] [INFO ] [T:15336] [SupplyWindow] hour=3475 passes=120 sites=21 dropped=0 ms/pass=14.1541
+[2026-12-27 18:49:01.702] [INFO ] [T:15336] [SupplyStage] hour=3475 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00206 share=0.01 caller_ms/pass=0.13021 caller_Mcycles/pass=0.00500 max_ms=0.0127
+[2026-12-27 18:49:01.702] [INFO ] [T:15336] [SupplyStage] hour=3475 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.15550 share=1.10 caller_ms/pass=0.00000 caller_Mcycles/pass=0.30023 max_ms=1.1213
+[2026-12-27 18:49:01.702] [INFO ] [T:15336] [SupplyStage] hour=3475 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.29842 share=2.11 caller_ms/pass=0.52083 caller_Mcycles/pass=0.58004 max_ms=1.7890
+[2026-12-27 18:49:01.702] [INFO ] [T:15336] [SupplyStage] hour=3475 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.57155 share=4.04 caller_ms/pass=0.52083 caller_Mcycles/pass=1.23530 max_ms=1.7638
+[2026-12-27 18:49:01.702] [INFO ] [T:15336] [SupplyStage] hour=3475 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.46526 share=3.29 caller_ms/pass=0.13021 caller_Mcycles/pass=0.94851 max_ms=1.6680
+[2026-12-27 18:49:01.702] [INFO ] [T:15336] [SupplyStage] hour=3475 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.16929 share=1.20 caller_ms/pass=0.39062 caller_Mcycles/pass=0.33118 max_ms=1.1188
+[2026-12-27 18:49:01.702] [INFO ] [T:15336] [SupplyStage] hour=3475 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.06860 share=0.48 caller_ms/pass=0.00000 caller_Mcycles/pass=0.15048 max_ms=0.6575
+[2026-12-27 18:49:01.702] [INFO ] [T:15336] [SupplyStage] hour=3475 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.35154 share=2.48 caller_ms/pass=0.13021 caller_Mcycles/pass=0.77292 max_ms=1.5853
+[2026-12-27 18:49:01.702] [INFO ] [T:15336] [SupplyStage] hour=3475 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.41107 share=17.03 caller_ms/pass=1.56250 caller_Mcycles/pass=5.15610 max_ms=3.9433
+[2026-12-27 18:49:01.702] [INFO ] [T:15336] [SupplyStage] hour=3475 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.11108 share=0.78 caller_ms/pass=0.26042 caller_Mcycles/pass=0.25322 max_ms=0.2376
+[2026-12-27 18:49:01.702] [INFO ] [T:15336] [SupplyStage] hour=3475 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.50589 share=3.57 caller_ms/pass=0.65104 caller_Mcycles/pass=1.10591 max_ms=2.0162
+[2026-12-27 18:49:01.702] [INFO ] [T:15336] [SupplyStage] hour=3475 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.19583 share=1.38 caller_ms/pass=0.52083 caller_Mcycles/pass=0.41519 max_ms=0.8369
+[2026-12-27 18:49:01.702] [INFO ] [T:15336] [SupplyStage] hour=3475 rva=0x00f50ac0 job=2 calls=120 items=45.1 ms/pass=0.26280 share=1.86 caller_ms/pass=0.13021 caller_Mcycles/pass=0.56740 max_ms=0.5496
+[2026-12-27 18:49:01.702] [INFO ] [T:15336] [SupplyStage] hour=3475 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.12217 share=0.86 caller_ms/pass=0.00000 caller_Mcycles/pass=0.23898 max_ms=0.9632
+[2026-12-27 18:49:01.702] [INFO ] [T:15336] [SupplyStage] hour=3475 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.42238 share=31.24 caller_ms/pass=3.51562 caller_Mcycles/pass=8.95567 max_ms=13.9362
+[2026-12-27 18:49:01.702] [INFO ] [T:15336] [SupplyStage] hour=3475 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.77347 share=5.46 caller_ms/pass=0.65104 caller_Mcycles/pass=1.54126 max_ms=2.2363
+[2026-12-27 18:49:01.702] [INFO ] [T:15336] [SupplyStage] hour=3475 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.87762 share=6.20 caller_ms/pass=1.30208 caller_Mcycles/pass=1.90822 max_ms=3.1177
+[2026-12-27 18:49:01.702] [INFO ] [T:15336] [SupplyStage] hour=3475 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.30733 share=2.17 caller_ms/pass=0.00000 caller_Mcycles/pass=0.63926 max_ms=1.9922
+[2026-12-27 18:49:01.702] [INFO ] [T:15336] [SupplyStage] hour=3475 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.48757 share=3.44 caller_ms/pass=0.52083 caller_Mcycles/pass=1.03453 max_ms=1.8762
+[2026-12-27 18:49:01.702] [INFO ] [T:15336] [SupplyStage] hour=3475 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.27095 share=8.98 caller_ms/pass=1.17188 caller_Mcycles/pass=2.82829 max_ms=3.9905
+[2026-12-27 18:49:01.702] [INFO ] [T:15336] [SupplyStage] hour=3475 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.32377 share=2.29 caller_ms/pass=0.00000 caller_Mcycles/pass=0.73443 max_ms=0.6544
+[2026-12-27 18:49:09.680] [INFO ] [T:15336] [METRICS:INTERVAL] Hourly(n=3595): mean=40.389ms p50=33.110ms p95=76.569ms p99=148.295ms max=1580.207ms | Daily(n=150): mean=105.501ms p50=97.445ms p95=130.353ms p99=203.435ms max=692.503ms | EstSim=1074.83ms/day (0.93 days/s), Wall=1588.68ms/day (0.63 real days/s), DailySpike=2.6x
+[2026-12-27 18:49:09.681] [INFO ] [T:15336] [HourWindow] day=150 Hourly::CombatCareer_0xf93c90 ms/hour=0.0000
+[2026-12-27 18:49:09.681] [INFO ] [T:15336] [HourWindow] day=150 Hourly::Sub10K_16PFor_0xf4f230 ms/hour=14.2346
+[2026-12-27 18:49:09.681] [INFO ] [T:15336] [HourWindow] day=150 Hourly::Weather_0xfa4720 ms/hour=0.3689
+[2026-12-27 18:49:09.681] [INFO ] [T:15336] [HourWindow] day=150 Hourly::StrategicAir_0xcb8d10 ms/hour=0.5938
+[2026-12-27 18:49:09.681] [INFO ] [T:15336] [HourWindow] day=150 Hourly::StrategicNavy_0xf20b00 ms/hour=0.4936
+[2026-12-27 18:49:09.681] [INFO ] [T:15336] [HourWindow] day=150 Hourly::DoCountryHourlyUpdates_0x1eebb0 ms/hour=15.7359
+[2026-12-27 18:49:09.681] [INFO ] [T:15336] [HourWindow] day=150 Hourly::SerialSub_0xc10400 ms/hour=0.0035
+[2026-12-27 18:49:09.681] [INFO ] [T:15336] [HourWindow] day=150 Hourly::Faction_0xe02ee0 ms/hour=1.9230
+[2026-12-27 18:49:09.681] [INFO ] [T:15336] [HourWindow] day=150 Hourly::AIUpdate_0x1ee730 ms/hour=6.8806
+[2026-12-27 18:49:09.681] [INFO ] [T:15336] [HourWindow] day=150 Hourly::SerialSub_0x6db740 ms/hour=0.0020
+[2026-12-27 18:49:09.681] [INFO ] [T:15336] [HourWindow] day=150 XRay::Comp1_0x7472d0 ms/hour=0.1435
+[2026-12-27 18:49:09.681] [INFO ] [T:15336] [HourWindow] day=150 XRay::Comp2_0x746b60 ms/hour=0.0030
+[2026-12-27 18:49:09.681] [INFO ] [T:15336] [HourWindow] day=150 XRay::Comp3_0xf8ce90 ms/hour=0.8869
+[2026-12-27 18:49:09.681] [INFO ] [T:15336] [HourWindow] day=150 XRay::Comp4_0xedfad0 ms/hour=0.2456
+[2026-12-27 18:49:09.681] [INFO ] [T:15336] [HourWindow] day=150 XRay::Comp5_0x7622c0 ms/hour=0.0034
+[2026-12-27 18:49:09.681] [INFO ] [T:15336] [HourWindow] day=150 XRay::Comp6_0x746c50 ms/hour=0.2163
+[2026-12-27 18:49:09.681] [INFO ] [T:15336] [HourWindow] day=150 XRay::UnitsA_0x7612e0 ms/hour=2.6280
+[2026-12-27 18:49:09.681] [INFO ] [T:15336] [HourWindow] day=150 XRay::UnitsB_0x1184710 ms/hour=0.2946
+[2026-12-27 18:49:09.681] [INFO ] [T:15336] [HourWindow] day=150 XRay::Supply_0xf4e170 ms/hour=0.0001
+[2026-12-27 18:49:09.681] [INFO ] [T:15336] [HourWindow] day=150 XRay::Supply_0xf4e650 ms/hour=0.0000
+[2026-12-27 18:49:09.681] [INFO ] [T:15336] [HourWindow] day=150 XRay::Supply_0x12bfd80 ms/hour=0.0958
+[2026-12-27 18:49:09.681] [INFO ] [T:15336] [HourWindow] day=150 XRay::Supply_0x12b8a20 ms/hour=0.0156
+[2026-12-27 18:49:09.713] [INFO ] [T:15336] [SupplyWindow] hour=3595 passes=120 sites=21 dropped=0 ms/pass=14.2371
+[2026-12-27 18:49:09.714] [INFO ] [T:15336] [SupplyStage] hour=3595 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00200 share=0.01 caller_ms/pass=0.39062 caller_Mcycles/pass=0.00513 max_ms=0.0082
+[2026-12-27 18:49:09.714] [INFO ] [T:15336] [SupplyStage] hour=3595 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.14053 share=0.99 caller_ms/pass=0.13021 caller_Mcycles/pass=0.30205 max_ms=0.5670
+[2026-12-27 18:49:09.714] [INFO ] [T:15336] [SupplyStage] hour=3595 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.29301 share=2.06 caller_ms/pass=0.00000 caller_Mcycles/pass=0.57280 max_ms=3.4961
+[2026-12-27 18:49:09.714] [INFO ] [T:15336] [SupplyStage] hour=3595 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.60477 share=4.25 caller_ms/pass=1.30208 caller_Mcycles/pass=1.25105 max_ms=6.2632
+[2026-12-27 18:49:09.714] [INFO ] [T:15336] [SupplyStage] hour=3595 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.48380 share=3.40 caller_ms/pass=0.39062 caller_Mcycles/pass=0.98119 max_ms=1.8455
+[2026-12-27 18:49:09.714] [INFO ] [T:15336] [SupplyStage] hour=3595 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.16331 share=1.15 caller_ms/pass=0.39062 caller_Mcycles/pass=0.32506 max_ms=1.0976
+[2026-12-27 18:49:09.714] [INFO ] [T:15336] [SupplyStage] hour=3595 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.06392 share=0.45 caller_ms/pass=0.13021 caller_Mcycles/pass=0.13808 max_ms=0.1720
+[2026-12-27 18:49:09.714] [INFO ] [T:15336] [SupplyStage] hour=3595 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.36322 share=2.55 caller_ms/pass=0.13021 caller_Mcycles/pass=0.73114 max_ms=1.3506
+[2026-12-27 18:49:09.714] [INFO ] [T:15336] [SupplyStage] hour=3595 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.37199 share=16.66 caller_ms/pass=1.82292 caller_Mcycles/pass=5.10275 max_ms=6.8081
+[2026-12-27 18:49:09.714] [INFO ] [T:15336] [SupplyStage] hour=3595 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.11220 share=0.79 caller_ms/pass=0.00000 caller_Mcycles/pass=0.25219 max_ms=0.2882
+[2026-12-27 18:49:09.714] [INFO ] [T:15336] [SupplyStage] hour=3595 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.51754 share=3.64 caller_ms/pass=0.52083 caller_Mcycles/pass=1.10219 max_ms=3.9317
+[2026-12-27 18:49:09.714] [INFO ] [T:15336] [SupplyStage] hour=3595 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.18985 share=1.33 caller_ms/pass=0.13021 caller_Mcycles/pass=0.41253 max_ms=0.6829
+[2026-12-27 18:49:09.714] [INFO ] [T:15336] [SupplyStage] hour=3595 rva=0x00f50ac0 job=2 calls=120 items=45.1 ms/pass=0.28731 share=2.02 caller_ms/pass=0.13021 caller_Mcycles/pass=0.55553 max_ms=2.0621
+[2026-12-27 18:49:09.714] [INFO ] [T:15336] [SupplyStage] hour=3595 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.11309 share=0.79 caller_ms/pass=0.00000 caller_Mcycles/pass=0.24269 max_ms=0.6786
+[2026-12-27 18:49:09.714] [INFO ] [T:15336] [SupplyStage] hour=3595 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.45253 share=31.27 caller_ms/pass=4.81771 caller_Mcycles/pass=8.77112 max_ms=11.1788
+[2026-12-27 18:49:09.714] [INFO ] [T:15336] [SupplyStage] hour=3595 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.76875 share=5.40 caller_ms/pass=0.26042 caller_Mcycles/pass=1.50164 max_ms=6.4662
+[2026-12-27 18:49:09.714] [INFO ] [T:15336] [SupplyStage] hour=3595 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.94289 share=6.62 caller_ms/pass=0.52083 caller_Mcycles/pass=1.91101 max_ms=8.9963
+[2026-12-27 18:49:09.714] [INFO ] [T:15336] [SupplyStage] hour=3595 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.29310 share=2.06 caller_ms/pass=0.65104 caller_Mcycles/pass=0.64262 max_ms=0.8489
+[2026-12-27 18:49:09.714] [INFO ] [T:15336] [SupplyStage] hour=3595 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.46305 share=3.25 caller_ms/pass=0.26042 caller_Mcycles/pass=1.01776 max_ms=1.4549
+[2026-12-27 18:49:09.714] [INFO ] [T:15336] [SupplyStage] hour=3595 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.28048 share=8.99 caller_ms/pass=0.65104 caller_Mcycles/pass=2.80531 max_ms=5.4107
+[2026-12-27 18:49:09.714] [INFO ] [T:15336] [SupplyStage] hour=3595 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.32975 share=2.32 caller_ms/pass=0.26042 caller_Mcycles/pass=0.72681 max_ms=1.1785
+[2026-12-27 18:49:09.977] [INFO ] [T:15336] [LPT] CPU=3600 GPU=0 max_tasks=38 threshold=4096
+[2026-12-27 18:49:17.652] [INFO ] [T:15336] [SupplyWindow] hour=3715 passes=120 sites=21 dropped=0 ms/pass=14.3198
+[2026-12-27 18:49:17.652] [INFO ] [T:15336] [SupplyStage] hour=3715 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00229 share=0.02 caller_ms/pass=0.00000 caller_Mcycles/pass=0.00573 max_ms=0.0115
+[2026-12-27 18:49:17.652] [INFO ] [T:15336] [SupplyStage] hour=3715 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.15918 share=1.11 caller_ms/pass=0.00000 caller_Mcycles/pass=0.33711 max_ms=1.9398
+[2026-12-27 18:49:17.652] [INFO ] [T:15336] [SupplyStage] hour=3715 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.27721 share=1.94 caller_ms/pass=0.26042 caller_Mcycles/pass=0.59866 max_ms=1.0553
+[2026-12-27 18:49:17.652] [INFO ] [T:15336] [SupplyStage] hour=3715 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.62661 share=4.38 caller_ms/pass=0.39062 caller_Mcycles/pass=1.29204 max_ms=6.4517
+[2026-12-27 18:49:17.652] [INFO ] [T:15336] [SupplyStage] hour=3715 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.51679 share=3.61 caller_ms/pass=0.52083 caller_Mcycles/pass=1.00281 max_ms=8.7156
+[2026-12-27 18:49:17.652] [INFO ] [T:15336] [SupplyStage] hour=3715 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.17351 share=1.21 caller_ms/pass=0.26042 caller_Mcycles/pass=0.35604 max_ms=1.6868
+[2026-12-27 18:49:17.652] [INFO ] [T:15336] [SupplyStage] hour=3715 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.06459 share=0.45 caller_ms/pass=0.13021 caller_Mcycles/pass=0.14241 max_ms=0.4685
+[2026-12-27 18:49:17.652] [INFO ] [T:15336] [SupplyStage] hour=3715 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.34179 share=2.39 caller_ms/pass=0.39062 caller_Mcycles/pass=0.75955 max_ms=0.8038
+[2026-12-27 18:49:17.652] [INFO ] [T:15336] [SupplyStage] hour=3715 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.48583 share=17.36 caller_ms/pass=2.60417 caller_Mcycles/pass=5.37629 max_ms=7.5867
+[2026-12-27 18:49:17.652] [INFO ] [T:15336] [SupplyStage] hour=3715 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.11016 share=0.77 caller_ms/pass=0.26042 caller_Mcycles/pass=0.24403 max_ms=0.3086
+[2026-12-27 18:49:17.652] [INFO ] [T:15336] [SupplyStage] hour=3715 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.50061 share=3.50 caller_ms/pass=0.13021 caller_Mcycles/pass=1.13530 max_ms=1.3228
+[2026-12-27 18:49:17.652] [INFO ] [T:15336] [SupplyStage] hour=3715 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.18969 share=1.32 caller_ms/pass=0.52083 caller_Mcycles/pass=0.42968 max_ms=0.5442
+[2026-12-27 18:49:17.652] [INFO ] [T:15336] [SupplyStage] hour=3715 rva=0x00f50ac0 job=2 calls=120 items=45.1 ms/pass=0.25851 share=1.81 caller_ms/pass=0.39062 caller_Mcycles/pass=0.58086 max_ms=0.6419
+[2026-12-27 18:49:17.652] [INFO ] [T:15336] [SupplyStage] hour=3715 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.18056 share=1.26 caller_ms/pass=0.13021 caller_Mcycles/pass=0.32759 max_ms=5.1820
+[2026-12-27 18:49:17.652] [INFO ] [T:15336] [SupplyStage] hour=3715 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.42585 share=30.91 caller_ms/pass=4.29688 caller_Mcycles/pass=9.30522 max_ms=8.0051
+[2026-12-27 18:49:17.652] [INFO ] [T:15336] [SupplyStage] hour=3715 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.72452 share=5.06 caller_ms/pass=0.13021 caller_Mcycles/pass=1.51685 max_ms=3.9852
+[2026-12-27 18:49:17.652] [INFO ] [T:15336] [SupplyStage] hour=3715 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.92807 share=6.48 caller_ms/pass=0.52083 caller_Mcycles/pass=2.02587 max_ms=2.4082
+[2026-12-27 18:49:17.652] [INFO ] [T:15336] [SupplyStage] hour=3715 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.29450 share=2.06 caller_ms/pass=0.26042 caller_Mcycles/pass=0.65150 max_ms=1.0393
+[2026-12-27 18:49:17.652] [INFO ] [T:15336] [SupplyStage] hour=3715 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.47690 share=3.33 caller_ms/pass=0.26042 caller_Mcycles/pass=1.06642 max_ms=1.1430
+[2026-12-27 18:49:17.652] [INFO ] [T:15336] [SupplyStage] hour=3715 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.24927 share=8.72 caller_ms/pass=1.30208 caller_Mcycles/pass=2.82483 max_ms=2.3139
+[2026-12-27 18:49:17.652] [INFO ] [T:15336] [SupplyStage] hour=3715 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.33343 share=2.33 caller_ms/pass=0.65104 caller_Mcycles/pass=0.74973 max_ms=1.1792
+[2026-12-27 18:49:25.732] [INFO ] [T:15336] [SupplyWindow] hour=3835 passes=120 sites=21 dropped=0 ms/pass=14.3520
+[2026-12-27 18:49:25.732] [INFO ] [T:15336] [SupplyStage] hour=3835 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00193 share=0.01 caller_ms/pass=0.00000 caller_Mcycles/pass=0.00507 max_ms=0.0036
+[2026-12-27 18:49:25.732] [INFO ] [T:15336] [SupplyStage] hour=3835 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.18018 share=1.26 caller_ms/pass=0.00000 caller_Mcycles/pass=0.29553 max_ms=3.9649
+[2026-12-27 18:49:25.732] [INFO ] [T:15336] [SupplyStage] hour=3835 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.28728 share=2.00 caller_ms/pass=0.00000 caller_Mcycles/pass=0.59191 max_ms=1.4627
+[2026-12-27 18:49:25.732] [INFO ] [T:15336] [SupplyStage] hour=3835 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.60815 share=4.24 caller_ms/pass=0.52083 caller_Mcycles/pass=1.18185 max_ms=6.4876
+[2026-12-27 18:49:25.732] [INFO ] [T:15336] [SupplyStage] hour=3835 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.58591 share=4.08 caller_ms/pass=0.26042 caller_Mcycles/pass=1.16049 max_ms=5.7501
+[2026-12-27 18:49:25.732] [INFO ] [T:15336] [SupplyStage] hour=3835 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.16865 share=1.18 caller_ms/pass=0.52083 caller_Mcycles/pass=0.34430 max_ms=1.4305
+[2026-12-27 18:49:25.732] [INFO ] [T:15336] [SupplyStage] hour=3835 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.06598 share=0.46 caller_ms/pass=0.26042 caller_Mcycles/pass=0.14526 max_ms=0.3629
+[2026-12-27 18:49:25.732] [INFO ] [T:15336] [SupplyStage] hour=3835 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.36113 share=2.52 caller_ms/pass=0.00000 caller_Mcycles/pass=0.76923 max_ms=2.5218
+[2026-12-27 18:49:25.732] [INFO ] [T:15336] [SupplyStage] hour=3835 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.36177 share=16.46 caller_ms/pass=2.47396 caller_Mcycles/pass=5.14745 max_ms=4.5583
+[2026-12-27 18:49:25.733] [INFO ] [T:15336] [SupplyStage] hour=3835 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.12553 share=0.87 caller_ms/pass=0.26042 caller_Mcycles/pass=0.24807 max_ms=1.7754
+[2026-12-27 18:49:25.733] [INFO ] [T:15336] [SupplyStage] hour=3835 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.52546 share=3.66 caller_ms/pass=0.13021 caller_Mcycles/pass=1.13353 max_ms=2.1827
+[2026-12-27 18:49:25.733] [INFO ] [T:15336] [SupplyStage] hour=3835 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.19962 share=1.39 caller_ms/pass=0.39062 caller_Mcycles/pass=0.42653 max_ms=0.7207
+[2026-12-27 18:49:25.733] [INFO ] [T:15336] [SupplyStage] hour=3835 rva=0x00f50ac0 job=2 calls=120 items=45.1 ms/pass=0.28447 share=1.98 caller_ms/pass=0.13021 caller_Mcycles/pass=0.57735 max_ms=1.2818
+[2026-12-27 18:49:25.733] [INFO ] [T:15336] [SupplyStage] hour=3835 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.12614 share=0.88 caller_ms/pass=0.13021 caller_Mcycles/pass=0.26149 max_ms=0.9125
+[2026-12-27 18:49:25.733] [INFO ] [T:15336] [SupplyStage] hour=3835 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.37623 share=30.49 caller_ms/pass=2.60417 caller_Mcycles/pass=8.66685 max_ms=10.5086
+[2026-12-27 18:49:25.733] [INFO ] [T:15336] [SupplyStage] hour=3835 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.75937 share=5.29 caller_ms/pass=1.30208 caller_Mcycles/pass=1.51929 max_ms=2.5473
+[2026-12-27 18:49:25.733] [INFO ] [T:15336] [SupplyStage] hour=3835 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.90347 share=6.30 caller_ms/pass=0.78125 caller_Mcycles/pass=1.97187 max_ms=3.0510
+[2026-12-27 18:49:25.733] [INFO ] [T:15336] [SupplyStage] hour=3835 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.30547 share=2.13 caller_ms/pass=0.26042 caller_Mcycles/pass=0.62658 max_ms=1.9228
+[2026-12-27 18:49:25.733] [INFO ] [T:15336] [SupplyStage] hour=3835 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.51920 share=3.62 caller_ms/pass=0.13021 caller_Mcycles/pass=1.07491 max_ms=5.5823
+[2026-12-27 18:49:25.733] [INFO ] [T:15336] [SupplyStage] hour=3835 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.27397 share=8.88 caller_ms/pass=1.43229 caller_Mcycles/pass=2.80090 max_ms=2.0999
+[2026-12-27 18:49:25.733] [INFO ] [T:15336] [SupplyStage] hour=3835 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.33209 share=2.31 caller_ms/pass=0.39062 caller_Mcycles/pass=0.72351 max_ms=1.1765
+[2026-12-27 18:49:33.594] [INFO ] [T:15336] [SupplyWindow] hour=3955 passes=120 sites=21 dropped=0 ms/pass=13.9002
+[2026-12-27 18:49:33.594] [INFO ] [T:15336] [SupplyStage] hour=3955 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00215 share=0.02 caller_ms/pass=0.13021 caller_Mcycles/pass=0.00501 max_ms=0.0318
+[2026-12-27 18:49:33.594] [INFO ] [T:15336] [SupplyStage] hour=3955 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.14462 share=1.04 caller_ms/pass=0.00000 caller_Mcycles/pass=0.29760 max_ms=1.4436
+[2026-12-27 18:49:33.594] [INFO ] [T:15336] [SupplyStage] hour=3955 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.28459 share=2.05 caller_ms/pass=0.13021 caller_Mcycles/pass=0.54694 max_ms=1.2387
+[2026-12-27 18:49:33.594] [INFO ] [T:15336] [SupplyStage] hour=3955 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.55628 share=4.00 caller_ms/pass=0.26042 caller_Mcycles/pass=1.15464 max_ms=2.4011
+[2026-12-27 18:49:33.594] [INFO ] [T:15336] [SupplyStage] hour=3955 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.49920 share=3.59 caller_ms/pass=0.52083 caller_Mcycles/pass=0.95789 max_ms=2.8238
+[2026-12-27 18:49:33.594] [INFO ] [T:15336] [SupplyStage] hour=3955 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.16186 share=1.16 caller_ms/pass=0.00000 caller_Mcycles/pass=0.34342 max_ms=1.2077
+[2026-12-27 18:49:33.594] [INFO ] [T:15336] [SupplyStage] hour=3955 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.06674 share=0.48 caller_ms/pass=0.13021 caller_Mcycles/pass=0.14035 max_ms=0.7633
+[2026-12-27 18:49:33.594] [INFO ] [T:15336] [SupplyStage] hour=3955 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.32819 share=2.36 caller_ms/pass=0.00000 caller_Mcycles/pass=0.70872 max_ms=1.0300
+[2026-12-27 18:49:33.594] [INFO ] [T:15336] [SupplyStage] hour=3955 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.33419 share=16.79 caller_ms/pass=1.95312 caller_Mcycles/pass=4.94111 max_ms=7.9727
+[2026-12-27 18:49:33.594] [INFO ] [T:15336] [SupplyStage] hour=3955 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.11496 share=0.83 caller_ms/pass=0.13021 caller_Mcycles/pass=0.24886 max_ms=0.2844
+[2026-12-27 18:49:33.594] [INFO ] [T:15336] [SupplyStage] hour=3955 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.51023 share=3.67 caller_ms/pass=0.39062 caller_Mcycles/pass=1.07976 max_ms=1.8613
+[2026-12-27 18:49:33.594] [INFO ] [T:15336] [SupplyStage] hour=3955 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.20479 share=1.47 caller_ms/pass=0.39062 caller_Mcycles/pass=0.41653 max_ms=1.8590
+[2026-12-27 18:49:33.594] [INFO ] [T:15336] [SupplyStage] hour=3955 rva=0x00f50ac0 job=2 calls=120 items=45.1 ms/pass=0.27268 share=1.96 caller_ms/pass=0.26042 caller_Mcycles/pass=0.55630 max_ms=2.1513
+[2026-12-27 18:49:33.594] [INFO ] [T:15336] [SupplyStage] hour=3955 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.10845 share=0.78 caller_ms/pass=0.00000 caller_Mcycles/pass=0.23569 max_ms=0.2884
+[2026-12-27 18:49:33.594] [INFO ] [T:15336] [SupplyStage] hour=3955 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.28496 share=30.83 caller_ms/pass=3.51562 caller_Mcycles/pass=8.53374 max_ms=7.8357
+[2026-12-27 18:49:33.594] [INFO ] [T:15336] [SupplyStage] hour=3955 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.71548 share=5.15 caller_ms/pass=0.91146 caller_Mcycles/pass=1.47865 max_ms=1.6951
+[2026-12-27 18:49:33.594] [INFO ] [T:15336] [SupplyStage] hour=3955 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.88805 share=6.39 caller_ms/pass=0.65104 caller_Mcycles/pass=1.90224 max_ms=2.7598
+[2026-12-27 18:49:33.594] [INFO ] [T:15336] [SupplyStage] hour=3955 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.29274 share=2.11 caller_ms/pass=0.26042 caller_Mcycles/pass=0.62792 max_ms=0.9689
+[2026-12-27 18:49:33.594] [INFO ] [T:15336] [SupplyStage] hour=3955 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.51130 share=3.68 caller_ms/pass=0.39062 caller_Mcycles/pass=1.01788 max_ms=3.6846
+[2026-12-27 18:49:33.594] [INFO ] [T:15336] [SupplyStage] hour=3955 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.24520 share=8.96 caller_ms/pass=0.65104 caller_Mcycles/pass=2.73866 max_ms=3.8790
+[2026-12-27 18:49:33.594] [INFO ] [T:15336] [SupplyStage] hour=3955 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.37357 share=2.69 caller_ms/pass=0.65104 caller_Mcycles/pass=0.71190 max_ms=6.6043
+[2026-12-27 18:49:40.624] [INFO ] [T:15336] [SupplyWindow] hour=4075 passes=120 sites=21 dropped=0 ms/pass=13.5185
+[2026-12-27 18:49:40.624] [INFO ] [T:15336] [SupplyStage] hour=4075 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00377 share=0.03 caller_ms/pass=0.39062 caller_Mcycles/pass=0.00498 max_ms=0.1538
+[2026-12-27 18:49:40.624] [INFO ] [T:15336] [SupplyStage] hour=4075 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.13644 share=1.01 caller_ms/pass=0.00000 caller_Mcycles/pass=0.26828 max_ms=0.4444
+[2026-12-27 18:49:40.624] [INFO ] [T:15336] [SupplyStage] hour=4075 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.27568 share=2.04 caller_ms/pass=0.26042 caller_Mcycles/pass=0.52556 max_ms=1.2151
+[2026-12-27 18:49:40.624] [INFO ] [T:15336] [SupplyStage] hour=4075 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.54177 share=4.01 caller_ms/pass=0.00000 caller_Mcycles/pass=1.08064 max_ms=1.7082
+[2026-12-27 18:49:40.624] [INFO ] [T:15336] [SupplyStage] hour=4075 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.41077 share=3.04 caller_ms/pass=0.39062 caller_Mcycles/pass=0.89161 max_ms=0.8589
+[2026-12-27 18:49:40.624] [INFO ] [T:15336] [SupplyStage] hour=4075 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.14303 share=1.06 caller_ms/pass=0.39062 caller_Mcycles/pass=0.30587 max_ms=0.4448
+[2026-12-27 18:49:40.624] [INFO ] [T:15336] [SupplyStage] hour=4075 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.06219 share=0.46 caller_ms/pass=0.13021 caller_Mcycles/pass=0.13103 max_ms=0.2509
+[2026-12-27 18:49:40.624] [INFO ] [T:15336] [SupplyStage] hour=4075 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.32639 share=2.41 caller_ms/pass=0.13021 caller_Mcycles/pass=0.71598 max_ms=1.7854
+[2026-12-27 18:49:40.624] [INFO ] [T:15336] [SupplyStage] hour=4075 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.36642 share=17.51 caller_ms/pass=2.47396 caller_Mcycles/pass=4.88002 max_ms=5.7543
+[2026-12-27 18:49:40.624] [INFO ] [T:15336] [SupplyStage] hour=4075 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.13887 share=1.03 caller_ms/pass=0.00000 caller_Mcycles/pass=0.25155 max_ms=1.0768
+[2026-12-27 18:49:40.624] [INFO ] [T:15336] [SupplyStage] hour=4075 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.50921 share=3.77 caller_ms/pass=0.26042 caller_Mcycles/pass=1.08551 max_ms=1.8544
+[2026-12-27 18:49:40.624] [INFO ] [T:15336] [SupplyStage] hour=4075 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.19612 share=1.45 caller_ms/pass=0.13021 caller_Mcycles/pass=0.40948 max_ms=0.7498
+[2026-12-27 18:49:40.624] [INFO ] [T:15336] [SupplyStage] hour=4075 rva=0x00f50ac0 job=2 calls=120 items=45.1 ms/pass=0.28197 share=2.09 caller_ms/pass=0.13021 caller_Mcycles/pass=0.57505 max_ms=0.8719
+[2026-12-27 18:49:40.624] [INFO ] [T:15336] [SupplyStage] hour=4075 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.11283 share=0.83 caller_ms/pass=0.26042 caller_Mcycles/pass=0.23510 max_ms=0.5854
+[2026-12-27 18:49:40.624] [INFO ] [T:15336] [SupplyStage] hour=4075 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.13934 share=30.62 caller_ms/pass=2.99479 caller_Mcycles/pass=8.31135 max_ms=7.2865
+[2026-12-27 18:49:40.624] [INFO ] [T:15336] [SupplyStage] hour=4075 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.68518 share=5.07 caller_ms/pass=0.65104 caller_Mcycles/pass=1.45333 max_ms=1.9660
+[2026-12-27 18:49:40.624] [INFO ] [T:15336] [SupplyStage] hour=4075 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.89430 share=6.62 caller_ms/pass=1.04167 caller_Mcycles/pass=1.87637 max_ms=3.3257
+[2026-12-27 18:49:40.624] [INFO ] [T:15336] [SupplyStage] hour=4075 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.29403 share=2.18 caller_ms/pass=0.00000 caller_Mcycles/pass=0.62459 max_ms=1.2360
+[2026-12-27 18:49:40.624] [INFO ] [T:15336] [SupplyStage] hour=4075 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.46672 share=3.45 caller_ms/pass=0.52083 caller_Mcycles/pass=1.00393 max_ms=1.2177
+[2026-12-27 18:49:40.624] [INFO ] [T:15336] [SupplyStage] hour=4075 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.21904 share=9.02 caller_ms/pass=0.78125 caller_Mcycles/pass=2.64877 max_ms=2.8284
+[2026-12-27 18:49:40.624] [INFO ] [T:15336] [SupplyStage] hour=4075 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.31445 share=2.33 caller_ms/pass=0.65104 caller_Mcycles/pass=0.68698 max_ms=0.9740
+[2026-12-27 18:49:48.720] [INFO ] [T:15336] [SupplyWindow] hour=4195 passes=120 sites=21 dropped=0 ms/pass=13.8521
+[2026-12-27 18:49:48.720] [INFO ] [T:15336] [SupplyStage] hour=4195 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00240 share=0.02 caller_ms/pass=0.00000 caller_Mcycles/pass=0.00536 max_ms=0.0418
+[2026-12-27 18:49:48.720] [INFO ] [T:15336] [SupplyStage] hour=4195 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.15895 share=1.15 caller_ms/pass=0.00000 caller_Mcycles/pass=0.30744 max_ms=1.0344
+[2026-12-27 18:49:48.720] [INFO ] [T:15336] [SupplyStage] hour=4195 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.28935 share=2.09 caller_ms/pass=0.26042 caller_Mcycles/pass=0.58483 max_ms=1.0815
+[2026-12-27 18:49:48.720] [INFO ] [T:15336] [SupplyStage] hour=4195 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.53537 share=3.86 caller_ms/pass=0.78125 caller_Mcycles/pass=1.15981 max_ms=1.0753
+[2026-12-27 18:49:48.720] [INFO ] [T:15336] [SupplyStage] hour=4195 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.42887 share=3.10 caller_ms/pass=0.52083 caller_Mcycles/pass=0.94582 max_ms=0.9398
+[2026-12-27 18:49:48.720] [INFO ] [T:15336] [SupplyStage] hour=4195 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.15017 share=1.08 caller_ms/pass=0.13021 caller_Mcycles/pass=0.33495 max_ms=1.0999
+[2026-12-27 18:49:48.720] [INFO ] [T:15336] [SupplyStage] hour=4195 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.06236 share=0.45 caller_ms/pass=0.13021 caller_Mcycles/pass=0.13509 max_ms=0.2391
+[2026-12-27 18:49:48.720] [INFO ] [T:15336] [SupplyStage] hour=4195 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.34058 share=2.46 caller_ms/pass=0.00000 caller_Mcycles/pass=0.74699 max_ms=1.8126
+[2026-12-27 18:49:48.720] [INFO ] [T:15336] [SupplyStage] hour=4195 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.34185 share=16.91 caller_ms/pass=1.56250 caller_Mcycles/pass=5.11381 max_ms=5.2956
+[2026-12-27 18:49:48.720] [INFO ] [T:15336] [SupplyStage] hour=4195 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.11559 share=0.83 caller_ms/pass=0.52083 caller_Mcycles/pass=0.25040 max_ms=0.6113
+[2026-12-27 18:49:48.720] [INFO ] [T:15336] [SupplyStage] hour=4195 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.49755 share=3.59 caller_ms/pass=0.52083 caller_Mcycles/pass=1.09144 max_ms=1.6933
+[2026-12-27 18:49:48.720] [INFO ] [T:15336] [SupplyStage] hour=4195 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.20720 share=1.50 caller_ms/pass=0.13021 caller_Mcycles/pass=0.45544 max_ms=1.9176
+[2026-12-27 18:49:48.720] [INFO ] [T:15336] [SupplyStage] hour=4195 rva=0x00f50ac0 job=2 calls=120 items=45.1 ms/pass=0.25972 share=1.87 caller_ms/pass=0.13021 caller_Mcycles/pass=0.57065 max_ms=0.6457
+[2026-12-27 18:49:48.720] [INFO ] [T:15336] [SupplyStage] hour=4195 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.12258 share=0.88 caller_ms/pass=0.26042 caller_Mcycles/pass=0.27064 max_ms=0.5725
+[2026-12-27 18:49:48.720] [INFO ] [T:15336] [SupplyStage] hour=4195 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.48246 share=32.36 caller_ms/pass=3.90625 caller_Mcycles/pass=9.38090 max_ms=13.1194
+[2026-12-27 18:49:48.720] [INFO ] [T:15336] [SupplyStage] hour=4195 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.73370 share=5.30 caller_ms/pass=0.26042 caller_Mcycles/pass=1.51646 max_ms=2.0635
+[2026-12-27 18:49:48.720] [INFO ] [T:15336] [SupplyStage] hour=4195 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.84924 share=6.13 caller_ms/pass=0.65104 caller_Mcycles/pass=1.88428 max_ms=2.2518
+[2026-12-27 18:49:48.720] [INFO ] [T:15336] [SupplyStage] hour=4195 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.27360 share=1.98 caller_ms/pass=0.39062 caller_Mcycles/pass=0.61667 max_ms=0.5997
+[2026-12-27 18:49:48.720] [INFO ] [T:15336] [SupplyStage] hour=4195 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.44954 share=3.25 caller_ms/pass=0.26042 caller_Mcycles/pass=1.00086 max_ms=1.0030
+[2026-12-27 18:49:48.720] [INFO ] [T:15336] [SupplyStage] hour=4195 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.22753 share=8.86 caller_ms/pass=1.43229 caller_Mcycles/pass=2.74081 max_ms=2.3459
+[2026-12-27 18:49:48.720] [INFO ] [T:15336] [SupplyStage] hour=4195 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.32351 share=2.34 caller_ms/pass=0.65104 caller_Mcycles/pass=0.72371 max_ms=0.6565
+[2026-12-27 18:49:56.616] [INFO ] [T:15336] [METRICS:INTERVAL] Hourly(n=4315): mean=40.194ms p50=33.208ms p95=76.569ms p99=147.851ms max=1580.207ms | Daily(n=180): mean=108.028ms p50=97.546ms p95=132.687ms p99=208.154ms max=692.503ms | EstSim=1072.68ms/day (0.93 days/s), Wall=1584.70ms/day (0.63 real days/s), DailySpike=2.7x
+[2026-12-27 18:49:56.616] [INFO ] [T:15336] [HourWindow] day=180 Hourly::CombatCareer_0xf93c90 ms/hour=0.0000
+[2026-12-27 18:49:56.616] [INFO ] [T:15336] [HourWindow] day=180 Hourly::Sub10K_16PFor_0xf4f230 ms/hour=13.9854
+[2026-12-27 18:49:56.616] [INFO ] [T:15336] [HourWindow] day=180 Hourly::Weather_0xfa4720 ms/hour=0.3546
+[2026-12-27 18:49:56.616] [INFO ] [T:15336] [HourWindow] day=180 Hourly::StrategicAir_0xcb8d10 ms/hour=0.5769
+[2026-12-27 18:49:56.616] [INFO ] [T:15336] [HourWindow] day=180 Hourly::StrategicNavy_0xf20b00 ms/hour=0.4828
+[2026-12-27 18:49:56.616] [INFO ] [T:15336] [HourWindow] day=180 Hourly::DoCountryHourlyUpdates_0x1eebb0 ms/hour=14.4365
+[2026-12-27 18:49:56.616] [INFO ] [T:15336] [HourWindow] day=180 Hourly::SerialSub_0xc10400 ms/hour=0.0034
+[2026-12-27 18:49:56.616] [INFO ] [T:15336] [HourWindow] day=180 Hourly::Faction_0xe02ee0 ms/hour=1.9020
+[2026-12-27 18:49:56.616] [INFO ] [T:15336] [HourWindow] day=180 Hourly::AIUpdate_0x1ee730 ms/hour=6.7510
+[2026-12-27 18:49:56.616] [INFO ] [T:15336] [HourWindow] day=180 Hourly::SerialSub_0x6db740 ms/hour=0.0024
+[2026-12-27 18:49:56.616] [INFO ] [T:15336] [HourWindow] day=180 XRay::Comp1_0x7472d0 ms/hour=0.1911
+[2026-12-27 18:49:56.616] [INFO ] [T:15336] [HourWindow] day=180 XRay::Comp2_0x746b60 ms/hour=0.0027
+[2026-12-27 18:49:56.616] [INFO ] [T:15336] [HourWindow] day=180 XRay::Comp3_0xf8ce90 ms/hour=0.8740
+[2026-12-27 18:49:56.616] [INFO ] [T:15336] [HourWindow] day=180 XRay::Comp4_0xedfad0 ms/hour=0.2288
+[2026-12-27 18:49:56.616] [INFO ] [T:15336] [HourWindow] day=180 XRay::Comp5_0x7622c0 ms/hour=0.0029
+[2026-12-27 18:49:56.617] [INFO ] [T:15336] [HourWindow] day=180 XRay::Comp6_0x746c50 ms/hour=0.2784
+[2026-12-27 18:49:56.617] [INFO ] [T:15336] [HourWindow] day=180 XRay::UnitsA_0x7612e0 ms/hour=2.7133
+[2026-12-27 18:49:56.617] [INFO ] [T:15336] [HourWindow] day=180 XRay::UnitsB_0x1184710 ms/hour=0.2905
+[2026-12-27 18:49:56.617] [INFO ] [T:15336] [HourWindow] day=180 XRay::Supply_0xf4e170 ms/hour=0.0000
+[2026-12-27 18:49:56.617] [INFO ] [T:15336] [HourWindow] day=180 XRay::Supply_0xf4e650 ms/hour=0.0000
+[2026-12-27 18:49:56.617] [INFO ] [T:15336] [HourWindow] day=180 XRay::Supply_0x12bfd80 ms/hour=0.0989
+[2026-12-27 18:49:56.617] [INFO ] [T:15336] [HourWindow] day=180 XRay::Supply_0x12b8a20 ms/hour=0.0157
+[2026-12-27 18:49:56.669] [INFO ] [T:15336] [SupplyWindow] hour=4315 passes=120 sites=21 dropped=0 ms/pass=14.0187
+[2026-12-27 18:49:56.669] [INFO ] [T:15336] [SupplyStage] hour=4315 rva=0x00000000 job=-1 calls=120 items=0.0 ms/pass=0.00284 share=0.02 caller_ms/pass=0.39062 caller_Mcycles/pass=0.00502 max_ms=0.1144
+[2026-12-27 18:49:56.669] [INFO ] [T:15336] [SupplyStage] hour=4315 rva=0x00f4f683 job=1 calls=120 items=627.0 ms/pass=0.15113 share=1.08 caller_ms/pass=0.00000 caller_Mcycles/pass=0.30124 max_ms=1.0109
+[2026-12-27 18:49:56.669] [INFO ] [T:15336] [SupplyStage] hour=4315 rva=0x00f4fbef job=1 calls=120 items=11874.0 ms/pass=0.28763 share=2.05 caller_ms/pass=0.13021 caller_Mcycles/pass=0.59868 max_ms=2.3448
+[2026-12-27 18:49:56.669] [INFO ] [T:15336] [SupplyStage] hour=4315 rva=0x00f4fd87 job=2 calls=120 items=628.0 ms/pass=0.57695 share=4.12 caller_ms/pass=0.13021 caller_Mcycles/pass=1.19433 max_ms=1.6964
+[2026-12-27 18:49:56.669] [INFO ] [T:15336] [SupplyStage] hour=4315 rva=0x00f4fff6 job=2 calls=120 items=627.0 ms/pass=0.43544 share=3.11 caller_ms/pass=0.00000 caller_Mcycles/pass=0.96646 max_ms=1.2030
+[2026-12-27 18:49:56.669] [INFO ] [T:15336] [SupplyStage] hour=4315 rva=0x00f500f3 job=2 calls=120 items=627.0 ms/pass=0.15510 share=1.11 caller_ms/pass=0.13021 caller_Mcycles/pass=0.34018 max_ms=0.4686
+[2026-12-27 18:49:56.669] [INFO ] [T:15336] [SupplyStage] hour=4315 rva=0x00f5025c job=2 calls=120 items=627.0 ms/pass=0.06356 share=0.45 caller_ms/pass=0.00000 caller_Mcycles/pass=0.13779 max_ms=0.4049
+[2026-12-27 18:49:56.669] [INFO ] [T:15336] [SupplyStage] hour=4315 rva=0x00f50372 job=2 calls=120 items=38.0 ms/pass=0.33165 share=2.37 caller_ms/pass=0.00000 caller_Mcycles/pass=0.69110 max_ms=1.6634
+[2026-12-27 18:49:56.669] [INFO ] [T:15336] [SupplyStage] hour=4315 rva=0x00f503ea job=2 calls=120 items=38.0 ms/pass=2.32481 share=16.58 caller_ms/pass=2.34375 caller_Mcycles/pass=5.07799 max_ms=4.5641
+[2026-12-27 18:49:56.669] [INFO ] [T:15336] [SupplyStage] hour=4315 rva=0x00f504f4 job=0 calls=120 items=15732.0 ms/pass=0.11343 share=0.81 caller_ms/pass=0.13021 caller_Mcycles/pass=0.24855 max_ms=0.3884
+[2026-12-27 18:49:56.669] [INFO ] [T:15336] [SupplyStage] hour=4315 rva=0x00f50572 job=1 calls=120 items=628.0 ms/pass=0.48630 share=3.47 caller_ms/pass=0.13021 caller_Mcycles/pass=1.08621 max_ms=1.0467
+[2026-12-27 18:49:56.669] [INFO ] [T:15336] [SupplyStage] hour=4315 rva=0x00f505eb job=0 calls=120 items=15732.0 ms/pass=0.19119 share=1.36 caller_ms/pass=0.13021 caller_Mcycles/pass=0.42017 max_ms=0.5638
+[2026-12-27 18:49:56.669] [INFO ] [T:15336] [SupplyStage] hour=4315 rva=0x00f50ac0 job=2 calls=120 items=45.1 ms/pass=0.26183 share=1.87 caller_ms/pass=0.00000 caller_Mcycles/pass=0.57066 max_ms=0.6275
+[2026-12-27 18:49:56.669] [INFO ] [T:15336] [SupplyStage] hour=4315 rva=0x00f50b56 job=2 calls=120 items=38.0 ms/pass=0.12474 share=0.89 caller_ms/pass=0.13021 caller_Mcycles/pass=0.25605 max_ms=0.7218
+[2026-12-27 18:49:56.669] [INFO ] [T:15336] [SupplyStage] hour=4315 rva=0x00f50bce job=2 calls=120 items=38.0 ms/pass=4.47307 share=31.91 caller_ms/pass=4.29688 caller_Mcycles/pass=9.40126 max_ms=8.5591
+[2026-12-27 18:49:56.669] [INFO ] [T:15336] [SupplyStage] hour=4315 rva=0x00f50c47 job=1 calls=120 items=15732.0 ms/pass=0.70209 share=5.01 caller_ms/pass=0.65104 caller_Mcycles/pass=1.49127 max_ms=2.1312
+[2026-12-27 18:49:56.669] [INFO ] [T:15336] [SupplyStage] hour=4315 rva=0x00f50cbf job=2 calls=120 items=38.0 ms/pass=0.88816 share=6.34 caller_ms/pass=1.04167 caller_Mcycles/pass=1.88289 max_ms=4.4648
+[2026-12-27 18:49:56.669] [INFO ] [T:15336] [SupplyStage] hour=4315 rva=0x00f514da job=2 calls=120 items=628.0 ms/pass=0.32162 share=2.29 caller_ms/pass=0.13021 caller_Mcycles/pass=0.62997 max_ms=2.6479
+[2026-12-27 18:49:56.669] [INFO ] [T:15336] [SupplyStage] hour=4315 rva=0x00f51608 job=2 calls=120 items=628.0 ms/pass=0.48336 share=3.45 caller_ms/pass=0.13021 caller_Mcycles/pass=1.02058 max_ms=3.5572
+[2026-12-27 18:49:56.669] [INFO ] [T:15336] [SupplyStage] hour=4315 rva=0x00f51842 job=1 calls=120 items=627.0 ms/pass=1.27494 share=9.09 caller_ms/pass=0.91146 caller_Mcycles/pass=2.77862 max_ms=3.5852
+[2026-12-27 18:49:56.669] [INFO ] [T:15336] [SupplyStage] hour=4315 rva=0x00f51a63 job=1 calls=120 items=627.0 ms/pass=0.36882 share=2.63 caller_ms/pass=0.26042 caller_Mcycles/pass=0.75979 max_ms=3.4951
+[2026-12-27 18:49:56.945] [INFO ] [T:15336] [LPT] CPU=4320 GPU=0 max_tasks=38 threshold=4096

@@ -1,0 +1,157 @@
+[2026-12-27 18:27:55.732] [INFO ] [T:  424] ==================================================================
+[2026-12-27 18:27:55.733] [INFO ] [T:  424] HOI4-MT v0.4.0 (Phase 1+2+3+4) initializing in <GAME_DIR>
+[2026-12-27 18:27:55.744] [INFO ] [T:  424] [Topology] 6P/0E physical cores (12 logical), 1 L3 cluster(s) [primary=#0], hybrid=no, main_cpu=0, prioritized_workers=5
+[2026-12-27 18:27:55.744] [INFO ] [T:  424] [PowerGuard] Win11 anti-throttle: eco_qos_disabled=true, timer_throttle_disabled=true
+[2026-12-27 18:27:55.834] [INFO ] [T:  424] [Allocator] mimalloc v219 active! Hooked CRT RVAs: free=0x25fd4b0, malloc=0x25fd4ec, calloc=0x25ff9a0, realloc=0x2606138, msize=0x2609524
+[2026-12-27 18:27:55.834] [INFO ] [T:  424] [StartupVFS] Phase-0 Zero-Signature IAT cache active (GetFileAttributesExW=true, FindFirstFileW=true); will auto-detach & reclaim memory on 1st HourlyTick.
+[2026-12-27 18:27:56.037] [INFO ] [T:  424] [Compression] zlib-ng 2.2.4 Deflate bridge active! (init2=0x24d3eb0, def=0x24d3460, reset=0x24d4130, end=0x24d3de0)
+[2026-12-27 18:27:56.037] [INFO ] [T:  424] [Compression] zlib-ng 2.2.4 Inflate bridge active! (init2=0x24d65d0, init=0x24d6730, inf=0x24d4d50, reset=0x24d6850, end=0x24d6570)
+[2026-12-27 18:27:56.060] [INFO ] [T:  424] [Scheduler] Hooked GetCoreCount @ RVA 0x2560e20
+[2026-12-27 18:27:56.060] [INFO ] [T:  424] [Scheduler] Topology target: 5 worker threads (+1 main = 6 total)
+[2026-12-27 18:27:56.088] [INFO ] [T:  424] [OffsetResolver] CTaskWorker offsets auto-resolved: index=+0x38, priority=+0x3c
+[2026-12-27 18:27:56.113] [INFO ] [T:  424] [Scheduler] Hooked CTaskWorker_Entry @ RVA 0x2563c70
+[2026-12-27 18:27:56.139] [INFO ] [T:  424] [Scheduler] Hooked CPdxParallelForDescriptor_ctor @ RVA 0x257d960
+[2026-12-27 18:27:56.167] [INFO ] [T:  424] [Scheduler] Hooked CTaskSystem_WakeWorkers @ RVA 0x25620c0
+[2026-12-27 18:27:56.181] [INFO ] [T:  424] [OffsetResolver] WakeSignal::state offset auto-resolved: +0x98
+[2026-12-27 18:27:56.192] [INFO ] [T:  424] [Scheduler] Hooked CTaskWorker_Sleep @ RVA 0x2561fe0
+[2026-12-27 18:27:56.255] [INFO ] [T:  424] [Phase2] Hooked CSupplySystem_UpdateSupply @ RVA 0xf4f230
+[2026-12-27 18:27:56.268] [INFO ] [T:  424] [Phase2] Hooked CGameState_AIUpdate @ RVA 0x1ee730
+[2026-12-27 18:27:56.297] [INFO ] [T:  424] [Phase2] Hooked CAICore_UpdateParallel @ RVA 0x20dd890
+[2026-12-27 18:27:56.325] [INFO ] [T:  424] [Phase2] Hooked CAdjacencyRule_Check @ RVA 0x15eb620
+[2026-12-27 18:27:56.325] [INFO ] [T:  424] [HourModel v1] enabled=true (same-hour prediction)
+[2026-12-27 18:27:56.437] [INFO ] [T:  424] [OffsetResolver] Phase 3A offsets auto-resolved: GS.speed=+0x4bc, GS.num_players=+0x104, Idler.is_paused=+0x6c1, Idler.modal_paused=+0x6c4
+[2026-12-27 18:27:56.499] [INFO ] [T:  424] [Phase3] Hooked CInGameIdler_Idle @ RVA 0xe46a70
+[2026-12-27 18:27:56.529] [INFO ] [T:  424] [Phase3] Hooked CGameState_UpdateSpeedTimer @ RVA 0x206b30
+[2026-12-27 18:27:56.553] [INFO ] [T:  424] [Phase3] Hooked CTickCommand_Execute @ RVA 0xf8a980
+[2026-12-27 18:27:56.553] [INFO ] [T:  424] [Phase3] Speed-5 Frame-Budget Pacing active (SP-only, budget=60.0ms, max_ticks=8, stop_on_daily=true)
+[2026-12-27 18:27:56.584] [INFO ] [T:  424] [Phase3] Hooked CAlertManager_Update @ RVA 0xb6f770
+[2026-12-27 18:27:56.584] [INFO ] [T:  424] [Phase3] Speed-5 Alert Throttling active (interval=200ms, instant on pause/input)
+[2026-12-27 18:27:56.628] [INFO ] [T:  424] [OffsetResolver] Phase 3B offset auto-resolved: GS.strategic_navy=+0x698
+[2026-12-27 18:27:56.658] [INFO ] [T:  424] [Phase3] Hooked CStrategicNavy_DailyUpdate @ RVA 0xf1c450
+[2026-12-27 18:27:56.707] [INFO ] [T:  424] [Phase3] Hooked CStrategicAir_DailyUpdate @ RVA 0xcb1100
+[2026-12-27 18:27:56.707] [INFO ] [T:  424] [Phase3] Daily DAG Concurrency active (AirDaily || NavyDaily, 1-worker DAG pool).
+[2026-12-27 18:27:56.721] [INFO ] [T:  424] [Phase3] Hooked CDecision_IsAvailable @ RVA 0x77af20
+[2026-12-27 18:27:56.721] [INFO ] [T:  424] [Phase4B] Runtime CPUID dispatch selected: AVX2 (256-bit)
+[2026-12-27 18:27:56.732] [INFO ] [T:  424] [Phase4B] Precomputed exact RO SqrtInt LUT[0..65535] (512 KB shared, 0-LSB bit-exact; sqrt(100)=1000005)
+[2026-12-27 18:27:56.744] [INFO ] [T:  424] [Phase4B] Hooked CFixedPoint_SqrtInt @ RVA 0x257d750
+[2026-12-27 18:27:56.772] [INFO ] [T:  424] [OffsetResolver] CModifierDef layout auto-resolved: global_ptr_rva=0x33edb50, stride=0x78, dlc=+0x68, flags=+0x60
+[2026-12-27 18:27:56.800] [INFO ] [T:  424] [Phase4B] Hooked CModifier_GetValue @ RVA 0x5a68b0
+[2026-12-27 18:27:56.828] [INFO ] [T:  424] [Phase4B] Hooked CVariableMap_Find @ RVA 0x233bd70
+[2026-12-27 18:27:56.856] [INFO ] [T:  424] [Profiler] Hooked CGameState_HourlyUpdate @ RVA 0x1f55f0
+[2026-12-27 18:27:56.868] [INFO ] [T:  424] [Profiler] Hooked CGameState_DailyUpdate @ RVA 0x1eb200
+[2026-12-27 18:27:56.930] [INFO ] [T:  424] [Profiler] Hooked Hourly::CombatCareer_0xf93c90 @ RVA 0xf93c90
+[2026-12-27 18:27:56.992] [INFO ] [T:  424] [Profiler] Hooked Hourly::Weather_0xfa4720 @ RVA 0xfa4720
+[2026-12-27 18:27:57.020] [INFO ] [T:  424] [Profiler] Hooked Hourly::StrategicAir_0xcb8d10 @ RVA 0xcb8d10
+[2026-12-27 18:27:57.050] [INFO ] [T:  424] [Profiler] Hooked Hourly::StrategicNavy_0xf20b00 @ RVA 0xf20b00
+[2026-12-27 18:27:57.079] [INFO ] [T:  424] [Profiler] Hooked Hourly::DoCountryHourlyUpdates_0x1eebb0 @ RVA 0x1eebb0
+[2026-12-27 18:27:57.140] [INFO ] [T:  424] [Profiler] Hooked Hourly::SerialSub_0xc10400 @ RVA 0xc10400
+[2026-12-27 18:27:57.169] [INFO ] [T:  424] [Profiler] Hooked Hourly::Faction_0xe02ee0 @ RVA 0xe02ee0
+[2026-12-27 18:27:57.198] [INFO ] [T:  424] [Profiler] Hooked Hourly::SerialSub_0x6db740 @ RVA 0x6db740
+[2026-12-27 18:27:57.228] [INFO ] [T:  424] [Profiler] Hooked XRay::Comp1_0x7472d0 @ RVA 0x7472d0
+[2026-12-27 18:27:57.241] [INFO ] [T:  424] [Profiler] Hooked XRay::Comp2_0x746b60 @ RVA 0x746b60
+[2026-12-27 18:27:57.271] [INFO ] [T:  424] [Profiler] Hooked XRay::Comp3_0xf8ce90 @ RVA 0xf8ce90
+[2026-12-27 18:27:57.300] [INFO ] [T:  424] [Profiler] Hooked XRay::Comp4_0xedfad0 @ RVA 0xedfad0
+[2026-12-27 18:27:57.329] [INFO ] [T:  424] [Profiler] Hooked XRay::Comp5_0x7622c0 @ RVA 0x7622c0
+[2026-12-27 18:27:57.357] [INFO ] [T:  424] [Profiler] Hooked XRay::Comp6_0x746c50 @ RVA 0x746c50
+[2026-12-27 18:27:57.387] [INFO ] [T:  424] [Profiler] Hooked XRay::UnitsA_0x7612e0 @ RVA 0x7612e0
+[2026-12-27 18:27:57.398] [INFO ] [T:  424] [Profiler] Hooked XRay::UnitsB_0x1184710 @ RVA 0x1184710
+[2026-12-27 18:27:57.429] [INFO ] [T:  424] [Profiler] Hooked XRay::Supply_0xf4e170 @ RVA 0xf4e170
+[2026-12-27 18:27:57.494] [INFO ] [T:  424] [Profiler] Hooked XRay::Supply_0xf4e650 @ RVA 0xf4e650
+[2026-12-27 18:27:57.526] [INFO ] [T:  424] [Profiler] Hooked XRay::Supply_0x12bfd80 @ RVA 0x12bfd80
+[2026-12-27 18:27:57.587] [INFO ] [T:  424] [Profiler] Hooked XRay::Supply_0x12b8a20 @ RVA 0x12b8a20
+[2026-12-27 18:27:57.587] [INFO ] [T:  424] HOI4-MT Phase 1+2+3+4 initialization complete.
+[2026-12-27 18:32:27.423] [INFO ] [T:  424] [StartupVFS] Auto-detached at +271.59s & reclaimed 262144 attr / 0 neg-dir entries | GetFileAttributesExW hits=208954 misses=1732240 (10.8% hit) bypass=72973 | FindFirstFileW calls=8920 neg_hits=0
+[2026-12-27 18:32:27.424] [INFO ] [T:  424] [Profiler] Pinned HOI4 main simulation thread (TID=424) to logical CPU 0 (ok=true)
+[2026-12-27 18:32:27.808] [INFO ] [T:  424] [STARTUP] First HourlyTick reached at +271.680s
+[2026-12-27 18:32:27.809] [INFO ] [T:  424] [CrashGuard] Stable uptime (60s) reached; crash counter reset to 0.
+[2026-12-27 18:33:16.677] [INFO ] [T:  424] [METRICS:INTERVAL] Hourly(n=706): mean=39.243ms p50=32.171ms p95=75.425ms p99=137.299ms max=553.083ms | Daily(n=30): mean=177.754ms p50=166.773ms p95=224.502ms p99=225.897ms max=363.013ms | EstSim=1119.59ms/day (0.89 days/s), Wall=1549.95ms/day (0.65 real days/s), DailySpike=4.5x
+[2026-12-27 18:33:16.677] [INFO ] [T:  424] [HourWindow] day=30 Hourly::CombatCareer_0xf93c90 ms/hour=0.0000
+[2026-12-27 18:33:16.677] [INFO ] [T:  424] [HourWindow] day=30 Hourly::Sub10K_16PFor_0xf4f230 ms/hour=13.8721
+[2026-12-27 18:33:16.677] [INFO ] [T:  424] [HourWindow] day=30 Hourly::Weather_0xfa4720 ms/hour=0.4765
+[2026-12-27 18:33:16.677] [INFO ] [T:  424] [HourWindow] day=30 Hourly::StrategicAir_0xcb8d10 ms/hour=0.5111
+[2026-12-27 18:33:16.677] [INFO ] [T:  424] [HourWindow] day=30 Hourly::StrategicNavy_0xf20b00 ms/hour=0.5107
+[2026-12-27 18:33:16.677] [INFO ] [T:  424] [HourWindow] day=30 Hourly::DoCountryHourlyUpdates_0x1eebb0 ms/hour=13.4451
+[2026-12-27 18:33:16.677] [INFO ] [T:  424] [HourWindow] day=30 Hourly::SerialSub_0xc10400 ms/hour=0.0031
+[2026-12-27 18:33:16.677] [INFO ] [T:  424] [HourWindow] day=30 Hourly::Faction_0xe02ee0 ms/hour=1.8986
+[2026-12-27 18:33:16.677] [INFO ] [T:  424] [HourWindow] day=30 Hourly::AIUpdate_0x1ee730 ms/hour=8.2738
+[2026-12-27 18:33:16.677] [INFO ] [T:  424] [HourWindow] day=30 Hourly::SerialSub_0x6db740 ms/hour=0.0021
+[2026-12-27 18:33:16.677] [INFO ] [T:  424] [HourModel] day=30 additional=47 held=11 additional_over_budget=47
+[2026-12-27 18:34:12.321] [INFO ] [T:  424] [METRICS:INTERVAL] Hourly(n=1426): mean=39.264ms p50=32.611ms p95=74.046ms p99=141.343ms max=553.083ms | Daily(n=60): mean=179.832ms p50=168.695ms p95=224.502ms p99=246.872ms max=363.013ms | EstSim=1122.17ms/day (0.89 days/s), Wall=1572.78ms/day (0.64 real days/s), DailySpike=4.6x
+[2026-12-27 18:34:12.321] [INFO ] [T:  424] [HourWindow] day=60 Hourly::CombatCareer_0xf93c90 ms/hour=0.0000
+[2026-12-27 18:34:12.321] [INFO ] [T:  424] [HourWindow] day=60 Hourly::Sub10K_16PFor_0xf4f230 ms/hour=14.8406
+[2026-12-27 18:34:12.321] [INFO ] [T:  424] [HourWindow] day=60 Hourly::Weather_0xfa4720 ms/hour=0.3732
+[2026-12-27 18:34:12.321] [INFO ] [T:  424] [HourWindow] day=60 Hourly::StrategicAir_0xcb8d10 ms/hour=0.5299
+[2026-12-27 18:34:12.321] [INFO ] [T:  424] [HourWindow] day=60 Hourly::StrategicNavy_0xf20b00 ms/hour=0.5335
+[2026-12-27 18:34:12.321] [INFO ] [T:  424] [HourWindow] day=60 Hourly::DoCountryHourlyUpdates_0x1eebb0 ms/hour=13.0957
+[2026-12-27 18:34:12.321] [INFO ] [T:  424] [HourWindow] day=60 Hourly::SerialSub_0xc10400 ms/hour=0.0031
+[2026-12-27 18:34:12.321] [INFO ] [T:  424] [HourWindow] day=60 Hourly::Faction_0xe02ee0 ms/hour=1.9431
+[2026-12-27 18:34:12.321] [INFO ] [T:  424] [HourWindow] day=60 Hourly::AIUpdate_0x1ee730 ms/hour=7.3094
+[2026-12-27 18:34:12.321] [INFO ] [T:  424] [HourWindow] day=60 Hourly::SerialSub_0x6db740 ms/hour=0.0021
+[2026-12-27 18:34:12.321] [INFO ] [T:  424] [HourModel] day=60 additional=17 held=10 additional_over_budget=17
+[2026-12-27 18:34:19.958] [INFO ] [T:  424] [METRICS:FINAL] Hourly(n=1503): mean=39.522ms p50=32.615ms p95=74.046ms p99=142.704ms max=553.083ms | Daily(n=63): mean=179.520ms p50=168.911ms p95=221.270ms p99=246.872ms max=363.013ms | EstSim=1128.04ms/day (0.89 days/s), Wall=1586.76ms/day (0.63 real days/s), DailySpike=4.5x
+[2026-12-27 18:34:19.960] [INFO ] [T:  424] === HOURLY SUBSYSTEM BREAKDOWN ===
+[2026-12-27 18:34:19.960] [INFO ] [T:  424]   Hourly::Sub10K_16PFor_0xf4f230             calls= 1507 total=21635.14ms avg=14.356ms max=217.223ms
+[2026-12-27 18:34:19.960] [INFO ] [T:  424]   Hourly::DoCountryHourlyUpdates_0x1eebb0    calls= 1503 total=19887.42ms avg=13.232ms max= 85.520ms
+[2026-12-27 18:34:19.960] [INFO ] [T:  424]   Hourly::AIUpdate_0x1ee730                  calls= 1503 total=12085.64ms avg= 8.041ms max=524.315ms
+[2026-12-27 18:34:19.960] [INFO ] [T:  424]   Hourly::Faction_0xe02ee0                   calls= 1503 total= 2886.27ms avg= 1.920ms max=  4.715ms
+[2026-12-27 18:34:19.960] [INFO ] [T:  424]   Hourly::StrategicAir_0xcb8d10              calls= 1503 total=  785.83ms avg= 0.523ms max=  5.399ms
+[2026-12-27 18:34:19.960] [INFO ] [T:  424]   Hourly::StrategicNavy_0xf20b00             calls= 1503 total=  781.17ms avg= 0.520ms max=  8.019ms
+[2026-12-27 18:34:19.960] [INFO ] [T:  424]   Hourly::Weather_0xfa4720                   calls= 1505 total=  630.44ms avg= 0.419ms max= 77.303ms
+[2026-12-27 18:34:19.960] [INFO ] [T:  424]   Hourly::SerialSub_0xc10400                 calls= 1503 total=    4.69ms avg= 0.003ms max=  0.064ms
+[2026-12-27 18:34:19.960] [INFO ] [T:  424]   Hourly::SerialSub_0x6db740                 calls= 1503 total=    3.13ms avg= 0.002ms max=  0.056ms
+[2026-12-27 18:34:19.960] [INFO ] [T:  424]   Sum of measured top-level avg/hour = 39.016ms
+[2026-12-27 18:34:19.960] [INFO ] [T:  424] === PHASE 2 DEEP X-RAY BREAKDOWN (hours=1503) ===
+[2026-12-27 18:34:19.960] [INFO ] [T:  424]   XRay::UnitsA_0x7612e0          calls=  57114 total= 3493.56ms per_hr= 2.324ms avg=0.0612ms max=  8.939ms
+[2026-12-27 18:34:19.960] [INFO ] [T:  424]   XRay::Comp3_0xf8ce90           calls=   1503 total= 1365.50ms per_hr= 0.909ms avg=0.9085ms max=  7.580ms
+[2026-12-27 18:34:19.960] [INFO ] [T:  424]   XRay::UnitsB_0x1184710         calls=  57114 total=  392.91ms per_hr= 0.261ms avg=0.0069ms max=  0.945ms
+[2026-12-27 18:34:19.960] [INFO ] [T:  424]   XRay::Comp4_0xedfad0           calls=  57114 total=  389.51ms per_hr= 0.259ms avg=0.0068ms max=  1.401ms
+[2026-12-27 18:34:19.960] [INFO ] [T:  424]   XRay::Comp6_0x746c50           calls=  57114 total=  381.23ms per_hr= 0.254ms avg=0.0067ms max= 47.013ms
+[2026-12-27 18:34:19.960] [INFO ] [T:  424]   XRay::Comp1_0x7472d0           calls=  57114 total=  311.83ms per_hr= 0.207ms avg=0.0055ms max=  5.297ms
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   XRay::Supply_0x12bfd80         calls= 944889 total=  141.91ms per_hr= 0.094ms avg=0.0002ms max=  0.616ms
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   XRay::Supply_0x12b8a20         calls= 944889 total=   24.98ms per_hr= 0.017ms avg=0.0000ms max=  0.151ms
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   XRay::Comp5_0x7622c0           calls=  59448 total=    5.07ms per_hr= 0.003ms avg=0.0001ms max=  0.061ms
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   XRay::Comp2_0x746b60           calls=  57114 total=    4.18ms per_hr= 0.003ms avg=0.0001ms max=  0.058ms
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   XRay::Supply_0xf4e170          calls=  31635 total=    3.50ms per_hr= 0.002ms avg=0.0001ms max=  0.007ms
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   XRay::Supply_0xf4e650          calls=   3977 total=    1.95ms per_hr= 0.001ms avg=0.0005ms max=  0.011ms
+[2026-12-27 18:34:19.961] [INFO ] [T:  424] [Phase4B] Stats: SqrtInt RO-LUT=active(65536) | ModifierGetValue dlc_fallback=5780 | VarMapFind hits~=380928 miss~=417792
+[2026-12-27 18:34:19.961] [INFO ] [T:  424] [Phase3] Stats: FramePacing batches=124 extra_ticks=124 (avg=2.00 ticks/batched-frame, stops: budget=113 daily=2 input=8 pause=1 max=0) | Alerts exec=1101 throttled=998 | DailyDAG overlaps=63 saved=69.17ms | DecisionAvail hits~=1275904 misses~=73728 (94.5%) bypass~=139264
+[2026-12-27 18:34:19.961] [INFO ] [T:  424] [Phase2] Stats: AdjacencyCache hits~=1159168 misses~=425984 (73.1% hit) bypass~=585728 | AI_LPT sorts=1502 ema_samples~=54784
+[2026-12-27 18:34:19.961] [INFO ] [T:  424] [Compression] zlib-ng stats: deflate_streams=0 (0.00 MB in) | inflate_streams=86 (2.80 MB out)
+[2026-12-27 18:34:19.961] [INFO ] [T:  424] [Scheduler] Session stats: PFor static_reshaped=61063, balanced_reshaped=0, fine_batched=0, tiny_serialized=10063, HybridSpin fast-wake hits=823296, Kernel sleeps=528384
+[2026-12-27 18:34:19.961] [INFO ] [T:  424] === PFOR CALLSITE X-RAY (128 distinct sites) ===
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   RVA 0x022af7e3 job_type=0 calls= 50787 count[min=   12 avg= 4194.1 max=36793]
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   RVA 0x0163e599 job_type=1 calls=  6167 count[min=    1 avg=   24.4 max= 6773]
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   RVA 0x00bb2da5 job_type=1 calls=  3370 count[min=15731 avg=15731.0 max=15731]
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   RVA 0x00dffb71 job_type=0 calls=  3008 count[min=    2 avg=    9.0 max=   16]
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   RVA 0x00dffbf8 job_type=0 calls=  3008 count[min=    2 avg=    9.0 max=   16]
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   RVA 0x00cb2e7a job_type=3 calls=  2394 count[min=    0 avg=   61.4 max=  214]
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   RVA 0x016c9097 job_type=0 calls=  2354 count[min=   18 avg=   40.0 max=   40]
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   RVA 0x01af5067 job_type=2 calls=  2132 count[min=    0 avg=   28.1 max=  353]
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   RVA 0x016ca2e5 job_type=2 calls=  1679 count[min=    8 avg=    8.0 max=    8]
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   RVA 0x00fa0f58 job_type=1 calls=  1531 count[min=  583 avg=  861.0 max=15731]
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   RVA 0x00fa0fdf job_type=1 calls=  1531 count[min=  583 avg=  861.0 max=15731]
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   RVA 0x00fa11bb job_type=0 calls=  1531 count[min=    6 avg=   13.1 max=  339]
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   RVA 0x005390c2 job_type=2 calls=  1529 count[min=    2 avg=    2.0 max=    2]
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   RVA 0x00f50b56 job_type=2 calls=  1507 count[min=   38 avg=   38.0 max=   38]
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   RVA 0x00f50bce job_type=2 calls=  1507 count[min=   38 avg=   38.0 max=   38]
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   RVA 0x00f50c47 job_type=1 calls=  1507 count[min=15732 avg=15732.0 max=15732]
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   RVA 0x00f50cbf job_type=2 calls=  1507 count[min=   38 avg=   38.0 max=   38]
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   RVA 0x00f514da job_type=2 calls=  1507 count[min=  628 avg=  628.0 max=  628]
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   RVA 0x00f4f683 job_type=1 calls=  1507 count[min=  627 avg=  627.0 max=  627]
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   RVA 0x00f4fd87 job_type=2 calls=  1507 count[min=  628 avg=  628.0 max=  628]
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   RVA 0x00f4fff6 job_type=2 calls=  1507 count[min=  627 avg=  627.0 max=  627]
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   RVA 0x00f500f3 job_type=2 calls=  1507 count[min=  627 avg=  627.0 max=  627]
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   RVA 0x00f51608 job_type=2 calls=  1507 count[min=  628 avg=  628.0 max=  628]
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   RVA 0x00f51842 job_type=1 calls=  1507 count[min=  627 avg=  627.0 max=  627]
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   RVA 0x00f51a63 job_type=1 calls=  1507 count[min=  627 avg=  627.0 max=  627]
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   RVA 0x00f5025c job_type=2 calls=  1507 count[min=  627 avg=  627.0 max=  627]
+[2026-12-27 18:34:19.961] [INFO ] [T:  424]   RVA 0x00f50372 job_type=2 calls=  1507 count[min=   38 avg=   38.0 max=   38]
+[2026-12-27 18:34:19.963] [INFO ] [T:  424]   RVA 0x00f503ea job_type=2 calls=  1507 count[min=   38 avg=   38.0 max=   38]
+[2026-12-27 18:34:19.967] [INFO ] [T:  424]   RVA 0x00f504f4 job_type=0 calls=  1507 count[min=15732 avg=15732.0 max=15732]
+[2026-12-27 18:34:19.967] [INFO ] [T:  424]   RVA 0x00f50572 job_type=1 calls=  1507 count[min=  628 avg=  628.0 max=  628]
+[2026-12-27 18:34:19.967] [INFO ] [T:  424]   RVA 0x00f505eb job_type=0 calls=  1507 count[min=15732 avg=15732.0 max=15732]
+[2026-12-27 18:34:19.967] [INFO ] [T:  424]   RVA 0x00f50ac0 job_type=2 calls=  1507 count[min=   32 avg=   47.8 max= 1081]
+[2026-12-27 18:34:19.967] [INFO ] [T:  424]   RVA 0x00f4fbef job_type=1 calls=  1507 count[min=11874 avg=11874.0 max=11874]
+[2026-12-27 18:34:19.967] [INFO ] [T:  424]   RVA 0x00fa0c12 job_type=1 calls=  1505 count[min=15731 avg=15731.0 max=15731]
+[2026-12-27 18:34:19.967] [INFO ] [T:  424]   RVA 0x019f42b4 job_type=1 calls=  1503 count[min=   20 avg=   20.0 max=   20]
+[2026-12-27 18:34:19.969] [INFO ] [T:  424] HOI4-MT clean shutdown complete.
