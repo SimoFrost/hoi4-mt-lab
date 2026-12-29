@@ -33,6 +33,7 @@ parallel_for_chunks_per_thread = 4
 parallel_for_min_items = 8
 enable_wake_all_fix = true
 enable_hybrid_spin_wait = true
+adaptive_spin = false
 spin_microseconds = 80
 unified_pool_threads = 0
 
@@ -53,6 +54,7 @@ pfor_fine_max_chunk = 32
 pfor_serial_threshold = 2
 enable_readonly_trigger_cache = true
 enable_ai_lpt_scheduling = true
+compact_lpt = false
 
 [phase3]
 enable_speed5_frame_pacing = true
@@ -98,6 +100,7 @@ Config Config::load_or_create(const std::filesystem::path& config_path, std::str
         toml::table tbl = toml::parse_file(config_path.string());
 
         if (auto gen = tbl["general"].as_table()) {
+            cfg.general.recovery_mode = (*gen)["recovery_mode"].value_or(true);
             cfg.general.enabled = (*gen)["enabled"].value_or(cfg.general.enabled);
             cfg.general.log_level = (*gen)["log_level"].value_or(cfg.general.log_level);
             cfg.general.safe_mode_crash_threshold = std::clamp(
@@ -109,6 +112,7 @@ Config Config::load_or_create(const std::filesystem::path& config_path, std::str
         }
 
         if (auto alloc = tbl["allocator"].as_table()) {
+            cfg.allocator.lazy_commit = (*alloc)["lazy_commit"].value_or(true);
             cfg.allocator.enable_mimalloc = (*alloc)["enable_mimalloc"].value_or(cfg.allocator.enable_mimalloc);
         }
 
@@ -126,6 +130,7 @@ Config Config::load_or_create(const std::filesystem::path& config_path, std::str
                 (*thr)["parallel_for_min_items"].value_or(cfg.threading.parallel_for_min_items), 2, 1024);
             cfg.threading.enable_wake_all_fix = (*thr)["enable_wake_all_fix"].value_or(cfg.threading.enable_wake_all_fix);
             cfg.threading.enable_hybrid_spin_wait = (*thr)["enable_hybrid_spin_wait"].value_or(cfg.threading.enable_hybrid_spin_wait);
+            cfg.threading.adaptive_spin = (*thr)["adaptive_spin"].value_or(cfg.threading.adaptive_spin);
             cfg.threading.spin_microseconds = std::clamp(
                 (*thr)["spin_microseconds"].value_or(cfg.threading.spin_microseconds), 0, 5000);
             cfg.threading.unified_pool_threads = std::clamp(
@@ -146,6 +151,7 @@ Config Config::load_or_create(const std::filesystem::path& config_path, std::str
 
         if (auto p2 = tbl["phase2"].as_table()) {
             cfg.phase2.enable_smart_pfor_batching = (*p2)["enable_smart_pfor_batching"].value_or(cfg.phase2.enable_smart_pfor_batching);
+            cfg.phase2.supply_split = (*p2)["supply_split"].value_or(false);
             cfg.phase2.enable_balanced_chunking = (*p2)["enable_balanced_chunking"].value_or(cfg.phase2.enable_balanced_chunking);
             cfg.phase2.balanced_chunks_per_thread = std::clamp(
                 (*p2)["balanced_chunks_per_thread"].value_or(cfg.phase2.balanced_chunks_per_thread), 3, 32);
@@ -157,6 +163,7 @@ Config Config::load_or_create(const std::filesystem::path& config_path, std::str
                 (*p2)["pfor_serial_threshold"].value_or(cfg.phase2.pfor_serial_threshold), 0, 8);
             cfg.phase2.enable_readonly_trigger_cache = (*p2)["enable_readonly_trigger_cache"].value_or(cfg.phase2.enable_readonly_trigger_cache);
             cfg.phase2.enable_ai_lpt_scheduling = (*p2)["enable_ai_lpt_scheduling"].value_or(cfg.phase2.enable_ai_lpt_scheduling);
+            cfg.phase2.compact_lpt = (*p2)["compact_lpt"].value_or(cfg.phase2.compact_lpt);
         }
 
         if (auto p3 = tbl["phase3"].as_table()) {

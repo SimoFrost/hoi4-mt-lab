@@ -8,6 +8,7 @@
 #include "hooks/scheduler_hooks.hpp"
 #include "hooks/startup_vfs_hooks.hpp"
 #include "core/config.hpp"
+#include "core/recovery.hpp"
 #include "core/conflict_guard.hpp"
 #include "core/crash_guard.hpp"
 #include "core/logger.hpp"
@@ -48,7 +49,8 @@ void initialize_plugin(const std::filesystem::path& game_dir) {
 
     const auto config_path = game_dir / "hoi4mt.toml";
     std::string cfg_warning;
-    const core::Config cfg = core::Config::load_or_create(config_path, cfg_warning);
+    core::Config cfg = core::Config::load_or_create(config_path, cfg_warning);
+    core::apply_recovery(cfg);
 
     const auto out_dir = std::filesystem::path(cfg.profiling.output_dir).is_absolute()
         ? std::filesystem::path(cfg.profiling.output_dir)
@@ -66,6 +68,9 @@ void initialize_plugin(const std::filesystem::path& game_dir) {
         return;
     }
 
+    core::log_info("[Lab4.2] recovery={} pacing={} trial={} breakdown={} AI_LPT={} spin={}",
+        cfg.general.recovery_mode, cfg.phase3.enable_speed5_frame_pacing, cfg.phase3.speed5_budget_trial,
+        cfg.profiling.enable_hourly_breakdown, cfg.phase2.enable_ai_lpt_scheduling, cfg.threading.enable_hybrid_spin_wait);
     // Third-party native performance plugin conflict guard (prevents dual-mimalloc heap corruption!)
     if (!cfg.general.allow_third_party_perf_coexist) {
         const auto conflict = core::detect_conflicting_perf_plugins(game_dir, true);

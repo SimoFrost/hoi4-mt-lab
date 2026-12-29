@@ -11,6 +11,7 @@
 #include <windows.h>
 #include "hooks/supply_probe.hpp"
 #include "core/gpu_lpt.hpp"
+#include "core/lab4.hpp"
 
 #include <algorithm>
 #include <atomic>
@@ -129,12 +130,15 @@ uint64_t __fastcall detour_ai_update(uint64_t gamestate, CPdxPtrArray* ai_cores)
             const bool accelerated=g_lpt.dispatch(g_ai_sort_keys);
             if(!was_failed && g_lpt.failed) core::log_warn("[LPT] GPU unavailable or invalid result, CPU fallback");
             if(accelerated && g_lpt.gpu==1) core::log_info("[LPT] GPU active on {}",g_lpt.name);
-            if(!accelerated) std::sort(g_ai_sort_keys.begin(), g_ai_sort_keys.end(), [](const auto& a, const auto& b) {
+            static thread_local uint64_t packed[4096];
+            const bool compact = !accelerated && g_p2_cfg.compact_lpt && n < 4096 &&
+                core::compact_order(g_ai_sort_keys,packed);
+            if(!accelerated && !compact) std::sort(g_ai_sort_keys.begin(), g_ai_sort_keys.end(), [](const auto& a, const auto& b) {
                 if (a.first != b.first) return a.first > b.first;
                 return a.second < b.second;
             });
             for (int32_t i = 0; i < n; ++i) {
-                ai_cores->data[i] = g_ai_saved_order[accelerated ? g_lpt.order[i] : g_ai_sort_keys[static_cast<size_t>(i)].second];
+                ai_cores->data[i] = g_ai_saved_order[accelerated ? g_lpt.order[i] : compact ? core::compact_index(packed[i]) : g_ai_sort_keys[static_cast<size_t>(i)].second];
             }
             reordered = true;
             auto count=g_ai_lpt_sorts.fetch_add(1, std::memory_order_relaxed)+1;

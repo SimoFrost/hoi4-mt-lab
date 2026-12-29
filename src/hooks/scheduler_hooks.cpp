@@ -1,4 +1,6 @@
 #include "hooks/scheduler_hooks.hpp"
+#include "core/lab4.hpp"
+#include "core/supply_split.hpp"
 #include "hooks/signatures.hpp"
 #include "core/aob_scanner.hpp"
 #include "core/crash_guard.hpp"
@@ -171,6 +173,16 @@ CPdxParallelForDescriptor* __fastcall detour_pfor_desc_ctor(
     if (res && res->job_type != 3 && res->max_threads > 1) {
         const int32_t count = res->end - res->begin;
 
+        if (g_p2_cfg.supply_split && res->job_type == 1) {
+            const auto site = reinterpret_cast<uintptr_t>(_ReturnAddress()) - g_exe_base;
+            const auto next = core::supply_chunk(site,count,res->max_threads,res->chunk_size);
+            if (next != res->chunk_size) {
+                res->chunk_size = next;
+                g_stat_pfor_balanced_reshaped.fetch_add(1,std::memory_order_relaxed);
+            }
+            return res;
+        }
+
         // Phase 2 Smart Batching #1: collapse 1..pfor_serial_threshold tiny loops to inline serial
         // to avoid task allocation, queue push, worker wake, and barrier latency overhead.
         if (g_p2_cfg.enable_smart_pfor_batching && count > 0 && count <= g_p2_cfg.pfor_serial_threshold) {
@@ -241,13 +253,16 @@ void __fastcall detour_worker_sleep(void* wake_signal) {
         if (g_wake_state_offset_valid && last_tick != 0 && (now - last_tick) <= g_active_window_ticks) {
             const auto* state_ptr = reinterpret_cast<const volatile uint8_t*>(
                 reinterpret_cast<uintptr_t>(wake_signal) + g_off_wake_signal_state);
-            const int64_t deadline = now + g_spin_ticks;
+            static thread_local core::SpinWindow window{};
+            const bool adapt = g_cfg.adaptive_spin;
+            const int64_t deadline = now + (adapt ? window.budget(g_spin_ticks) : g_spin_ticks);
             while (true) {
                 for (int k = 0; k < 16; ++k) {
                     if (*state_ptr == 2) {
                         // Signaled before sleeping: original function will observe state==2,
                         // reset to 0, and return with ZERO kernel SleepConditionVariableSRW call,
                         // and the producer skipped WakeAllConditionVariable too!
+                        if (adapt) window.observe(true);
                         add_spin_hit();
                         g_hook_worker_sleep.unsafe_call<void>(wake_signal);
                         return;
@@ -258,6 +273,7 @@ void __fastcall detour_worker_sleep(void* wake_signal) {
                     _mm_pause();
                 }
                 if (profiling::TraceProfiler::qpc_now() >= deadline) {
+                    if (adapt) window.observe(false);
                     break;
                 }
             }
@@ -277,6 +293,7 @@ void install_scheduler_hooks(
     bool mimalloc_active,
     bool enable_pfor_xray) {
     g_cfg = cfg;
+    core::log_info("[Lab4.2] adaptive_spin={} cap_us={} compact_lpt={}", cfg.enable_hybrid_spin_wait && cfg.adaptive_spin, cfg.spin_microseconds, p2_cfg.enable_ai_lpt_scheduling && p2_cfg.compact_lpt);
     g_p2_cfg = p2_cfg;
     g_topo = topo;
     g_mimalloc_active = mimalloc_active;
@@ -336,7 +353,7 @@ void install_scheduler_hooks(
         try_hook("CTaskWorker_Entry", sigs::kTaskWorkerEntry, reinterpret_cast<void*>(&detour_worker_entry), g_hook_worker_entry);
     }
 
-    if (cfg.enable_dynamic_chunking || p2_cfg.enable_smart_pfor_batching || p2_cfg.enable_balanced_chunking) {
+    if (p2_cfg.supply_split || cfg.enable_dynamic_chunking || p2_cfg.enable_smart_pfor_batching || p2_cfg.enable_balanced_chunking) {
         try_hook("CPdxParallelForDescriptor_ctor", sigs::kParallelForDescCtor,
             reinterpret_cast<void*>(&detour_pfor_desc_ctor), g_hook_pfor_desc_ctor);
     }

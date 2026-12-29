@@ -1,0 +1,6 @@
+eager=1 private_KiB=165048 working_KiB=135724 alloc_touch_us=39147
+eager=0 private_KiB=132536 working_KiB=135724 alloc_touch_us=39750
+eager=0 private_KiB=132540 working_KiB=135720 alloc_touch_us=39342
+eager=1 private_KiB=165044 working_KiB=135720 alloc_touch_us=39515
+eager=1 private_KiB=165040 working_KiB=135724 alloc_touch_us=43338
+eager=0 private_KiB=132536 working_KiB=135724 alloc_touch_us=42146

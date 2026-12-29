@@ -8,6 +8,7 @@ namespace hoi4mt::core {
 
 struct GeneralConfig {
     bool enabled = true;
+    bool recovery_mode = true;
     std::string log_level = "info";
     int safe_mode_crash_threshold = 2;
     int stable_uptime_reset_seconds = 60;
@@ -15,6 +16,7 @@ struct GeneralConfig {
 };
 
 struct AllocatorConfig {
+    bool lazy_commit = true;
     bool enable_mimalloc = true;
 };
 
@@ -30,6 +32,7 @@ struct ThreadingConfig {
     int parallel_for_min_items = 8;
     bool enable_wake_all_fix = true;
     bool enable_hybrid_spin_wait = true;
+    bool adaptive_spin = false;
     int spin_microseconds = 80;
     int unified_pool_threads = 0; // 0 = auto
 };
@@ -44,6 +47,7 @@ struct ProfilingConfig {
 };
 
 struct Phase2Config {
+    bool supply_split = false;
     bool enable_smart_pfor_batching = true;
     bool enable_balanced_chunking = false; // Opt-in: vanilla job_type==1 (3 chunks/thread) is empirically optimal on 8C
     int balanced_chunks_per_thread = 8;
@@ -53,6 +57,7 @@ struct Phase2Config {
 
     bool enable_readonly_trigger_cache = true;
     bool enable_ai_lpt_scheduling = true;
+    bool compact_lpt = false;
 };
 
 struct Phase3Config {

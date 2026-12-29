@@ -118,7 +118,7 @@ set_target_properties(version PROPERTIES
     SUFFIX ".dll"
 )
 if(MSVC)
-    target_link_options(version PRIVATE /DEBUG:FULL /OPT:REF /OPT:ICF)
+    target_link_options(version PRIVATE /DEBUG:FULL /PDBALTPATH:version.pdb /OPT:REF /OPT:ICF)
 endif()
 
 # Unit & stress tests
@@ -128,3 +128,12 @@ add_executable(hoi4mt_tests
 )
 target_link_libraries(hoi4mt_tests PRIVATE hoi4mt_core)
 add_test(NAME hoi4mt_unit_tests COMMAND hoi4mt_tests)
+
+add_executable(lab4_tests tests/lab4_tests.cpp)
+target_link_libraries(lab4_tests PRIVATE hoi4mt_core)
+add_test(NAME lab4_tests COMMAND lab4_tests "${CMAKE_CURRENT_SOURCE_DIR}/profiles/lab4.toml")
+
+add_executable(memory_trial tests/memory_trial.cpp)
+target_link_libraries(memory_trial PRIVATE hoi4mt_core psapi)
+add_test(NAME lazy_commit COMMAND memory_trial 0)
+add_test(NAME eager_commit COMMAND memory_trial 1)

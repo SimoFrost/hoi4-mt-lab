@@ -121,7 +121,9 @@ bool install_allocator_hooks(const core::AllocatorConfig& cfg) {
     }
 
     // Warm up mimalloc on the current thread before redirecting hoi4.exe allocations.
+    if (cfg.lazy_commit) mi_option_set(mi_option_eager_commit, 0);
     mi_process_init();
+    core::log_info("[Lab4.2] eager_commit={} purge_delay_ms={}",mi_option_get(mi_option_eager_commit),mi_option_get(mi_option_purge_delay));
     mi_thread_init();
 
     // Create all hooks disabled first so we can verify zero trampoline failures before activating any.

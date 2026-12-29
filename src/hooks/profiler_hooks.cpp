@@ -11,6 +11,8 @@
 
 #include <safetyhook.hpp>
 #include <windows.h>
+#include <psapi.h>
+#pragma comment(lib, "psapi.lib")
 
 #include <algorithm>
 #include <array>
@@ -181,9 +183,17 @@ void __fastcall detour_hourly_update(void* gamestate) {
 }
 
 uint64_t report_days=30;
+bool memory_report=false;
+void report_memory(uint64_t day) {
+    PROCESS_MEMORY_COUNTERS_EX m{};
+    if (!GetProcessMemoryInfo(GetCurrentProcess(),reinterpret_cast<PROCESS_MEMORY_COUNTERS*>(&m),sizeof(m))) return;
+    core::log_info("[Lab4.2] day={} working_set_MiB={} private_commit_MiB={} peak_working_set_MiB={} faults_total={}",
+        day,m.WorkingSetSize>>20,m.PrivateUsage>>20,m.PeakWorkingSetSize>>20,m.PageFaultCount);
+}
 void report_window() {
     auto& p=profiling::TraceProfiler::instance();
     const auto d=p.daily_seq();
+    if(memory_report && d && d%report_days==0) report_memory(d);
     if(!g_bd_enabled || !d || d%report_days) return;
     static uint64_t last_hour=0;
     static int64_t previous[kSlotCount]{};
@@ -232,6 +242,8 @@ void __fastcall detour_scope_b_dtor(void* self) {
 } // namespace
 
 void install_profiler_hooks(const core::Config& cfg, const threading::CpuTopology& topo) {
+    memory_report=cfg.profiling.enable_tick_metrics;
+    report_days=std::max<uint64_t>(1,cfg.profiling.summary_log_interval_days);
     g_pin_main_thread = cfg.threading.enable_topology_affinity && cfg.threading.pin_main_thread;
     g_main_cpu = topo.main_thread_cpu;
 
